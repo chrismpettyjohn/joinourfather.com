@@ -1,0 +1,11 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    ports:
+      - '3306:3306'
+    environment:
+      MARIADB_ROOT_PASSWORD: password
+      MARIADB_DATABASE: parishhaven
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci

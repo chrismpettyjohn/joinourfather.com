@@ -1,0 +1,24 @@
+{
+  "name": "parish-haven",
+  "private": true,
+  "description": "Full-stack TypeScript monorepo",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "lint": "pnpm -r lint",
+    "lint:fix": "pnpm -r --if-present lint:fix && pnpm --filter @parishhaven/config-eslint exec eslint \"*.{js,ts}\" --fix --no-error-on-unmatched-pattern && pnpm --filter @parishhaven/config-eslint exec prettier \"*.{js,ts,json,md}\" --write",
+    "build": "pnpm -r build",
+    "dev": "pnpm -r dev",
+    "app:api": "pnpm --filter @parishhaven/api",
+    "app:web": "pnpm --filter @parishhaven/web",
+    "app:mobile": "pnpm --filter @parishhaven/mobile",
+    "lib:types": "pnpm --filter @parishhaven/types",
+    "lib:sdk": "pnpm --filter @parishhaven/sdk"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "extends": "@parishhaven/config-typescript",
+  "compilerOptions": {
+    "outDir": "./dist"
+  },
+  "include": ["src"]
+}

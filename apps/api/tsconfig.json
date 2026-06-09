@@ -1,0 +1,10 @@
+{
+  "extends": "@parishhaven/config-typescript",
+  "compilerOptions": {
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "isolatedModules": true,
+    "outDir": "./dist",
+    "baseUrl": "./"
+  }
+}

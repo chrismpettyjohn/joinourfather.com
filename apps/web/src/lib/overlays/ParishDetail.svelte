@@ -1,3 +1,4 @@
+<script lang="ts">
 import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, setParishTab, parishTab, selectedParish, openParishWebsite } from '../stores';
 
 let expandedClergy: string | null = 'james';
@@ -568,6 +569,8 @@ function applyFilters() {
   </div>
 </div>
 </div>
+</div>
+{/if}
 
 <style>
   .detail-overlay {
@@ -791,6 +794,3 @@ function applyFilters() {
     }
   }
 </style>
-</div>
-</div>
-</div>

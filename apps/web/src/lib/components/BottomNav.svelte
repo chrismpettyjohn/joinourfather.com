@@ -1,0 +1,43 @@
+<script lang="ts">
+  import { currentPage, navigate } from '../stores';
+  import type { PageId } from '../types';
+  import { House, Compass, BookHeart, HandHeart, User } from 'lucide-svelte';
+
+  const tabs: { id: PageId; label: string; icon: typeof House }[] = [
+    { id: 'home', label: 'Home', icon: House },
+    { id: 'explore', label: 'Explore', icon: Compass },
+    { id: 'pray', label: 'Pray', icon: BookHeart },
+    { id: 'give', label: 'Give', icon: HandHeart },
+    { id: 'you', label: 'You', icon: User },
+  ];
+
+  function go(page: PageId) {
+    navigate(page);
+  }
+</script>
+
+<nav class="bottom-nav">
+  {#each tabs as tab}
+    <button class="nav-item" class:active={$currentPage === tab.id} onclick={() => go(tab.id)}>
+      <span class="nav-icon"><svelte:component this={tab.icon} size={22} /></span>
+      <span class="nav-label">{tab.label}</span>
+    </button>
+  {/each}
+</nav>
+
+<style>
+  .bottom-nav {
+    display: flex; background: var(--card);
+    flex-shrink: 0; z-index: 100;
+  }
+  .nav-item {
+    display: flex; align-items: center;
+    border: none; background: none; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+    color: var(--text-light);
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-icon { line-height: 1; display: flex; align-items: center; }
+  .nav-item:active { transform: scale(0.9); }
+  .nav-item.active .nav-label { color: var(--primary); font-weight: 700; }
+</style>

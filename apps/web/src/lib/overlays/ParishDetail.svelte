@@ -1,71 +1,72 @@
 <script lang="ts">
-import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, setParishTab, parishTab, selectedParish, openParishWebsite } from '../stores';
+  import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, setParishTab, parishTab, selectedParish, openParishWebsite } from '../stores';
 
-let expandedClergy: string | null = 'james';
+  let expandedClergy: string | null = 'james';
 
-function toggleClergy(name: string) {
-  expandedClergy = expandedClergy === name ? null : name;
-}
-
-function showParishTab(tabName: string) {
-  const tabs = document.querySelectorAll('#detail-parish .parish-tab-fb');
-  tabs.forEach(function(t) { t.classList.remove('active'); (t as HTMLElement).style.color = 'var(--text-light)'; (t as HTMLElement).style.borderBottomColor = 'transparent'; });
-  document.querySelectorAll('.parish-tab-content').forEach(function(c) { (c as HTMLElement).classList.remove('active'); });
-  const tabIndex = tabName === 'schedule' ? 0 : tabName === 'posts' ? 1 : tabName === 'media' ? 2 : 3;
-  if (tabs[tabIndex]) { tabs[tabIndex].classList.add('active'); (tabs[tabIndex] as HTMLElement).style.color = 'var(--primary)'; (tabs[tabIndex] as HTMLElement).style.borderBottomColor = 'var(--primary)'; }
-  const contentEl = document.getElementById('parish-tab-' + tabName);
-  if (contentEl) contentEl.classList.add('active');
-  setParishTab(tabName);
-}
-
-$: if ($activeDetail === 'parish' && typeof window !== 'undefined') {
-  setTimeout(() => showParishTab($parishTab), 0);
-}
-
-function switchSchedView(view: string) {
-  document.querySelectorAll('.sched-view-btn').forEach(function(b) {
-    (b as HTMLElement).style.color = 'var(--text-light)';
-    b.classList.remove('active');
-  });
-  document.querySelectorAll('.sched-view-content').forEach(function(c) { (c as HTMLElement).style.display = 'none'; });
-  const btn = document.querySelector('.sched-view-btn[data-view="' + view + '"]');
-  if (btn) { (btn as HTMLElement).style.color = 'var(--primary)'; btn.classList.add('active'); }
-  const content = document.getElementById('sched-' + view);
-  if (content) (content as HTMLElement).style.display = '';
-  const label = document.getElementById('sched-date-label');
-  if (label) {
-    if (view === 'daily') label.textContent = 'Friday, June 12, 2026';
-    else if (view === 'weekly') label.textContent = 'Week of June 7 – 13, 2026';
-    else if (view === 'monthly') label.textContent = 'June 2026';
+  function toggleClergy(name: string) {
+    expandedClergy = expandedClergy === name ? null : name;
   }
-}
 
-function toggleFilter(type: string) {
-  const chip = document.querySelector('.sched-filter[data-filter="' + type + '"]');
-  if (!chip) return;
-  chip.classList.toggle('active');
-  const isActive = chip.classList.contains('active');
-  (chip as HTMLElement).style.opacity = isActive ? '1' : '0.4';
-  applyFilters();
-}
-
-function applyFilters() {
-  const activeFilters: string[] = [];
-  document.querySelectorAll('.sched-filter.active').forEach(function(c) { activeFilters.push(c.getAttribute('data-filter') || ''); });
-  if (activeFilters.length === 0) {
-    document.querySelectorAll('.schedule-item[data-type], .week-row[data-types]').forEach(function(item) { (item as HTMLElement).style.display = ''; });
-    return;
+  function showParishTab(tabName: string) {
+    const tabs = document.querySelectorAll('#detail-parish .parish-tab-fb');
+    tabs.forEach(function(t) { t.classList.remove('active'); (t as HTMLElement).style.color = 'var(--text-light)'; (t as HTMLElement).style.borderBottomColor = 'transparent'; });
+    document.querySelectorAll('.parish-tab-content').forEach(function(c) { (c as HTMLElement).classList.remove('active'); });
+    const tabIndex = tabName === 'schedule' ? 0 : tabName === 'posts' ? 1 : tabName === 'media' ? 2 : 3;
+    if (tabs[tabIndex]) { tabs[tabIndex].classList.add('active'); (tabs[tabIndex] as HTMLElement).style.color = 'var(--primary)'; (tabs[tabIndex] as HTMLElement).style.borderBottomColor = 'var(--primary)'; }
+    const contentEl = document.getElementById('parish-tab-' + tabName);
+    if (contentEl) contentEl.classList.add('active');
+    setParishTab(tabName);
   }
-  document.querySelectorAll('.schedule-item[data-type]').forEach(function(item) {
-    const t = item.getAttribute('data-type');
-    (item as HTMLElement).style.display = activeFilters.indexOf(t || '') >= 0 ? '' : 'none';
-  });
-  document.querySelectorAll('.week-row[data-types]').forEach(function(row) {
-    const types = (row.getAttribute('data-types') || '').split(' ');
-    const show = types.some(function(t) { return activeFilters.indexOf(t) >= 0; });
-    (row as HTMLElement).style.display = show ? '' : 'none';
-  });
-}
+
+  // Initialize tab from URL route
+  $: if ($activeDetail === 'parish' && typeof window !== 'undefined') {
+    setTimeout(() => showParishTab($parishTab), 0);
+  }
+
+  function switchSchedView(view: string) {
+    document.querySelectorAll('.sched-view-btn').forEach(function(b) {
+      (b as HTMLElement).style.color = 'var(--text-light)';
+      b.classList.remove('active');
+    });
+    document.querySelectorAll('.sched-view-content').forEach(function(c) { (c as HTMLElement).style.display = 'none'; });
+    const btn = document.querySelector('.sched-view-btn[data-view="' + view + '"]');
+    if (btn) { (btn as HTMLElement).style.color = 'var(--primary)'; btn.classList.add('active'); }
+    const content = document.getElementById('sched-' + view);
+    if (content) (content as HTMLElement).style.display = '';
+    const label = document.getElementById('sched-date-label');
+    if (label) {
+      if (view === 'daily') label.textContent = 'Friday, June 12, 2026';
+      else if (view === 'weekly') label.textContent = 'Week of June 7 – 13, 2026';
+      else if (view === 'monthly') label.textContent = 'June 2026';
+    }
+  }
+
+  function toggleFilter(type: string) {
+    const chip = document.querySelector('.sched-filter[data-filter="' + type + '"]');
+    if (!chip) return;
+    chip.classList.toggle('active');
+    const isActive = chip.classList.contains('active');
+    (chip as HTMLElement).style.opacity = isActive ? '1' : '0.4';
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const activeFilters: string[] = [];
+    document.querySelectorAll('.sched-filter.active').forEach(function(c) { activeFilters.push(c.getAttribute('data-filter') || ''); });
+    if (activeFilters.length === 0) {
+      document.querySelectorAll('.schedule-item[data-type], .week-row[data-types]').forEach(function(item) { (item as HTMLElement).style.display = ''; });
+      return;
+    }
+    document.querySelectorAll('.schedule-item[data-type]').forEach(function(item) {
+      const t = item.getAttribute('data-type');
+      (item as HTMLElement).style.display = activeFilters.indexOf(t || '') >= 0 ? '' : 'none';
+    });
+    document.querySelectorAll('.week-row[data-types]').forEach(function(row) {
+      const types = (row.getAttribute('data-types') || '').split(' ');
+      const show = types.some(function(t) { return activeFilters.indexOf(t) >= 0; });
+      (row as HTMLElement).style.display = show ? '' : 'none';
+    });
+  }
 </script>
 
 {#if $activeDetail === 'parish'}
@@ -254,7 +255,7 @@ function applyFilters() {
           <div style="font-size: 14px; color: var(--text); font-weight: 700;">June 2026</div>
           <div style="display: flex; gap: 16px;">
             <div style="font-size: 18px; cursor: pointer; color: var(--text-light);">‹</div>
-            <div style="font-size: 18px; cursor: pointer; color: var(--text-light);"><div style="width: 30px; height: 30px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; font-weight: 700; cursor: pointer;">12</div></div>
+            <div style="font-size: 18px; cursor: pointer; color: var(--text-light);">›</div>
           </div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 12px; margin-top: 10px;">
@@ -273,6 +274,9 @@ function applyFilters() {
           <div style="padding: 6px 0; color: var(--text-light);">6</div>
           <div style="padding: 6px 0; color: var(--text-light);">7</div>
           <div style="padding: 6px 0; color: var(--text-light);">8</div>
+          <div style="padding: 6px 0; color: var(--text-light);">9</div>
+          <div style="padding: 6px 0; color: var(--text-light);">10</div>
+          <div style="padding: 6px 0; color: var(--text-light);">11</div>
           <div><div style="width: 30px; height: 30px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; font-weight: 700; cursor: pointer;">12</div></div>
           <div style="padding: 6px 0; color: var(--text-light);">13</div>
           <div style="padding: 6px 0; font-weight: 600; color: var(--accent-gold); cursor: pointer;">15</div>
@@ -295,8 +299,8 @@ function applyFilters() {
         <div style="margin-top: 12px; display: flex; gap: 14px; font-size: 11px; color: var(--text-light); flex-wrap: wrap;">
           <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; vertical-align: middle; margin-right: 4px;"></span>Today</span>
           <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--accent-gold); border-radius: 50%; vertical-align: middle; margin-right: 4px;"></span>Mass</span>
-          <span><span style="display: inline-block; width: 10px; height: 10px; background: #EEF0FF; border: 2px solid var(--primary); border-radius: 50%; vertical-align: middle; margin-right: 4px;"></span>Confession</span>
-          <span><span style="display: inline-block; width: 10px; height: 10px; background: #F3E8FF; border: 2px solid #7C3AED; border-radius: 50%; vertical-align: middle; margin-right: 4px;"></span>Adoration</span>
+          <span><span style="display: inline-block; width: 10px; height: 10px; background: #EEF0FF; border: 2px solid var(--primary); border-radius: 50%; vertical-align: middle; margin-right: 4px; display: inline-block;"></span>Confession</span>
+          <span><span style="display: inline-block; width: 10px; height: 10px; background: #F3E8FF; border: 2px solid #7C3AED; border-radius: 50%; vertical-align: middle; margin-right: 4px; display: inline-block;"></span>Adoration</span>
           <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--success); border-radius: 50%; vertical-align: middle; margin-right: 4px;"></span>Events</span>
         </div>
       </div>
@@ -304,7 +308,7 @@ function applyFilters() {
 
     <!-- Give button -->
     <div style="padding: 8px 16px 14px; border-top: 1px solid #EDEDED;">
-      <button class="btn btn-gold btn-block" onclick={() => navigate('give')} style="border-color: var(--accent-gold); color: var(--accent-gold); font-size: 13px; padding: 10px; min-height: 44px;">✦ Give to St. Mary's</button>
+      <button class="btn btn-outline btn-block" onclick={() => navigate('give')} style="border-color: var(--accent-gold); color: var(--accent-gold); font-size: 13px; padding: 10px; min-height: 44px;">✦ Give to St. Mary's</button>
     </div>
 
   </div>
@@ -315,8 +319,8 @@ function applyFilters() {
   <div style="padding: 16px;">
     <div style="background: var(--card); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 12px;">
       <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px;">
-        <div style="width: 28px; height: 28px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; cursor: pointer;" onclick={() => showDetail('parish')}>SM</div>
-        <div style="flex: 1; cursor: pointer;" onclick={() => showDetail('parish')}>
+        <div style="width: 28px; height: 28px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; flex-shrink: 0;">SM</div>
+        <div style="flex: 1;">
           <div style="font-size: 13px; font-weight: 600;">St. Mary's</div>
           <div style="font-size: 11px; color: var(--text-light);">2h ago</div>
         </div>
@@ -331,8 +335,8 @@ function applyFilters() {
 
     <div style="background: var(--card); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 12px;">
       <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px;">
-        <div style="width: 28px; height: 28px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; cursor: pointer;" onclick={() => showDetail('parish')}>SM</div>
-        <div style="flex: 1; cursor: pointer;" onclick={() => showDetail('parish')}>
+        <div style="width: 28px; height: 28px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; flex-shrink: 0;">SM</div>
+        <div style="flex: 1;">
           <div style="font-size: 13px; font-weight: 600;">St. Mary's</div>
           <div style="font-size: 11px; color: var(--text-light);">Yesterday</div>
         </div>
@@ -354,17 +358,27 @@ function applyFilters() {
 <div class="parish-tab-content" id="parish-tab-media">
   <div style="padding: 12px 16px;">
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;">
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, var(--primary), #2D2378); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>⛪</div>
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #059669, #34D399); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>🌿</div>
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, var(--accent-gold), #C89530); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>🕊️</div>
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #7C3AED, var(--accent-blue)); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Opening photo gallery...')}>🔔</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, var(--primary), #2D2378); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+        <div style="font-size: 28px;">⛪</div>
+      </div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #059669, #34D399); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+        <div style="font-size: 28px;">🌿</div>
+      </div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, var(--accent-gold), #C89530); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+        <div style="font-size: 28px;">🕯️</div>
+      </div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #7C3AED, var(--accent-blue)); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+        <div style="font-size: 28px;">🔔</div>
+      </div>
       <div style="aspect-ratio: 1; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Playing video...')}>
         <div style="width: 36px; height: 36px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
           <div style="width: 0; height: 0; border-left: 14px solid var(--primary); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 3px;"></div>
         </div>
         <div style="position: absolute; bottom: 6px; right: 6px; font-size: 10px; background: rgba(0,0,0,0.7); color: white; padding: 2px 6px; border-radius: 3px;">3:24</div>
       </div>
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #DC2626, #F87171); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;" onclick={() => alert('Opening photo gallery...')}>❤️</div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #DC2626, #F87171); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;" onclick={() => alert('Opening photo gallery...')}>
+        <div style="font-size: 28px;">❤️</div>
+      </div>
     </div>
   </div>
 
@@ -646,13 +660,6 @@ function applyFilters() {
 
   /* ===== DESKTOP: full website layout ===== */
   @media (min-width: 1024px) {
-    #detail-parish {
-      max-width: 900px;
-      margin: 0 auto;
-      width: 100%;
-      position: relative;
-    }
-
     /* Hero: full-width cover with overlaid content */
     .parish-cover {
       height: 340px;
@@ -662,49 +669,35 @@ function applyFilters() {
       background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.6) 100%);
     }
 
-    /* Hide mobile-only elements — avatar and its wrapper */
+    /* Hide mobile profile elements */
     .parish-avatar {
       display: none;
     }
-    #detail-parish > div > div:nth-child(2) {
-      display: none !important;
-    }
 
-    /* Profile info bar (name, meta, follow) — overlaid on hero */
-    #detail-parish > div > div:nth-child(3) {
-      position: absolute !important;
-      top: 190px !important;
-      left: 32px !important;
-      right: 32px !important;
-      z-index: 10 !important;
-      background: transparent !important;
-      color: white !important;
-      text-align: left !important;
-      padding: 0 !important;
-    }
-    #detail-parish > div > div:nth-child(3) > div {
-      color: white !important;
-    }
-
-    /* About blurb — overlaid on hero below the name */
+    /* Hero overlaid text — targets the profile info bar */
     #detail-parish > div > div:nth-child(4) {
       position: absolute !important;
-      top: 252px !important;
-      left: 32px !important;
-      right: 32px !important;
+      top: 200px !important;
+      left: 0 !important;
+      right: 0 !important;
       z-index: 10 !important;
       background: transparent !important;
       color: white !important;
       text-align: left !important;
-      padding: 0 !important;
+      padding: 0 32px !important;
     }
-    #detail-parish > div > div:nth-child(4) > div {
+
+    #detail-parish > div > div:nth-child(4) div {
       color: white !important;
     }
 
-    /* Info cards — flow naturally below hero */
+    /* Action buttons row — overlaid on hero */
     #detail-parish > div > div:nth-child(5) {
-      position: static !important;
+      position: absolute !important;
+      bottom: 24px !important;
+      left: 32px !important;
+      right: 32px !important;
+      z-index: 10 !important;
     }
 
     /* Remove the header gradient and make it clean */
@@ -720,7 +713,7 @@ function applyFilters() {
     }
 
     /* Hide tabs bar — show all content inline */
-    #detail-parish > div > div:nth-child(6) {
+    #detail-parish > div > div:nth-child(7) {
       display: none !important;
     }
 
@@ -729,12 +722,17 @@ function applyFilters() {
       display: block !important;
     }
 
+    /* Layout sections as a proper website */
+    #detail-parish .detail-body > div {
+      padding: 0 24px !important;
+    }
+
     /* Schedule: two columns (today + week view side by side) */
     #parish-tab-schedule {
       display: grid !important;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
-      padding: 32px !important;
+      padding: 24px !important;
     }
 
     /* Hide schedule view toggle and filter bar */
@@ -761,20 +759,20 @@ function applyFilters() {
       display: grid !important;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
-      padding: 32px !important;
+      padding: 24px 0 !important;
     }
 
-    /* Media tab: 6-column grid */
+    /* Media tab: 3-column grid */
     #parish-tab-media {
-      padding: 32px !important;
+      padding: 24px !important;
     }
     #parish-tab-media > div:first-child > div {
       grid-template-columns: repeat(6, 1fr) !important;
     }
 
-    /* About tab */
+    /* About tab: multi-column layout */
     #parish-tab-about > div {
-      padding: 32px !important;
+      padding: 24px !important;
     }
 
     /* Clergy: horizontal row */
@@ -782,11 +780,11 @@ function applyFilters() {
       margin: 0 !important;
     }
 
-    /* Info cards */
+    /* Info cards stay the same but wider */
     .info-grid {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 16px;
-      padding: 32px;
+      padding: 24px 32px;
     }
 
     .info-card {

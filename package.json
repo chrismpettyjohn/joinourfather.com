@@ -20,5 +20,10 @@
   "devDependencies": {
     "@types/jest": "^29.5.14",
     "typescript": "^5.4.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "bcrypt"
+    ]
   }
 }

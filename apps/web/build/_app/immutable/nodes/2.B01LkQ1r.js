@@ -1,1 +1,0 @@
-import{a as s,f as t}from"../chunks/CSl-PlLq.js";import{v as n,n as r,o as m}from"../chunks/C894ZD80.js";n();var l=t('<main class="svelte-1uha8ag"><h1 class="svelte-1uha8ag"></h1></main>');function p(e){var a=l(),o=r(a);o.textContent="Parish Haven",m(a),s(e,a)}export{p as component};

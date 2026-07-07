@@ -71,6 +71,9 @@ export class ParishEntity {
   @Column({ type: 'varchar', nullable: true })
   address!: string | null;
 
+  @Column({ name: 'stripe_account_id', type: 'varchar', nullable: true })
+  stripeAccountId!: string | null;
+
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { showDetail, navigate, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker } from '../stores';
+  import { showDetail, navigate, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, featureFlags } from '../stores';
 </script>
 
 <div class="app-page active">
@@ -76,6 +76,7 @@
   </div>
 </div>
 
+{#if $featureFlags['enable-posts']}
 <!-- Parish Feed -->
 <div style="padding: 0 16px;">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -222,4 +223,5 @@
 </div>
 
 <div style="height: 24px;"></div>
+{/if}
 </div>

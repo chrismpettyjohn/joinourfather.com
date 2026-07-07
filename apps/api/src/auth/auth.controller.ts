@@ -1,10 +1,11 @@
-import { Controller, Post, Get, Body, UseGuards, Req, HttpCode } from '@nestjs/common';
+import { Controller, Post, Get, Body, UseGuards, Req, HttpCode, Res } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthGuard } from '@nestjs/passport';
 import { AuthRegisterInputDTO, AuthWireDTO, MessageResponseWireDTO } from './auth.dto';
 import type { RequestWithUser, AuthenticatedRequest } from '../app';
 import { GetUser } from './get-user.decorator';
 import { UserEntity } from '../database/entities/user.entity';
+import type { Response } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -27,8 +28,16 @@ export class AuthController {
   @UseGuards(AuthGuard('local'))
   @Post('login')
   @HttpCode(200)
-  login(@GetUser() user: UserEntity): AuthWireDTO {
-    return AuthWireDTO.fromEntity(user);
+  login(
+    @GetUser() user: UserEntity,
+    @Req() req: RequestWithUser,
+  ): Promise<AuthWireDTO> {
+    return new Promise<AuthWireDTO>((resolve, reject) => {
+      req.login(user, (err: any) => {
+        if (err) return reject(err);
+        resolve(AuthWireDTO.fromEntity(user));
+      });
+    });
   }
 
   @Post('logout')
@@ -45,5 +54,35 @@ export class AuthController {
   @Get('me')
   me(@GetUser() user: UserEntity | undefined): AuthWireDTO {
     return AuthWireDTO.fromEntity(user || null);
+  }
+
+  @Get('google')
+  @UseGuards(AuthGuard('google'))
+  async googleAuth() {
+    // Starts Google login redirection
+  }
+
+  @Get('google/callback')
+  @UseGuards(AuthGuard('google'))
+  async googleAuthRedirect(
+    @Req() req: RequestWithUser,
+    @Res() res: Response,
+  ) {
+    if (!req.user) {
+      return res.redirect((process.env.FRONTEND_URL || 'http://localhost:5173') + '?error=no_user');
+    }
+    req.logIn(req.user, (loginErr) => {
+      if (loginErr) {
+        console.error('Passport Google login error:', loginErr);
+        return res.redirect((process.env.FRONTEND_URL || 'http://localhost:5173') + '?error=login_failed');
+      }
+      req.session.save((saveErr: any) => {
+        if (saveErr) {
+          console.error('Google session save error:', saveErr);
+        }
+        const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+        res.redirect(frontendUrl);
+      });
+    });
   }
 }

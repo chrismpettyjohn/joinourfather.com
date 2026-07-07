@@ -11,6 +11,7 @@
     "lint:fix": "pnpm -r --if-present lint:fix && pnpm --filter @parishhaven/config-eslint exec eslint \"*.{js,ts}\" --fix --no-error-on-unmatched-pattern && pnpm --filter @parishhaven/config-eslint exec prettier \"*.{js,ts,json,md}\" --write",
     "build": "pnpm -r build",
     "dev": "pnpm -r dev",
+    "test": "pnpm -r --if-present test",
     "app:api": "pnpm --filter @parishhaven/api",
     "app:web": "pnpm --filter @parishhaven/web",
     "app:mobile": "pnpm --filter @parishhaven/mobile",

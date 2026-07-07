@@ -6,3 +6,4 @@ export interface HealthWire {
 export * from './entities';
 export * from './dto';
 export * from './register';
+export * from './feature-flags';

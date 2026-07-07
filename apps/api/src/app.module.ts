@@ -5,6 +5,8 @@ import { AuthModule } from './auth/auth.module';
 import { ParishModule } from './parish/parish.module';
 import { UserModule } from './user/user.module';
 import { PostModule } from './post/post.module';
+import { DonationModule } from './donation/donation.module';
+import { FeatureFlagsModule } from './feature-flags/feature-flags.module';
 
 @Module({
   imports: [
@@ -14,6 +16,8 @@ import { PostModule } from './post/post.module';
     ParishModule,
     UserModule,
     PostModule,
+    DonationModule,
+    FeatureFlagsModule,
   ],
 })
 export class AppModule {}

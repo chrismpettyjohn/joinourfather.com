@@ -1,14 +1,16 @@
 <script lang="ts">
-  import { showDetail, theme } from '../stores';
+  import { showDetail, theme, currentUser, logoutUser } from '../stores';
 </script>
 
 <div class="app-page active">
 <!-- Profile hero -->
 <div class="page-hero" style="text-align: center;">
   <div style="position: relative; z-index: 1;">
-    <div style="width: 56px; height: 56px; background: rgba(255,255,255,0.2); border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 2px solid rgba(255,255,255,0.3);">👤</div>
-    <div style="font-weight: 700; font-size: 20px; color: white;">Sarah Martinez</div>
-    <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px;">Home parish: St. Mary's · Since Jan 2026</div>
+    <div style="width: 56px; height: 56px; background: rgba(255,255,255,0.2); border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 2px solid rgba(255,255,255,0.3); font-weight: 600; color: white;">
+      {$currentUser?.name ? $currentUser.name.charAt(0).toUpperCase() : '👤'}
+    </div>
+    <div style="font-weight: 700; font-size: 20px; color: white;">{$currentUser?.name || 'Sarah Martinez'}</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px;">{$currentUser?.email || 'Guest user'}</div>
   </div>
 </div>
 
@@ -84,6 +86,11 @@
       <span class="settings-row-icon">✦</span>
       <div class="settings-row-label" style="font-weight: 700; color: var(--primary);">Upgrade to Premium</div>
       <span class="settings-row-arrow">›</span>
+    </div>
+    <div class="settings-row" onclick={logoutUser}>
+      <span class="settings-row-icon">🚪</span>
+      <div class="settings-row-label" style="font-weight: 600; color: var(--error);">Sign Out</div>
+      <span class="settings-row-arrow" style="color: var(--error);">›</span>
     </div>
   </div>
 </div>

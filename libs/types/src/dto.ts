@@ -133,6 +133,7 @@ export class UserWire {
   avatar!: string | null;
   parishId!: string | null;
   memberSince!: string;
+  isSuperAdmin!: boolean;
   posts!: number;
   prayers!: number;
   events!: number;
@@ -162,4 +163,17 @@ export class LikeResponseWire {
 
 export class UnlikeResponseWire {
   unliked!: boolean;
+}
+
+// ===== Donations / Stripe =====
+export class CreateDonationInput {
+  amount!: number;
+}
+
+export class DonationSessionResponseWire {
+  url!: string;
+}
+
+export class StripeOnboardResponseWire {
+  url!: string;
 }

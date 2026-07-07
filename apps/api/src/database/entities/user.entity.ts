@@ -12,8 +12,11 @@ export class UserEntity {
   @Column({ unique: true })
   email!: string;
 
-  @Column({ select: false })
-  password!: string;
+  @Column({ select: false, nullable: true, type: 'varchar' })
+  password!: string | null;
+
+  @Column({ name: 'google_id', type: 'varchar', nullable: true, unique: true })
+  googleId!: string | null;
 
   @Column()
   name!: string;
@@ -26,6 +29,9 @@ export class UserEntity {
 
   @Column({ name: 'member_since', default: () => 'CURRENT_DATE' })
   memberSince!: string;
+
+  @Column({ name: 'is_super_admin', type: 'boolean', default: false })
+  isSuperAdmin!: boolean;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
@@ -41,6 +47,7 @@ export class UserEntity {
   }
 
   async validatePassword(password: string): Promise<boolean> {
+    if (!this.password) return false;
     return bcrypt.compare(password, this.password);
   }
 }

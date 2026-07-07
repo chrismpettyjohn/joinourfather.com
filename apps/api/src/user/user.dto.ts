@@ -23,6 +23,7 @@ export class UserWireDTO implements UserWire {
   avatar!: string | null;
   parishId!: string | null;
   memberSince!: string;
+  isSuperAdmin!: boolean;
   posts!: number;
   prayers!: number;
   events!: number;
@@ -36,6 +37,7 @@ export class UserWireDTO implements UserWire {
       avatar: user.avatar,
       parishId: user.parishId,
       memberSince: user.memberSince,
+      isSuperAdmin: user.isSuperAdmin,
       posts: postCount,
       prayers: 0,
       events: 0,

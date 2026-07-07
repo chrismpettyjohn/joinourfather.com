@@ -1,5 +1,22 @@
 import { writable, get } from 'svelte/store';
 import type { PageId, ScheduleView } from './types';
+import { AuthSDK, DonationSDK, FeatureFlagsSDK } from '@parishhaven/sdk';
+import { type FeatureFlagName, getAllFeatureFlags } from '@parishhaven/types';
+
+export const authSDK = new AuthSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
+export const donationSDK = new DonationSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
+export const featureFlagsSDK = new FeatureFlagsSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
+export const currentUser = writable<any | null>(null);
+export const authInitialized = writable<boolean>(false);
+
+const getInitialFlags = () => {
+  if (typeof document === 'undefined') {
+    return getAllFeatureFlags(null);
+  }
+  return getAllFeatureFlags(document.cookie);
+};
+
+export const featureFlags = writable<Record<FeatureFlagName, boolean>>(getInitialFlags());
 
 export const currentPage = writable<PageId>('home');
 export const pageHistory = writable<PageId[]>([]);
@@ -106,11 +123,13 @@ export function navigate(page: PageId) {
 }
 
 export function showPostDetail(postId: string) {
+  if (!get(featureFlags)['enable-posts']) return;
   selectedPostId.set(postId);
   showDetail('post-view');
 }
 
 export function showLikedBy(names: string[]) {
+  if (!get(featureFlags)['enable-posts']) return;
   likedByNames.set(names);
   showDetail('liked-by');
 }
@@ -156,8 +175,35 @@ export function selectAmount(amount: number) {
   selectedGiveAmount.set(amount);
 }
 
-export function handleGiveClick() {
-  showModal('give-confirm');
+export async function handleGiveClick() {
+  const amount = get(selectedGiveAmount);
+  const parish = get(selectedGiveParish);
+  if (amount <= 0) {
+    alert('Please select an amount to give.');
+    return;
+  }
+  try {
+    const res = await donationSDK.createDonationSession(parish, amount * 100);
+    if (res && res.url) {
+      window.location.href = res.url;
+    }
+  } catch (err: any) {
+    console.error('Failed to create donation session', err);
+    alert('Failed to initiate donation session: ' + (err.message || err));
+  }
+}
+
+export async function handleStripeOnboard() {
+  const parish = get(selectedGiveParish);
+  try {
+    const res = await donationSDK.onboardStripe(parish);
+    if (res && res.url) {
+      window.location.href = res.url;
+    }
+  } catch (err: any) {
+    console.error('Failed to start Stripe onboarding', err);
+    alert('Failed to initiate Stripe onboarding: ' + (err.message || err));
+  }
 }
 
 export function setParishTab(tab: string) {
@@ -243,6 +289,86 @@ export function parseHash(path?: string) {
   }
 
   // Other overlays (readings, saint, notifications, etc.)
+  if ((h === 'post-view' || h === 'liked-by') && !get(featureFlags)['enable-posts']) {
+    currentPage.set('home');
+    activeDetail.set(null);
+    activeModal.set(null);
+    return;
+  }
   activeDetail.set(h);
   activeModal.set(null);
+}
+
+export async function syncFeatureFlags() {
+  try {
+    const res = await featureFlagsSDK.getAll();
+    if (res && res.flags) {
+      featureFlags.set(res.flags);
+    }
+  } catch (err) {
+    console.error('Failed to sync feature flags from backend:', err);
+  }
+}
+
+export function isFeatureActive(flag: FeatureFlagName): boolean {
+  return get(featureFlags)[flag];
+}
+
+export function setFeatureFlagOverride(flag: FeatureFlagName, val: boolean | null) {
+  if (typeof document === 'undefined') return;
+  
+  if (val === null) {
+    document.cookie = `ff_${flag}=; path=/; max-age=0;`;
+  } else {
+    document.cookie = `ff_${flag}=${val}; path=/; max-age=${60 * 60 * 24 * 365};`;
+  }
+  
+  featureFlags.set(getAllFeatureFlags(document.cookie));
+}
+
+export async function checkAuthState() {
+  try {
+    await Promise.all([
+      authSDK.me().then(res => {
+        if (res && res.user) {
+          currentUser.set(res.user);
+        } else {
+          currentUser.set(null);
+        }
+      }),
+      syncFeatureFlags()
+    ]);
+  } catch (err) {
+    console.error('Failed to fetch auth state / feature flags:', err);
+    currentUser.set(null);
+  } finally {
+    authInitialized.set(true);
+  }
+}
+
+export async function loginUser(input: any) {
+  const res = await authSDK.login(input);
+  if (res && res.user) {
+    currentUser.set(res.user);
+  }
+  return res;
+}
+
+export async function registerUser(input: any) {
+  const res = await authSDK.register(input);
+  if (res && res.user) {
+    currentUser.set(res.user);
+  }
+  return res;
+}
+
+export async function logoutUser() {
+  try {
+    await authSDK.logout();
+  } catch (err) {
+    console.error('Logout error:', err);
+  } finally {
+    currentUser.set(null);
+    navigate('home');
+  }
 }

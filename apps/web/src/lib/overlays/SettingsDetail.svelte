@@ -1,5 +1,14 @@
 <script lang="ts">
-  import { activeDetail, hideDetail, showDetail, navigate } from '../stores';
+  import { activeDetail, hideDetail, showDetail, navigate, featureFlags, setFeatureFlagOverride } from '../stores';
+  import type { FeatureFlagName } from '@parishhaven/types';
+
+  const flagsList: { key: FeatureFlagName; label: string; icon: string }[] = [
+    { key: 'enable-explore', label: 'Enable Explore Tab', icon: '🔍' },
+    { key: 'enable-pray', label: 'Enable Pray Tab', icon: '🙏' },
+    { key: 'enable-give', label: 'Enable Give Tab', icon: '🎁' },
+    { key: 'enable-premium-themes', label: 'Premium Themes', icon: '✨' },
+    { key: 'enable-posts', label: 'Enable Posts & Feed', icon: '📝' },
+  ];
 </script>
 
 {#if $activeDetail === 'settings'}
@@ -108,6 +117,34 @@
         <span class="settings-row-icon">🔍</span>
         <div class="settings-row-label">Search History</div>
         <span class="settings-row-value" style="color: var(--accent-gold); cursor: pointer;" onclick={(e) => { e.currentTarget.textContent='Cleared ✓'; e.currentTarget.style.color='var(--success)'; }}>Clear</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 16px 0 0;">
+    <div class="section-title">Developer & Feature Flags</div>
+    <div class="card">
+      {#each flagsList as flag}
+        <div class="settings-row">
+          <span class="settings-row-icon">{flag.icon}</span>
+          <div class="settings-row-label">{flag.label}</div>
+          <div 
+            style="width: 36px; height: 20px; border-radius: 10px; background: {$featureFlags[flag.key] ? 'var(--success)' : '#D1D5DB'}; position: relative; flex-shrink: 0; cursor: pointer; transition: background-color 0.2s;"
+            onclick={() => setFeatureFlagOverride(flag.key, !$featureFlags[flag.key])}
+          >
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: white; position: absolute; top: 4px; left: {$featureFlags[flag.key] ? '20px' : '4px'}; transition: left 0.2s;"></div>
+          </div>
+        </div>
+      {/each}
+      <div style="padding: 12px 16px; text-align: right;">
+        <button 
+          style="background: none; border: none; color: var(--accent-gold); font-size: 13px; font-weight: 600; cursor: pointer;"
+          onclick={() => {
+            flagsList.forEach(f => setFeatureFlagOverride(f.key, null));
+          }}
+        >
+          Reset to Defaults
+        </button>
       </div>
     </div>
   </div>

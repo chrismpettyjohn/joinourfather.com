@@ -5,19 +5,22 @@ import { ParishEntity } from './entities/parish.entity';
 import { PostEntity } from './entities/post.entity';
 import { CommentEntity } from './entities/comment.entity';
 import { LikeEntity } from './entities/like.entity';
+import { DonationEntity } from './entities/donation.entity';
 import { UserRepository } from './repositories/user.repository';
 import { ParishRepository } from './repositories/parish.repository';
 import { PostRepository } from './repositories/post.repository';
 import { CommentRepository } from './repositories/comment.repository';
 import { LikeRepository } from './repositories/like.repository';
+import { DonationRepository } from './repositories/donation.repository';
 
-const entities = [UserEntity, ParishEntity, PostEntity, CommentEntity, LikeEntity];
+const entities = [UserEntity, ParishEntity, PostEntity, CommentEntity, LikeEntity, DonationEntity];
 const repositories = [
   UserRepository,
   ParishRepository,
   PostRepository,
   CommentRepository,
   LikeRepository,
+  DonationRepository,
 ];
 
 @Global()

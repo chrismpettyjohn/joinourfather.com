@@ -25,7 +25,8 @@
   import LikedBy from './lib/overlays/LikedBy.svelte';
   import ParishPicker from './lib/modals/ParishPicker.svelte';
   import GiveConfirm from './lib/modals/GiveConfirm.svelte';
-  import { activeDetail, activeModal, selectedParish, parishWebsiteId, navigate, parseHash, currentPage } from './lib/stores';
+  import LoginGuard from './lib/components/LoginGuard.svelte';
+  import { activeDetail, activeModal, selectedParish, parishWebsiteId, navigate, parseHash, currentPage, currentUser, authInitialized, checkAuthState, featureFlags } from './lib/stores';
   import { onMount } from 'svelte';
 
   function updateAppMode() {
@@ -43,7 +44,8 @@
 
   parishWebsiteId.subscribe(() => updateAppMode());
 
-  onMount(() => {
+  onMount(async () => {
+    await checkAuthState();
     parseHash();
     window.addEventListener('popstate', () => parseHash());
     updateAppMode();
@@ -63,51 +65,65 @@
   });
 </script>
 
-<div class="page-scroll" id="page-scroll">
-  {#if $parishWebsiteId}
-    <ParishWebsite />
-  {:else if $activeDetail}
-    <!-- Detail overlays render as pages (one screen at a time) -->
-    <ParishDetail />
-    <SaintDetail />
-    <PrayerDetail />
-    <ReadingsDetail />
-    <NotificationsDetail />
-    <PremiumDetail />
-    <CuriousDetail />
-    <SearchDetail />
-    <BookmarksDetail />
-    <SettingsDetail />
-    <OnboardingDetail />
-    <ClaimDetail />
-    <PaymentDetail />
-    <MapOverlay />
-    <ProfileOverlay />
-    <PostDetail />
-    <LikedBy />
-  {:else}
-    <!-- Normal pages -->
-    {#if $currentPage === 'home'}
-      <PageHome />
-    {:else if $currentPage === 'explore'}
-      <PageExplore />
-    {:else if $currentPage === 'pray'}
-      <PagePray />
-    {:else if $currentPage === 'give'}
-      <PageGive />
-    {:else if $currentPage === 'you'}
-      <PageYou />
+{#if !$authInitialized}
+  <div class="app-loading-screen">
+    <div class="app-loading-logo">⛪</div>
+    <div class="app-loading-title">Parish Haven</div>
+    <div class="loading-spinner"></div>
+  </div>
+{:else if !$currentUser}
+  <LoginGuard />
+{:else}
+  <div class="page-scroll" id="page-scroll">
+    {#if $parishWebsiteId}
+      <ParishWebsite />
+    {:else if $activeDetail}
+      <!-- Detail overlays render as pages (one screen at a time) -->
+      <ParishDetail />
+      <SaintDetail />
+      <PrayerDetail />
+      <ReadingsDetail />
+      <NotificationsDetail />
+      <PremiumDetail />
+      <CuriousDetail />
+      <SearchDetail />
+      <BookmarksDetail />
+      <SettingsDetail />
+      <OnboardingDetail />
+      <ClaimDetail />
+      <PaymentDetail />
+      <MapOverlay />
+      <ProfileOverlay />
+      {#if $featureFlags['enable-posts']}
+        <PostDetail />
+        <LikedBy />
+      {/if}
+    {:else}
+      <!-- Normal pages -->
+      {#if $currentPage === 'home'}
+        <PageHome />
+      {:else if $currentPage === 'explore' && $featureFlags['enable-explore']}
+        <PageExplore />
+      {:else if $currentPage === 'pray' && $featureFlags['enable-pray']}
+        <PagePray />
+      {:else if $currentPage === 'give' && $featureFlags['enable-give']}
+        <PageGive />
+      {:else if $currentPage === 'you'}
+        <PageYou />
+      {:else}
+        <PageHome />
+      {/if}
     {/if}
+  </div>
+
+  {#if !$parishWebsiteId}
+    <BottomNav />
   {/if}
-</div>
 
-{#if !$parishWebsiteId}
-  <BottomNav />
+  <!-- Modals -->
+  <ParishPicker />
+  <GiveConfirm />
 {/if}
-
-<!-- Modals -->
-<ParishPicker />
-<GiveConfirm />
 
 <style>
   :global(body) {
@@ -133,5 +149,42 @@
   :global(#app.website-mode .page-scroll) {
     max-width: none !important;
     margin: 0 !important;
+  }
+  
+  .app-loading-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--bg-warm);
+    width: 100%;
+  }
+  .app-loading-logo {
+    font-size: 48px;
+    margin-bottom: 16px;
+    animation: bounce 2s infinite ease-in-out;
+  }
+  .app-loading-title {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 24px;
+  }
+  .loading-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid rgba(212, 160, 84, 0.2);
+    border-radius: 50%;
+    border-top-color: var(--accent-gold);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
   }
 </style>

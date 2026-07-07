@@ -9,9 +9,10 @@
     "start:dev": "nest start --watch",
     "start:prod": "node dist/main",
     "lint": "eslint \"{src,test}/**/*.ts\" --fix",
-    "lint:fix": "pnpm exec eslint \"{src,test}/**/*.ts\" --fix --no-error-on-unmatched-pattern && pnpm exec prettier \"{src,test}/**/*.ts\" --write",
     "test": "jest",
-    "test:e2e": "jest --config ./src/jest-e2e.json"
+    "db:up": "typeorm-ts-node-commonjs migration:run -d src/database/data-source.ts",
+    "db:down": "typeorm-ts-node-commonjs migration:revert -d src/database/data-source.ts",
+    "db:generate": "f() { typeorm-ts-node-commonjs migration:generate -d src/database/data-source.ts src/database/migrations/\"$1\"; }; f"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
@@ -23,11 +24,15 @@
     "bcrypt": "^5.1.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
+    "dotenv": "^17.4.2",
+    "express-session": "^1.19.0",
     "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
     "passport-local": "^1.0.0",
     "pg": "^8.13.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
+    "stripe": "^22.3.0",
     "typeorm": "^0.3.20"
   },
   "devDependencies": {
@@ -38,8 +43,11 @@
     "@parishhaven/config-typescript": "workspace:*",
     "@types/bcrypt": "^5.0.2",
     "@types/express": "^5.0.0",
+    "@types/express-session": "^1.19.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.0.0",
+    "@types/passport": "^1.0.17",
+    "@types/passport-google-oauth20": "^2.0.17",
     "@types/passport-local": "^1.0.38",
     "@types/supertest": "^6.0.0",
     "eslint": "8.57.1",

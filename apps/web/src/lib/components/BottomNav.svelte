@@ -1,13 +1,14 @@
 <script lang="ts">
-  import { currentPage, navigate } from '../stores';
+  import { currentPage, navigate, featureFlags } from '../stores';
   import type { PageId } from '../types';
   import { House, Compass, BookHeart, HandHeart, User } from 'lucide-svelte';
+  import type { FeatureFlagName } from '@parishhaven/types';
 
-  const tabs: { id: PageId; label: string; icon: typeof House }[] = [
+  const tabs: { id: PageId; label: string; icon: typeof House; flag?: FeatureFlagName }[] = [
     { id: 'home', label: 'Home', icon: House },
-    { id: 'explore', label: 'Explore', icon: Compass },
-    { id: 'pray', label: 'Pray', icon: BookHeart },
-    { id: 'give', label: 'Give', icon: HandHeart },
+    { id: 'explore', label: 'Explore', icon: Compass, flag: 'enable-explore' },
+    { id: 'pray', label: 'Pray', icon: BookHeart, flag: 'enable-pray' },
+    { id: 'give', label: 'Give', icon: HandHeart, flag: 'enable-give' },
     { id: 'you', label: 'You', icon: User },
   ];
 
@@ -18,10 +19,12 @@
 
 <nav class="bottom-nav">
   {#each tabs as tab}
-    <button class="nav-item" class:active={$currentPage === tab.id} onclick={() => go(tab.id)}>
-      <span class="nav-icon"><svelte:component this={tab.icon} size={22} /></span>
-      <span class="nav-label">{tab.label}</span>
-    </button>
+    {#if !tab.flag || $featureFlags[tab.flag]}
+      <button class="nav-item" class:active={$currentPage === tab.id} onclick={() => go(tab.id)}>
+        <span class="nav-icon"><svelte:component this={tab.icon} size={22} /></span>
+        <span class="nav-label">{tab.label}</span>
+      </button>
+    {/if}
   {/each}
 </nav>
 

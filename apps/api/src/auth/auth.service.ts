@@ -35,4 +35,35 @@ export class AuthService {
   async findById(id: string): Promise<UserEntity | null> {
     return this.userRepository.findById(id);
   }
+
+  async findOrCreateGoogleUser(
+    googleId: string,
+    email: string,
+    name: string,
+    avatarUrl?: string,
+  ): Promise<UserEntity> {
+    let user = await this.userRepository.findOne({
+      where: [{ googleId }, { email }],
+    });
+
+    if (user) {
+      if (!user.googleId) {
+        user.googleId = googleId;
+        if (avatarUrl && !user.avatar) {
+          user.avatar = avatarUrl;
+        }
+        await this.userRepository.save(user);
+      }
+      return user;
+    }
+
+    user = this.userRepository.create({
+      googleId,
+      email,
+      name,
+      avatar: avatarUrl || null,
+      password: null,
+    });
+    return this.userRepository.save(user);
+  }
 }

@@ -1,9 +1,7 @@
 import { Controller, Get, Param, Query, NotFoundException } from '@nestjs/common';
 import { PaginatedWire } from '@parishhaven/types';
-import { SaintRepository } from '../database/repositories/saint.repository';
+import { SaintRepository, SaintEntity } from '@parishhaven/backend';
 import { SaintWireDTO } from './saint.dto';
-import { SaintEntity } from '../database/entities/saint.entity';
-
 @Controller('saint')
 export class SaintController {
   constructor(private readonly saintRepository: SaintRepository) {}

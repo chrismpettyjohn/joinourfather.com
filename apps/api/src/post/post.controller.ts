@@ -1,10 +1,7 @@
 import { Controller, Get, Post, Delete, Param, Query, Body, UnauthorizedException, NotFoundException, ConflictException } from '@nestjs/common';
-import { PostRepository } from '../database/repositories/post.repository';
-import { LikeRepository } from '../database/repositories/like.repository';
-import { CommentRepository } from '../database/repositories/comment.repository';
+import { PostRepository, LikeRepository, CommentRepository, UserEntity } from '@parishhaven/backend';
 import { CreatePostInputDTO, CreateCommentInputDTO, PostWireDTO, CommentWireDTO, LikeWireDTO, LikeResponseWireDTO, UnlikeResponseWireDTO } from './post.dto';
 import { GetUser } from '../auth/get-user.decorator';
-import { UserEntity } from '../database/entities/user.entity';
 import { PaginatedWire } from '@parishhaven/types';
 
 @Controller('post')

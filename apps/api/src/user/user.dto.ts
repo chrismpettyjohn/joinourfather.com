@@ -1,6 +1,6 @@
 import { IsString, IsOptional } from 'class-validator';
 import { UpdateUserInput, UserWire } from '@parishhaven/types';
-import { UserEntity } from '../database/entities/user.entity';
+import { UserEntity } from '@parishhaven/backend';
 
 export class UpdateUserInputDTO implements UpdateUserInput {
   @IsString()

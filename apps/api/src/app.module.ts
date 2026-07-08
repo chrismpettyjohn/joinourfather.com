@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
-import { HealthModule } from './health/health.module';
-import { DatabaseModule } from './database/database.module';
+import { HealthModule, DatabaseModule } from '@parishhaven/backend';
 import { AuthModule } from './auth/auth.module';
 import { ParishModule } from './parish/parish.module';
 import { UserModule } from './user/user.module';

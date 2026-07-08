@@ -4,7 +4,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import session from 'express-session';
 import passport from 'passport';
 import { AppModule } from '../app.module';
-import { UserRepository } from '../database/repositories/user.repository';
+import { UserRepository } from '@parishhaven/backend';
 import { GoogleStrategy } from './google.strategy';
 
 describe('AuthController & GoogleStrategy (e2e)', () => {

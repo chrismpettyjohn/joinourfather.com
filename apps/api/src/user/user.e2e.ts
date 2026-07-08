@@ -2,7 +2,7 @@ import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppModule } from '../app.module';
-import { UserRepository } from '../database/repositories/user.repository';
+import { UserRepository } from '@parishhaven/backend';
 
 describe('UserController (e2e)', () => {
   let app: INestApplication;

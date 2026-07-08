@@ -1,0 +1,58 @@
+[
+  {
+    "name": "St. Onuphrius",
+    "feastDate": "06-12",
+    "patronage": ["Hermits", "Weavers"],
+    "biography": "St. Onuphrius was a 4th-century hermit who lived in the Egyptian desert for 70 years. He is the patron saint of hermits and is remembered for his extreme asceticism and deep prayer life.",
+    "prayer": "O St. Onuphrius, you who abandoned all worldly pursuits to seek God alone in the wilderness, pray for us that we may find time for silence and prayer in our busy lives. Amen.",
+    "avatar": "🕯️"
+  },
+  {
+    "name": "St. Francis of Assisi",
+    "feastDate": "10-04",
+    "patronage": ["Animals", "Environment", "Italy"],
+    "biography": "St. Francis of Assisi was an Italian Catholic friar, deacon, and mystic who founded the Franciscans. He is known for his love of animals, the environment, and his embrace of poverty.",
+    "prayer": "Lord, make me an instrument of your peace. Where there is hatred, let me sow love; where there is injury, pardon; where there is doubt, faith. Amen.",
+    "avatar": "🦜"
+  },
+  {
+    "name": "St. Anthony of Padua",
+    "feastDate": "06-13",
+    "patronage": ["Lost Things", "Lost Souls", "Travelers"],
+    "biography": "St. Anthony of Padua was a Portuguese Catholic priest and friar of the Franciscan Order. He is widely known for his powerful preaching, expert knowledge of scripture, and as the patron saint for the recovery of lost items.",
+    "prayer": "O gentle and loving St. Anthony, whose heart was ever full of human sympathy, whisper my petition into the ears of the Sweet Infant Jesus, who loved to be folded in your arms. Amen.",
+    "avatar": "🏜️"
+  },
+  {
+    "name": "St. Benedict of Nursia",
+    "feastDate": "07-11",
+    "patronage": ["Monks", "Students", "Europe"],
+    "biography": "St. Benedict of Nursia is a Christian saint who is venerated in the Eastern Orthodox, Catholic, and Anglican Churches. He is the patron saint of Europe and is known as the founder of Western Christian monasticism.",
+    "prayer": "Gracious and Holy Father, give us wisdom to perceive You, intelligence to understand You, diligence to seek You, and patience to wait for You. Amen.",
+    "avatar": "📖"
+  },
+  {
+    "name": "St. Therese of Lisieux",
+    "feastDate": "10-01",
+    "patronage": ["Florists", "Missionaries", "Pilgrims"],
+    "biography": "St. Therese of Lisieux, also known as 'The Little Flower', was a French Catholic Discalced Carmelite nun who is widely venerated in modern times. She is known for her 'Little Way' of spiritual simplicity and trust.",
+    "prayer": "O Little Flower of Jesus, please choose a rose from the heavenly gardens and send it to me with a message of love. Ask God to grant the favors I implore. Amen.",
+    "avatar": "🌹"
+  },
+  {
+    "name": "St. Thomas Aquinas",
+    "feastDate": "01-28",
+    "patronage": ["Students", "Scholars", "Universities"],
+    "biography": "St. Thomas Aquinas was an Italian Dominican friar, philosopher, Catholic priest, and Doctor of the Church. He is immensely influential in Western philosophy and theology, particularly through his Summa Theologiae.",
+    "prayer": "Creator of all things, true source of light and wisdom, origin of all being, graciously let a ray of your light penetrate into the darkness of my understanding. Amen.",
+    "avatar": "🦉"
+  },
+  {
+    "name": "St. Augustine of Hippo",
+    "feastDate": "08-28",
+    "patronage": ["Theologians", "Printers", "Sore Eyes"],
+    "biography": "St. Augustine of Hippo was a theologian, philosopher, and the bishop of Hippo Regius in Numidia, Roman North Africa. His writings, including The Confessions and The City of God, laid the foundation for much of Western Christian theology.",
+    "prayer": "Too late have I loved You, O Beauty so ancient and so new, too late have I loved You! Behold, You were within me, while I was outside. Amen.",
+    "avatar": "✍️"
+  }
+]

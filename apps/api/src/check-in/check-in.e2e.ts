@@ -4,7 +4,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import session from 'express-session';
 import passport from 'passport';
 import { AppModule } from '../app.module';
-import { ParishRepository } from '../database/repositories/parish.repository';
+import { ParishRepository } from '@parishhaven/backend';
 
 describe('CheckInController (e2e)', () => {
   let app: INestApplication;

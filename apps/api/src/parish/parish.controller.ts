@@ -1,5 +1,5 @@
 import { Controller, Get, Param, Query, NotFoundException } from '@nestjs/common';
-import { ParishRepository } from '../database/repositories/parish.repository';
+import { ParishRepository } from '@parishhaven/backend';
 import { ParishWireDTO } from './parish.dto';
 import { PaginatedWire } from '@parishhaven/types';
 

@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { UserEntity } from './database/entities/user.entity';
+import { UserEntity } from '@parishhaven/backend';
 
 export interface RequestWithUser extends Request {
   user?: UserEntity;

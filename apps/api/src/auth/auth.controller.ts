@@ -4,7 +4,7 @@ import { AuthGuard } from '@nestjs/passport';
 import { AuthRegisterInputDTO, AuthWireDTO, MessageResponseWireDTO } from './auth.dto';
 import type { RequestWithUser, AuthenticatedRequest } from '../app';
 import { GetUser } from './get-user.decorator';
-import { UserEntity } from '../database/entities/user.entity';
+import { UserEntity } from '@parishhaven/backend';
 import type { Response } from 'express';
 
 @Controller('auth')

@@ -1,6 +1,7 @@
 packages:
   - 'apps/*'
   - 'libs/*'
+  - 'scripts/*'
 allowBuilds:
   bcrypt: true
   esbuild: true

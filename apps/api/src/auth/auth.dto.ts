@@ -15,7 +15,7 @@ export class AuthRegisterInputDTO implements AuthRegisterInput {
   name!: string;
 }
 
-import { UserEntity } from '../database/entities/user.entity';
+import { UserEntity } from '@parishhaven/backend';
 
 export class AuthWireDTO implements AuthWire {
   user!: {

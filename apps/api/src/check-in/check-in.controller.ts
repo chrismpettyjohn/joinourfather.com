@@ -1,8 +1,7 @@
 import { Controller, Get, Post, Body, UnauthorizedException, NotFoundException } from '@nestjs/common';
-import { CheckInRepository } from '../database/repositories/check-in.repository';
+import { CheckInRepository, UserEntity } from '@parishhaven/backend';
 import { CreateCheckInInputDTO, CheckInWireDTO } from './check-in.dto';
 import { GetUser } from '../auth/get-user.decorator';
-import { UserEntity } from '../database/entities/user.entity';
 
 @Controller('check-in')
 export class CheckInController {

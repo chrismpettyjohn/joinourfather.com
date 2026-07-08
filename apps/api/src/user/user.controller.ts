@@ -1,9 +1,7 @@
 import { Controller, Get, Put, Param, Body, UnauthorizedException, NotFoundException } from '@nestjs/common';
-import { UserRepository } from '../database/repositories/user.repository';
-import { PostRepository } from '../database/repositories/post.repository';
+import { UserRepository, PostRepository, UserEntity } from '@parishhaven/backend';
 import { UpdateUserInputDTO, UserWireDTO } from './user.dto';
 import { GetUser } from '../auth/get-user.decorator';
-import { UserEntity } from '../database/entities/user.entity';
 
 @Controller('user')
 export class UserController {

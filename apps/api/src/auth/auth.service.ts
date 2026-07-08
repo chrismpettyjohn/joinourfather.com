@@ -1,6 +1,5 @@
 import { Injectable, ConflictException, UnauthorizedException } from '@nestjs/common';
-import { UserRepository } from '../database/repositories/user.repository';
-import { UserEntity } from '../database/entities/user.entity';
+import { UserRepository, UserEntity } from '@parishhaven/backend';
 
 @Injectable()
 export class AuthService {

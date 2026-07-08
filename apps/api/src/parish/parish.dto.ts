@@ -1,5 +1,5 @@
 import { ParishWire, PaginationWire, PaginatedWire } from '@parishhaven/types';
-import { ParishEntity } from '../database/entities/parish.entity';
+import { ParishEntity } from '@parishhaven/backend';
 
 export class ParishWireDTO implements ParishWire {
   id!: string;

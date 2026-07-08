@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import Stripe from 'stripe';
-import { ParishRepository } from '../database/repositories/parish.repository';
-import { DonationRepository } from '../database/repositories/donation.repository';
+import { ParishRepository, DonationRepository } from '@parishhaven/backend';
 
 @Injectable()
 export class DonationService {

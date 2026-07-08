@@ -1,8 +1,6 @@
 import { IsNotEmpty, IsString, IsOptional, IsBoolean } from 'class-validator';
 import { CreatePostInput, CreateCommentInput, PostWire, CommentWire, LikeWire, PaginatedWire, PaginationWire, LikeResponseWire, UnlikeResponseWire } from '@parishhaven/types';
-import { PostEntity } from '../database/entities/post.entity';
-import { CommentEntity } from '../database/entities/comment.entity';
-import { LikeEntity } from '../database/entities/like.entity';
+import { PostEntity, CommentEntity, LikeEntity } from '@parishhaven/backend';
 
 export class CreatePostInputDTO implements CreatePostInput {
   @IsString()

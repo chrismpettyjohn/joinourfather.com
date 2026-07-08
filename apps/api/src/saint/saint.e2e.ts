@@ -2,7 +2,7 @@ import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppModule } from '../app.module';
-import { SaintRepository } from '../database/repositories/saint.repository';
+import { SaintRepository } from '@parishhaven/backend';
 
 describe('SaintController (e2e)', () => {
   let app: INestApplication;

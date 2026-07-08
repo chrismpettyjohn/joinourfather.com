@@ -1,13 +1,19 @@
 import { writable, get } from 'svelte/store';
 import type { PageId, ScheduleView } from './types';
-import { AuthSDK, DonationSDK, FeatureFlagsSDK } from '@parishhaven/sdk';
-import { type FeatureFlagName, getAllFeatureFlags } from '@parishhaven/types';
+import { AuthSDK, DonationSDK, FeatureFlagsSDK, ParishSDK, CheckInSDK, SaintSDK } from '@parishhaven/sdk';
+import { type FeatureFlagName, getAllFeatureFlags, type CheckInWire, type SaintWire } from '@parishhaven/types';
 
 export const authSDK = new AuthSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
 export const donationSDK = new DonationSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
 export const featureFlagsSDK = new FeatureFlagsSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
+export const parishSDK = new ParishSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
+export const checkInSDK = new CheckInSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
+export const saintSDK = new SaintSDK(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
 export const currentUser = writable<any | null>(null);
 export const authInitialized = writable<boolean>(false);
+export const checkIns = writable<CheckInWire[]>([]);
+export const todaySaint = writable<SaintWire | null>(null);
+export const selectedSaint = writable<SaintWire | null>(null);
 
 const getInitialFlags = () => {
   if (typeof document === 'undefined') {
@@ -326,17 +332,58 @@ export function setFeatureFlagOverride(flag: FeatureFlagName, val: boolean | nul
   featureFlags.set(getAllFeatureFlags(document.cookie));
 }
 
+export async function loadCheckIns() {
+  try {
+    const data = await checkInSDK.listMyCheckIns();
+    checkIns.set(data || []);
+  } catch (err) {
+    console.error('Failed to load check-ins', err);
+  }
+}
+
+export async function checkInParish(parishId: string, notes: string) {
+  try {
+    const newCheckIn = await checkInSDK.checkIn({ parishId, notes });
+    checkIns.update(list => [newCheckIn, ...list]);
+    return newCheckIn;
+  } catch (err: any) {
+    console.error('Failed to record check-in', err);
+    alert('Failed to record check-in: ' + (err.message || err));
+    throw err;
+  }
+}
+
+export async function loadTodaySaint() {
+  try {
+    const data = await saintSDK.getToday();
+    todaySaint.set(data || null);
+  } catch (err) {
+    console.error('Failed to load today saint', err);
+  }
+}
+
+export async function loadSaintDetails(id: string) {
+  try {
+    const data = await saintSDK.getById(id);
+    selectedSaint.set(data || null);
+  } catch (err) {
+    console.error('Failed to load saint details', err);
+  }
+}
+
 export async function checkAuthState() {
   try {
     await Promise.all([
       authSDK.me().then(res => {
         if (res && res.user) {
           currentUser.set(res.user);
+          loadCheckIns();
         } else {
           currentUser.set(null);
         }
       }),
-      syncFeatureFlags()
+      syncFeatureFlags(),
+      loadTodaySaint()
     ]);
   } catch (err) {
     console.error('Failed to fetch auth state / feature flags:', err);
@@ -350,6 +397,7 @@ export async function loginUser(input: any) {
   const res = await authSDK.login(input);
   if (res && res.user) {
     currentUser.set(res.user);
+    loadCheckIns();
   }
   return res;
 }
@@ -358,6 +406,7 @@ export async function registerUser(input: any) {
   const res = await authSDK.register(input);
   if (res && res.user) {
     currentUser.set(res.user);
+    loadCheckIns();
   }
   return res;
 }
@@ -369,6 +418,7 @@ export async function logoutUser() {
     console.error('Logout error:', err);
   } finally {
     currentUser.set(null);
+    checkIns.set([]);
     navigate('home');
   }
 }

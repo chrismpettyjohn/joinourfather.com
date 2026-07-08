@@ -11,10 +11,12 @@ export class ParishController {
   async findAll(
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
+    @Query('tags') tags?: string,
   ): Promise<PaginatedWire<ParishWireDTO>> {
     const pPage = page ? parseInt(page, 10) : 1;
     const pPageSize = pageSize ? parseInt(pageSize, 10) : 20;
-    const { data, total } = await this.parishRepository.findAllPaginated(pPage, pPageSize);
+    const parsedTags = tags ? tags.split(',').map(t => t.trim()).filter(Boolean) : undefined;
+    const { data, total } = await this.parishRepository.findAllPaginated(pPage, pPageSize, parsedTags);
     
     return {
       data: data.map((parish) => ParishWireDTO.fromEntity(parish)),

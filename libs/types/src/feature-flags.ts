@@ -46,10 +46,7 @@ export function parseCookies(cookieString: string): Record<string, string> {
  * Checks for a cookie override of the format `ff_<flag-name>=true|false`.
  * Falls back to the default flag configuration if no override cookie is set.
  */
-export function getFeatureFlag(
-  flag: FeatureFlagName,
-  cookieString?: string | null
-): boolean {
+export function getFeatureFlag(flag: FeatureFlagName, cookieString?: string | null): boolean {
   if (!cookieString) {
     return FEATURE_FLAG_DEFAULTS[flag] ?? false;
   }
@@ -69,9 +66,7 @@ export function getFeatureFlag(
 /**
  * Returns all feature flags evaluated with their defaults and cookie overrides.
  */
-export function getAllFeatureFlags(
-  cookieString?: string | null
-): Record<FeatureFlagName, boolean> {
+export function getAllFeatureFlags(cookieString?: string | null): Record<FeatureFlagName, boolean> {
   const flags = {} as Record<FeatureFlagName, boolean>;
   const keys = Object.keys(FEATURE_FLAG_DEFAULTS) as FeatureFlagName[];
   for (const flag of keys) {

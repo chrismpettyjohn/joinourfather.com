@@ -1,5 +1,6 @@
 import type { DonationSessionResponseWire, StripeOnboardResponseWire } from '@parishhaven/types';
-import { BaseSDK } from './base.sdk.js';
+
+import { BaseSDK } from './base.sdk';
 
 export class DonationSDK extends BaseSDK {
   onboardStripe(parishId: string) {

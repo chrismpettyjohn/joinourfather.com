@@ -1,5 +1,15 @@
-import type { PostWire, FeedWire, CommentWire, LikeWire, CreatePostInput, CreateCommentInput, LikeResponseWire, UnlikeResponseWire } from '@parishhaven/types';
-import { BaseSDK } from './base.sdk.js';
+import type {
+  PostWire,
+  FeedWire,
+  CommentWire,
+  LikeWire,
+  CreatePostInput,
+  CreateCommentInput,
+  LikeResponseWire,
+  UnlikeResponseWire,
+} from '@parishhaven/types';
+
+import { BaseSDK } from './base.sdk';
 
 export class PostSDK extends BaseSDK {
   getFeed(parishId?: string, page = 1, pageSize = 20) {

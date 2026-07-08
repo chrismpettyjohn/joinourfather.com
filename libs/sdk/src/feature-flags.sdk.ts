@@ -1,5 +1,6 @@
 import { type FeatureFlagsWire } from '@parishhaven/types';
-import { BaseSDK } from './base.sdk.js';
+
+import { BaseSDK } from './base.sdk';
 
 export class FeatureFlagsSDK extends BaseSDK {
   getAll() {

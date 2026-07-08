@@ -7,6 +7,8 @@ import { UserModule } from './user/user.module';
 import { PostModule } from './post/post.module';
 import { DonationModule } from './donation/donation.module';
 import { FeatureFlagsModule } from './feature-flags/feature-flags.module';
+import { CheckInModule } from './check-in/check-in.module';
+import { SaintModule } from './saint/saint.module';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { FeatureFlagsModule } from './feature-flags/feature-flags.module';
     PostModule,
     DonationModule,
     FeatureFlagsModule,
+    CheckInModule,
+    SaintModule,
   ],
 })
 export class AppModule {}

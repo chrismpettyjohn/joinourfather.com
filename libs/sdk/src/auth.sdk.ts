@@ -1,5 +1,6 @@
 import type { LoginInput, RegisterInput, AuthWire, MessageResponseWire } from '@parishhaven/types';
-import { BaseSDK } from './base.sdk.js';
+
+import { BaseSDK } from './base.sdk';
 
 export class AuthSDK extends BaseSDK {
   register(input: RegisterInput) {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { showDetail, navigate, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, featureFlags } from '../stores';
+  import { showDetail, navigate, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, featureFlags, todaySaint, loadSaintDetails } from '../stores';
 </script>
 
 <div class="app-page active">
@@ -23,9 +23,9 @@
       <div style="color: rgba(255,255,255,0.5); font-size: 12px;">▾</div>
     </div>
   </div>
-  <div onclick={() => showDetail('saint')} style="margin-top: 8px; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
-    <div style="font-size: 14px; opacity: 0.7;">🕯️</div>
-    <div style="font-size: 12px; color: rgba(255,255,255,0.6); flex: 1;">Feast of St. Onuphrius, Hermit</div>
+  <div onclick={() => { if ($todaySaint) { loadSaintDetails($todaySaint.id); } showDetail('saint'); }} style="margin-top: 8px; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+    <div style="font-size: 14px; opacity: 0.7;">{$todaySaint ? $todaySaint.avatar : '🕯️'}</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.6); flex: 1;">Feast of {$todaySaint ? $todaySaint.name : 'St. Onuphrius'}</div>
     <div style="color: rgba(255,255,255,0.4); font-size: 12px;">›</div>
   </div>
 </div>
@@ -223,5 +223,65 @@
 </div>
 
 <div style="height: 24px;"></div>
+{:else}
+  <!-- Content shown when feed is disabled -->
+  
+  <!-- Daily Gospel / Readings Card -->
+  <div style="padding: 16px 16px 4px;">
+    <div class="section-title" style="margin-bottom: 0; padding: 0;">Daily Scripture</div>
+  </div>
+  <div class="card card-padded" style="margin: 0 16px 12px; border-left: 4px solid var(--accent-gold); cursor: pointer;" onclick={() => showDetail('readings')}>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+      <span style="font-size: 11px; background: rgba(212,160,84,0.1); color: var(--accent-gold); padding: 3px 8px; border-radius: 6px; font-weight: 700; letter-spacing: 0.5px;">DAILY GOSPEL</span>
+      <span style="font-size: 11px; color: var(--text-light); font-weight: 600;">Matthew 5:17-19</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text); line-height: 1.6; font-style: italic; font-weight: 500; margin-bottom: 12px;">
+      "Do not think that I have come to abolish the law or the prophets. I have come not to abolish but to fulfill."
+    </p>
+    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--accent-gold);">
+      <span>Read full readings</span>
+      <span>›</span>
+    </div>
+  </div>
+
+  <!-- Saint of the Day Card -->
+  <div style="padding: 8px 16px 4px;">
+    <div class="section-title" style="margin-bottom: 0; padding: 0;">Saint of the Day</div>
+  </div>
+  <div class="card" style="margin: 0 16px 16px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;" onclick={() => { if ($todaySaint) { loadSaintDetails($todaySaint.id); } showDetail('saint'); }}>
+    <div style="height: 90px; background: linear-gradient(135deg, var(--accent-gold), #C89530); display: flex; align-items: center; padding: 16px; gap: 14px; position: relative;">
+      <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.2) 0%, transparent 60%);"></div>
+      <div style="width: 46px; height: 46px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; border: 2px solid rgba(255,255,255,0.3); z-index: 1;">{$todaySaint ? $todaySaint.avatar : '🕯️'}</div>
+      <div style="z-index: 1;">
+        <div style="font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--primary);">{$todaySaint ? $todaySaint.name : 'St. Onuphrius'}</div>
+        <div style="font-size: 11px; color: rgba(27,20,100,0.6); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Feast Day · {$todaySaint ? $todaySaint.feastDate : 'June 12'}</div>
+      </div>
+    </div>
+    <div style="padding: 14px; background: var(--card);">
+      <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px; font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+        "{$todaySaint ? $todaySaint.prayer : 'O St. Onuphrius, you who abandoned all worldly pursuits to seek God alone...'}"
+      </p>
+      <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--accent-gold);">
+        <span>Read biography & prayer</span>
+        <span>›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pilgrimage Passport progress summary -->
+  <div style="padding: 8px 16px 4px;">
+    <div class="section-title" style="margin-bottom: 0; padding: 0;">My Pilgrimage Progress</div>
+  </div>
+  <div class="card card-padded" style="margin: 0 16px 24px; cursor: pointer; background: linear-gradient(135deg, rgba(27,20,100,0.02), rgba(212,160,84,0.02)); border: 1.5px dashed var(--border);" onclick={() => navigate('you')}>
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <div style="width: 44px; height: 44px; background: var(--bg-warm); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">🗺️</div>
+      <div style="flex: 1;">
+        <div style="font-size: 14px; font-weight: 700; color: var(--text);">Collect stamp badges</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">Check in at parishes to build your personal passport.</div>
+      </div>
+      <span style="font-size: 16px; color: var(--text-light);">›</span>
+    </div>
+  </div>
+  <div style="height: 24px;"></div>
 {/if}
 </div>

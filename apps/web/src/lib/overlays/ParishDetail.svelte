@@ -1,7 +1,29 @@
 <script lang="ts">
-  import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, setParishTab, parishTab, selectedParish, openParishWebsite } from '../stores';
+  import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, setParishTab, parishTab, selectedParish, openParishWebsite, checkIns, checkInParish } from '../stores';
 
   let expandedClergy: string | null = 'james';
+  let checkInNotes = '';
+  let checkingIn = false;
+  let checkInSuccess = false;
+
+  async function handleCheckIn() {
+    if (checkingIn) return;
+    checkingIn = true;
+    try {
+      await checkInParish($selectedParish, checkInNotes);
+      checkInNotes = '';
+      checkInSuccess = true;
+      setTimeout(() => {
+        checkInSuccess = false;
+      }, 3000);
+    } catch (err) {
+      // handled in store
+    } finally {
+      checkingIn = false;
+    }
+  }
+
+  $: parishCheckIns = $checkIns.filter(c => c.parishId === $selectedParish);
 
   function toggleClergy(name: string) {
     expandedClergy = expandedClergy === name ? null : name;
@@ -11,7 +33,7 @@
     const tabs = document.querySelectorAll('#detail-parish .parish-tab-fb');
     tabs.forEach(function(t) { t.classList.remove('active'); (t as HTMLElement).style.color = 'var(--text-light)'; (t as HTMLElement).style.borderBottomColor = 'transparent'; });
     document.querySelectorAll('.parish-tab-content').forEach(function(c) { (c as HTMLElement).classList.remove('active'); });
-    const tabIndex = tabName === 'schedule' ? 0 : tabName === 'posts' ? 1 : tabName === 'media' ? 2 : 3;
+    const tabIndex = tabName === 'schedule' ? 0 : tabName === 'passport' ? 1 : tabName === 'media' ? 2 : 3;
     if (tabs[tabIndex]) { tabs[tabIndex].classList.add('active'); (tabs[tabIndex] as HTMLElement).style.color = 'var(--primary)'; (tabs[tabIndex] as HTMLElement).style.borderBottomColor = 'var(--primary)'; }
     const contentEl = document.getElementById('parish-tab-' + tabName);
     if (contentEl) contentEl.classList.add('active');
@@ -129,7 +151,7 @@
 <!-- Tabs -->
 <div style="display: flex; border-bottom: 2px solid #E5E1D8; margin: 0;">
   <div class="parish-tab-fb active" onclick={() => showParishTab('schedule')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Schedule</div>
-  <div class="parish-tab-fb" onclick={() => showParishTab('posts')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Posts</div>
+  <div class="parish-tab-fb" onclick={() => showParishTab('passport')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Passport</div>
   <div class="parish-tab-fb" onclick={() => showParishTab('media')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Media</div>
   <div class="parish-tab-fb" onclick={() => showParishTab('about')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>About</div>
 </div>
@@ -314,43 +336,68 @@
   </div>
 </div>
 
-<!-- Posts tab -->
-<div class="parish-tab-content" id="parish-tab-posts">
+<!-- Passport tab -->
+<div class="parish-tab-content" id="parish-tab-passport">
   <div style="padding: 16px;">
-    <div style="background: var(--card); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 12px;">
-      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px;">
-        <div style="width: 28px; height: 28px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; flex-shrink: 0;">SM</div>
-        <div style="flex: 1;">
-          <div style="font-size: 13px; font-weight: 600;">St. Mary's</div>
-          <div style="font-size: 11px; color: var(--text-light);">2h ago</div>
+    <!-- Record Visit card -->
+    <div class="card card-padded" style="margin-bottom: 16px; border: 1.5px solid var(--accent-gold); background: linear-gradient(135deg, rgba(212,160,84,0.02), rgba(27,20,100,0.02));">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+        <span style="font-size: 24px;">📍</span>
+        <div>
+          <div style="font-size: 15px; font-weight: 700; color: var(--primary);">Pilgrimage Check-In</div>
+          <div style="font-size: 12px; color: var(--text-secondary);">Record your visit and save a private prayer reflection.</div>
         </div>
-        <div style="font-size: 10px; background: #EEF0FF; color: var(--primary); padding: 2px 8px; border-radius: 6px; font-weight: 600;">ANNOUNCEMENT</div>
       </div>
-      <div style="padding: 0 14px 12px; font-size: 14px; color: var(--text); line-height: 1.5;">Join us this Sunday for our patronal feast! Special Mass at 10:30 AM followed by a parish picnic. 🎉</div>
-      <div style="height: 100px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); display: flex; align-items: center; justify-content: center;">
-        <div style="text-align: center;"><div style="font-size: 32px;">🎉</div><div style="font-size: 12px; color: rgba(255,255,255,0.9); margin-top: 2px; font-weight: 500;">Patronal Feast · Sunday 10:30 AM</div></div>
+
+      {#if checkInSuccess}
+        <div style="background: rgba(5,150,105,0.1); border: 1px solid var(--success); color: var(--success); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600; margin-bottom: 12px; animation: bounce 0.3s;">
+          ✓ Visit successfully recorded in your passport!
+        </div>
+      {/if}
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <textarea
+          bind:value={checkInNotes}
+          placeholder="Write your private journal notes here (e.g., homily thoughts, prayer intentions)..."
+          rows="3"
+          style="width: 100%; border: 1px solid var(--border); border-radius: var(--radius-xs); padding: 10px; font-family: inherit; font-size: 13px; resize: none; outline: none; background: var(--bg); color: var(--text);"
+        ></textarea>
+        <button
+          class="btn btn-gold btn-block"
+          style="min-height: 40px; font-size: 13px;"
+          onclick={handleCheckIn}
+          disabled={checkingIn}
+        >
+          {checkingIn ? 'Recording...' : '✦ Record Visit'}
+        </button>
       </div>
-      <div style="padding: 10px 14px; display: flex; gap: 16px;"><span style="font-size: 13px;">❤️ 13</span><span style="font-size: 13px;">💬 5</span></div>
     </div>
 
-    <div style="background: var(--card); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 12px;">
-      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px;">
-        <div style="width: 28px; height: 28px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; flex-shrink: 0;">SM</div>
-        <div style="flex: 1;">
-          <div style="font-size: 13px; font-weight: 600;">St. Mary's</div>
-          <div style="font-size: 11px; color: var(--text-light);">Yesterday</div>
-        </div>
-        <div style="font-size: 10px; background: #F3E8FF; color: #7C3AED; padding: 2px 8px; border-radius: 6px; font-weight: 600;">VIDEO</div>
+    <!-- Timeline of previous check-ins -->
+    <div style="font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 12px;">My Visit History ({parishCheckIns.length})</div>
+    {#if parishCheckIns.length === 0}
+      <div class="card card-padded" style="text-align: center; color: var(--text-light); font-size: 13px; padding: 30px 10px;">
+        No previous visits logged for this parish yet. Your spiritual logs are private to you.
       </div>
-      <div style="padding: 0 14px 12px; font-size: 14px; color: var(--text); line-height: 1.5;">Father Michael's homily — "Grace in Ordinary Time"</div>
-      <div style="height: 90px; margin: 0 14px 12px; background: #111; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick={() => alert('Video player coming soon')}>
-        <div style="width: 44px; height: 44px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-          <div style="width: 0; height: 0; border-left: 16px solid var(--primary); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 3px;"></div>
-        </div>
-        <div style="position: absolute; bottom: 8px; right: 22px; font-size: 10px; background: rgba(0,0,0,0.7); color: white; padding: 2px 6px; border-radius: 4px;">12:34</div>
+    {:else}
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        {#each parishCheckIns as checkIn}
+          <div class="card card-padded" style="border-left: 4px solid var(--accent-gold); margin-bottom: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 12px; font-weight: 700; color: var(--primary);">Checked In</span>
+              <span style="font-size: 11px; color: var(--text-light);">{new Date(checkIn.visitedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+            </div>
+            {#if checkIn.notes}
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; font-style: italic; white-space: pre-wrap; margin: 0;">
+                "{checkIn.notes}"
+              </p>
+            {:else}
+              <span style="font-size: 12px; color: var(--text-light); font-style: italic;">No reflection notes saved.</span>
+            {/if}
+          </div>
+        {/each}
       </div>
-      <div style="padding: 10px 14px; display: flex; gap: 16px;"><span style="font-size: 13px;">❤️ 21</span><span style="font-size: 13px;">💬 8</span></div>
-    </div>
+    {/if}
   </div>
 </div>
 

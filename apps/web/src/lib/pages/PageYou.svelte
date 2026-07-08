@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { showDetail, theme, currentUser, logoutUser } from '../stores';
+  import { showDetail, theme, currentUser, logoutUser, checkIns } from '../stores';
 </script>
 
 <div class="app-page active">
@@ -14,8 +14,63 @@
   </div>
 </div>
 
-<!-- My Parishes -->
+<!-- Pilgrimage Passport -->
 <div style="padding: 16px 0 0;">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 16px; margin-bottom: 10px;">
+    <div class="section-title" style="margin: 0; padding: 0;">Pilgrimage Passport</div>
+    <span style="font-size: 12px; background: var(--accent-gold); color: var(--primary); padding: 2px 8px; border-radius: 12px; font-weight: 700;">{$checkIns.length} VISITS</span>
+  </div>
+
+  {#if $checkIns.length === 0}
+    <div class="card card-padded" style="text-align: center; color: var(--text-light); font-size: 13px; margin: 0 16px 12px; padding: 24px 10px;">
+      <span style="font-size: 28px; display: block; margin-bottom: 8px;">🗺️</span>
+      Your passport is empty. Start check-ins at nearby parishes!
+    </div>
+  {:else}
+    <!-- Stamps Horizontal Scroll -->
+    <div style="display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none;">
+      {#each $checkIns as checkIn}
+        <div class="card" style="flex: 0 0 110px; width: 110px; padding: 12px 8px; text-align: center; background: linear-gradient(135deg, {checkIn.parishGradient || 'var(--primary), var(--accent-gold)'}); border: 1px solid rgba(255,255,255,0.2); box-shadow: var(--shadow); position: relative; border-radius: var(--radius-sm); overflow: hidden; cursor: pointer;" onclick={() => { showDetail('parish'); }}>
+          <!-- Vignette / Stamp border effect -->
+          <div style="position: absolute; inset: 3px; border: 1px dashed rgba(255,255,255,0.4); border-radius: 8px; pointer-events: none;"></div>
+          
+          <div style="font-size: 22px; margin-bottom: 4px; text-shadow: 0 2px 4px rgba(0,0,0,0.15);">{checkIn.parishAvatar || '⛪'}</div>
+          
+          <div style="font-size: 11px; font-weight: 700; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 2px;">
+            {checkIn.parishName || 'Parish'}
+          </div>
+          
+          <div style="font-size: 9px; color: rgba(255,255,255,0.85); text-shadow: 0 1px 1px rgba(0,0,0,0.2); font-weight: 600;">
+            {new Date(checkIn.visitedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+          </div>
+        </div>
+      {/each}
+    </div>
+
+    <!-- Private Prayer Journal Entries -->
+    {#if $checkIns.filter(c => c.notes).length > 0}
+      <div style="padding: 0 16px 12px;">
+        <div style="font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 8px;">My Prayer Journal</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          {#each $checkIns.filter(c => c.notes) as checkIn}
+            <div class="card card-padded" style="border-left: 3.5px solid var(--accent-gold); margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span style="font-size: 12px; font-weight: 700; color: var(--primary);">{checkIn.parishName}</span>
+                <span style="font-size: 11px; color: var(--text-light);">{new Date(checkIn.visitedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.45; font-style: italic; white-space: pre-wrap; margin: 0;">
+                "{checkIn.notes}"
+              </p>
+            </div>
+          {/each}
+        </div>
+      </div>
+    {/if}
+  {/if}
+</div>
+
+<!-- My Parishes -->
+<div style="padding: 4px 0 0;">
   <div class="section-title">My Parishes</div>
   <div class="card card-padded" style="display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick={() => showDetail('parish')}>
     <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0;">⛪</div>

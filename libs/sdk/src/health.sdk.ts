@@ -1,6 +1,6 @@
-import {type HealthWire} from '@parishhaven/types';
+import { type HealthWire } from '@parishhaven/types';
 
-import {BaseSDK} from './base.sdk.js';
+import { BaseSDK } from './base.sdk';
 
 export class HealthSDK extends BaseSDK {
   status() {

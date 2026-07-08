@@ -1,5 +1,6 @@
 import type { UserWire } from '@parishhaven/types';
-import { BaseSDK } from './base.sdk.js';
+
+import { BaseSDK } from './base.sdk';
 
 export class UserSDK extends BaseSDK {
   getMe() {

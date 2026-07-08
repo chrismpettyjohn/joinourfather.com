@@ -1,14 +1,51 @@
 <script lang="ts">
-  import { showDetail } from '../stores';
+  import { onMount } from 'svelte';
+  import { showDetail, selectParish, parishSDK } from '../stores';
+  import { PARISHES } from '../data';
+  import type { ParishWire } from '@parishhaven/types';
 
-  function selectChip(e: Event, className: string) {
-    const target = e.currentTarget as HTMLElement;
-    const parent = target.parentElement;
-    if (parent) {
-      parent.querySelectorAll('.chip').forEach(c => c.className = 'chip chip-gray');
+  let selectedTags: string[] = [];
+  let parishes: ParishWire[] = [];
+  let loading = true;
+
+  async function loadParishes() {
+    loading = true;
+    try {
+      const res = await parishSDK.list(1, 20, selectedTags);
+      if (res && res.data && res.data.length > 0) {
+        parishes = res.data;
+      } else {
+        // Fallback to local mock data filtered by tag
+        parishes = Object.values(PARISHES).filter(p => {
+          if (selectedTags.length === 0) return true;
+          return selectedTags.some(t => {
+            return p.tags.some(pt => pt.toLowerCase().includes(t.toLowerCase()));
+          });
+        }) as unknown as ParishWire[];
+      }
+    } catch (err) {
+      console.error('Failed to load parishes', err);
+      parishes = Object.values(PARISHES).filter(p => {
+        if (selectedTags.length === 0) return true;
+        return selectedTags.some(t => p.tags.some(pt => pt.toLowerCase().includes(t.toLowerCase())));
+      }) as unknown as ParishWire[];
+    } finally {
+      loading = false;
     }
-    target.className = 'chip ' + className;
   }
+
+  function toggleTag(tag: string) {
+    if (selectedTags.includes(tag)) {
+      selectedTags = selectedTags.filter(t => t !== tag);
+    } else {
+      selectedTags = [...selectedTags, tag];
+    }
+    loadParishes();
+  }
+
+  onMount(() => {
+    loadParishes();
+  });
 </script>
 
 <div class="app-page active">
@@ -20,10 +57,11 @@
 
 <!-- Filter chips -->
 <div class="filter-chips">
-  <span class="chip chip-gold" onclick={(e) => selectChip(e, 'chip-gold')}>✝️ Mass</span>
-  <span class="chip chip-purple" onclick={(e) => selectChip(e, 'chip-purple')}>🕊️ Confession</span>
-  <span class="chip chip-primary" onclick={(e) => selectChip(e, 'chip-primary')}>🛐 Adoration</span>
-  <span class="chip chip-gray" onclick={(e) => selectChip(e, 'chip-gold')}>⛪ RCIA</span>
+  <span class="chip {selectedTags.includes('Mass') ? 'chip-gold' : 'chip-gray'}" onclick={() => toggleTag('Mass')}>✝️ Mass</span>
+  <span class="chip {selectedTags.includes('Confession') ? 'chip-purple' : 'chip-gray'}" onclick={() => toggleTag('Confession')}>🕊️ Confession</span>
+  <span class="chip {selectedTags.includes('Adoration') ? 'chip-primary' : 'chip-gray'}" onclick={() => toggleTag('Adoration')}>🛐 Adoration</span>
+  <span class="chip {selectedTags.includes('Accessible') ? 'chip-gold' : 'chip-gray'}" onclick={() => toggleTag('Accessible')}>♿ Accessible</span>
+  <span class="chip {selectedTags.includes('Children\'s Liturgy') ? 'chip-purple' : 'chip-gray'}" onclick={() => toggleTag('Children\'s Liturgy')}>🧒 Cry Room</span>
   <span class="chip chip-gray" onclick={() => { showDetail('curious'); }}>❓ Curious?</span>
 </div>
 
@@ -37,40 +75,44 @@
 <!-- Nearby section -->
 <div style="padding: 0 16px;">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-    <div class="section-title" style="margin-bottom: 0; padding: 0;">Nearby</div>
+    <div class="section-title" style="margin-bottom: 0; padding: 0;">Parishes</div>
     <div style="font-size: 12px; color: var(--accent-gold); font-weight: 500; cursor: pointer;" onclick={() => showDetail('search')}>See all ›</div>
   </div>
 </div>
 
-<!-- St. Mary's card -->
-<div class="card card-padded" style="margin-bottom: 8px; cursor: pointer;" onclick={() => showDetail('parish')}>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
-    <div style="flex: 1; min-width: 0;">
-      <div style="display: flex; align-items: center; gap: 6px;">
-        <div style="font-size: 15px; font-weight: 600;">St. Mary's</div>
-        <span style="font-size: 11px; background: var(--accent-gold); color: var(--primary); padding: 1px 6px; border-radius: 8px; font-weight: 700;">HOME</span>
+<!-- Dynamic Parish List -->
+<div style="padding: 0 16px;">
+  {#if loading}
+    <div style="text-align: center; padding: 20px; color: var(--text-light);">Loading parishes...</div>
+  {:else if parishes.length === 0}
+    <div style="text-align: center; padding: 20px; color: var(--text-light);">No parishes match these filters.</div>
+  {:else}
+    {#each parishes as parish}
+      <div class="card card-padded" style="margin-bottom: 8px; cursor: pointer;" onclick={() => { selectParish(parish.id); showDetail('parish'); }}>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 44px; height: 44px; background: linear-gradient(135deg, {parish.gradient || 'var(--primary), var(--accent-gold)'}); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">
+            {parish.avatar || '⛪'}
+          </div>
+          <div style="flex: 1; min-width: 0;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <div style="font-size: 15px; font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">{parish.name}</div>
+              {#if parish.label === 'Home parish' || parish.label === 'Following'}
+                <span style="font-size: 11px; background: var(--accent-gold); color: var(--primary); padding: 1px 6px; border-radius: 8px; font-weight: 700; flex-shrink: 0;">{parish.label.toUpperCase()}</span>
+              {/if}
+            </div>
+            <div style="font-size: 13px; color: var(--text-secondary); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+              {parish.distance || '0.3 mi'} · {parish.about || ''}
+            </div>
+          </div>
+          <div style="font-size: 18px; color: var(--text-light);">›</div>
+        </div>
       </div>
-      <div style="font-size: 13px; color: var(--text-secondary);">0.3 mi · Mass at 5:30 PM</div>
-    </div>
-    <div style="font-size: 18px; color: var(--text-light);">›</div>
-  </div>
-</div>
-
-<!-- St. Joseph's Chapel card -->
-<div class="card card-padded" style="margin-bottom: 8px; cursor: pointer;" onclick={() => showDetail('parish')}>
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--secondary), var(--accent-blue)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
-    <div style="flex: 1; min-width: 0;">
-      <div style="font-weight: 600; font-size: 15px;">St. Joseph's Chapel</div>
-      <div style="font-size: 13px; color: var(--text-secondary);">1.2 mi · Confession at 4 PM Sat</div>
-    </div>
-    <div style="font-size: 18px; color: var(--text-light);">›</div>
-  </div>
+    {/each}
+  {/if}
 </div>
 
 <!-- Curious about Catholicism? card -->
-<div style="margin: 0 16px 8px; background: linear-gradient(135deg, rgba(27,20,100,0.04), rgba(212,160,84,0.06)); border: 1.5px solid rgba(212,160,84,0.3); border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick={() => showDetail('curious')}>
+<div style="margin: 8px 16px 8px; background: linear-gradient(135deg, rgba(27,20,100,0.04), rgba(212,160,84,0.06)); border: 1.5px solid rgba(212,160,84,0.3); border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick={() => showDetail('curious')}>
   <div style="font-size: 28px;">✨</div>
   <div style="flex: 1;">
     <div style="font-size: 14px; font-weight: 600; color: var(--primary);">Curious about Catholicism?</div>

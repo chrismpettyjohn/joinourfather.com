@@ -1,7 +1,16 @@
-import { Controller, Get, Put, Param, Body, UnauthorizedException, NotFoundException } from '@nestjs/common';
-import { UserRepository, PostRepository, UserEntity } from '@parishhaven/backend';
-import { UpdateUserInputDTO, UserWireDTO } from './user.dto';
+import { UserRepository, PostRepository, UserEntity } from '@ourfather/database';
+import {
+  Controller,
+  Get,
+  Put,
+  Param,
+  Body,
+  UnauthorizedException,
+  NotFoundException,
+} from '@nestjs/common';
+
 import { GetUser } from '../auth/get-user.decorator';
+import { UpdateUserInputDTO, UserWireDTO } from './user.dto';
 
 @Controller('user')
 export class UserController {
@@ -41,4 +50,3 @@ export class UserController {
     return UserWireDTO.fromEntity(user, postCount);
   }
 }
-

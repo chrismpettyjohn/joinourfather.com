@@ -1,18 +1,14 @@
 {
-  "name": "@parishhaven/api",
+  "name": "@ourfather/api",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
+  "main": "src/main.ts",
   "scripts": {
-    "build": "nest build",
-    "dev": "nest start --watch",
-    "start": "nest start",
-    "start:dev": "nest start --watch",
-    "start:prod": "node dist/main",
-    "lint": "eslint \"{src,test}/**/*.ts\" --fix",
-    "test": "jest",
-    "db:up": "typeorm-ts-node-commonjs migration:run -d src/database/data-source.ts",
-    "db:down": "typeorm-ts-node-commonjs migration:revert -d src/database/data-source.ts",
-    "db:generate": "f() { typeorm-ts-node-commonjs migration:generate -d src/database/data-source.ts src/database/migrations/\"$1\"; }; f"
+    "dev": "bun --watch --no-clear-screen src/main.ts",
+    "start": "bun src/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test --isolate"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
@@ -20,8 +16,9 @@
     "@nestjs/passport": "^11.0.5",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/typeorm": "^11.0.0",
-    "@parishhaven/types": "workspace:*",
-    "@parishhaven/backend": "workspace:*",
+    "@ourfather/database": "workspace:*",
+    "@ourfather/service-kit": "workspace:*",
+    "@ourfather/types": "workspace:*",
     "bcrypt": "^5.1.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
@@ -37,15 +34,13 @@
     "typeorm": "^0.3.20"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.0",
-    "@nestjs/schematics": "^11.0.0",
     "@nestjs/testing": "^11.0.1",
-    "@parishhaven/config-eslint": "workspace:*",
-    "@parishhaven/config-typescript": "workspace:*",
+    "@ourfather/config-eslint": "workspace:*",
+    "@ourfather/config-typescript": "workspace:*",
     "@types/bcrypt": "^5.0.2",
+    "@types/bun": "^1.2.0",
     "@types/express": "^5.0.0",
     "@types/express-session": "^1.19.0",
-    "@types/jest": "^30.0.0",
     "@types/node": "^24.0.0",
     "@types/passport": "^1.0.17",
     "@types/passport-google-oauth20": "^2.0.17",
@@ -53,32 +48,7 @@
     "@types/supertest": "^6.0.0",
     "eslint": "8.57.1",
     "gts": "5.3.1",
-    "jest": "^30.0.0",
-    "prettier": "^3.8.3",
-    "source-map-support": "^0.5.21",
-    "sqlite3": "^6.0.1",
     "supertest": "^7.0.0",
-    "ts-jest": "^29.2.5",
-    "ts-loader": "^9.5.2",
-    "ts-node": "^10.9.2",
-    "tsconfig-paths": "^4.2.0",
-    "typescript": "^5.4.5"
-  },
-  "jest": {
-    "moduleFileExtensions": [
-      "js",
-      "json",
-      "ts"
-    ],
-    "rootDir": "src",
-    "testRegex": ".*\\.(spec|e2e)\\.ts$",
-    "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
-    },
-    "collectCoverageFrom": [
-      "**/*.(t|j)s"
-    ],
-    "coverageDirectory": "../coverage",
-    "testEnvironment": "node"
+    "typescript": "^5.9.3"
   }
 }

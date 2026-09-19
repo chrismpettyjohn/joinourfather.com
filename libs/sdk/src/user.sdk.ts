@@ -1,4 +1,4 @@
-import type { UserWire } from '@parishhaven/types';
+import type { UserWire } from '@ourfather/types';
 
 import { BaseSDK } from './base.sdk';
 

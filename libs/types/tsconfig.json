@@ -1,7 +1,4 @@
 {
-  "extends": "@parishhaven/config-typescript",
-  "compilerOptions": {
-    "outDir": "./dist"
-  },
+  "extends": "../config-typescript/tsconfig.json",
   "include": ["src"]
 }

@@ -78,8 +78,7 @@
             href="#{s.id}"
             class="web-nav-link"
             class:active={activeSection === s.id}
-            onclick={(e) => { e.preventDefault(); jumpTo(s.id); }}
-          >
+            onclick={(e) => { e.preventDefault(); jumpTo(s.id); }}>
             {s.label}
           </a>
         {/each}
@@ -98,8 +97,7 @@
         href="#{s.id}"
         class="web-mobile-nav-link"
         class:active={activeSection === s.id}
-        onclick={(e) => { e.preventDefault(); jumpTo(s.id); }}
-      >
+        onclick={(e) => { e.preventDefault(); jumpTo(s.id); }}>
         <span class="web-mobile-nav-label">{s.label}</span>
       </a>
     {/each}
@@ -255,7 +253,7 @@
       <div class="web-section-header">
         <span class="web-section-eyebrow">From the parish</span>
         <h2 class="web-section-title">Latest News & Updates</h2>
-        <a href="#" class="web-section-link">View all 24 posts ›</a>
+        <span class="web-section-link">View all 24 posts ›</span>
       </div>
       <div class="web-news-grid">
         <article class="web-news-card web-news-card--featured">
@@ -324,7 +322,7 @@
       <div class="web-section-header">
         <span class="web-section-eyebrow">Life together</span>
         <h2 class="web-section-title">Photos & Media</h2>
-        <a href="#" class="web-section-link">View gallery ›</a>
+        <span class="web-section-link">View gallery ›</span>
       </div>
       <div class="web-media-layout">
         <div class="web-media-grid">
@@ -407,7 +405,7 @@
               </div>
             </div>
           </div>
-          <a href="#" class="web-sermons-link">View all sermons ›</a>
+          <span class="web-sermons-link">View all sermons ›</span>
         </div>
       </div>
     </section>
@@ -505,10 +503,10 @@
           <div class="web-social">
             <span class="web-section-eyebrow">Follow us</span>
             <div class="web-social-row">
-              <a href="#" class="web-social-icon" style="background: linear-gradient(135deg, #E1306C, #F77737);" title="Instagram">📸</a>
-              <a href="#" class="web-social-icon" style="background: #1877F2;" title="Facebook">📘</a>
-              <a href="#" class="web-social-icon" style="background: #FF0000;" title="YouTube">▶️</a>
-              <a href="#" class="web-social-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold));" title="Flocknote">✉️</a>
+              <span class="web-social-icon" style="background: linear-gradient(135deg, #E1306C, #F77737);" title="Instagram">📸</span>
+              <span class="web-social-icon" style="background: #1877F2;" title="Facebook">📘</span>
+              <span class="web-social-icon" style="background: #FF0000;" title="YouTube">▶️</span>
+              <span class="web-social-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold));" title="Flocknote">✉️</span>
             </div>
           </div>
         </div>
@@ -562,8 +560,11 @@
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
-  [data-theme="dark"] .web-nav {
+  :global([data-theme='dark']) .web-nav {
     background: rgba(28, 28, 30, 0.85);
+  }
+  :global([data-theme='royal']) .web-nav {
+    background: rgba(22, 12, 46, 0.85);
   }
 
   .web-nav-inner {

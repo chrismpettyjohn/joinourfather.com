@@ -1,26 +1,25 @@
 {
-  "name": "@parishhaven/sdk",
-  "version": "0.0.0",
+  "name": "@ourfather/sdk",
+  "version": "0.0.1",
   "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=20.0.0"
+  "exports": {
+    ".": "./src/index.ts"
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src"
+  ],
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "lint": "eslint src/**/*.ts",
-    "lint:fix": "pnpm exec eslint src/**/*.ts --fix --no-error-on-unmatched-pattern && pnpm exec prettier src/**/*.ts --write"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test --isolate"
+  },
+  "dependencies": {
+    "@ourfather/types": "workspace:*"
   },
   "devDependencies": {
-    "@parishhaven/config-eslint": "workspace:*",
-    "@parishhaven/config-typescript": "workspace:*",
-    "@parishhaven/types": "workspace:*",
-    "eslint": "8.57.1",
-    "gts": "5.3.1",
-    "prettier": "^3.8.3",
-    "typescript": "^5.4.5"
+    "@ourfather/config-typescript": "workspace:*",
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.9.3"
   }
 }

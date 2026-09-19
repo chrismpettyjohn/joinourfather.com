@@ -1,5 +1,49 @@
 <script lang="ts">
-  import { activeDetail, hideDetail, showDetail, navigate } from '../stores';
+  import { activeDetail, hideDetail, navigate } from '../stores';
+
+  // The intro card and the five Q&A rows each carried their own copy of an inline
+  // handler that reached into the DOM (`e.currentTarget.querySelector(...).style`).
+  // The queries are typed `Element | null`, which is where two thirds of this app's
+  // svelte-check errors came from. Expansion is state, so it is held as state.
+  const questions = [
+    {
+      question: 'Why do Catholics go to Mass?',
+      summary: "It's the center of our faith — a weekly celebration of...",
+      answer:
+        "Mass is the center of Catholic life — a weekly celebration of the Eucharist where Catholics believe bread and wine become the body and blood of Christ. It's a commandment from Jesus himself at the Last Supper.",
+    },
+    {
+      question: 'What happens during Mass?',
+      summary: 'A structured service with readings, prayer, and communion that...',
+      answer:
+        'Mass follows a set structure: introductory rites, Scripture readings, a homily, the Creed, the Eucharistic prayer, and communion. The whole service typically lasts about 45–60 minutes.',
+    },
+    {
+      question: 'Can I just visit a church?',
+      summary: "Absolutely! You're welcome anytime. No membership required.",
+      answer:
+        "Absolutely! Churches are open to everyone. You don't need to be Catholic or a member to attend Mass or visit. Just walk in, sit down, and follow along. No one will ask for ID or membership.",
+    },
+    {
+      question: "What's confession?",
+      summary: 'A private conversation with a priest where you can share...',
+      answer:
+        "Also called the Sacrament of Reconciliation, confession is a private conversation with a priest where you share where you've fallen short. The priest offers guidance and absolution. It's healing, not judgment.",
+    },
+    {
+      question: 'How is Catholicism different?',
+      summary: 'Catholics trace their faith back 2,000 years to Jesus and...',
+      answer:
+        'Catholics trace their faith back 2,000 years to Jesus and the apostles. Key differences include: the Pope as spiritual leader, seven sacraments, devotion to Mary and saints, and belief in the real presence of Christ in the Eucharist.',
+    },
+  ];
+
+  let expanded = $state<number | null>(null);
+  let introExpanded = $state(false);
+
+  function toggle(index: number) {
+    expanded = expanded === index ? null : index;
+  }
 </script>
 
 {#if $activeDetail === 'curious'}
@@ -16,64 +60,45 @@
     <div style="font-size: 14px; color: var(--text-secondary);">No pressure. No commitment. Just answers.</div>
   </div>
 
-  <div class="card card-padded" style="margin-top: -8px; position: relative; z-index: 2; background: var(--bg-warm); border: 1.5px solid rgba(212,160,84,0.18);">
-    <div style="font-size: 28px;">🛐</div>
-    <div style="font-weight: 600; font-size: 15px; color: var(--primary); margin: 6px 0;">What is the Catholic Church?</div>
-    <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">The Catholic Church is a global community of over a billion people who follow Jesus Christ, united by shared beliefs, traditions, and a commitment to love and serve others. Founded by Jesus and led by the Pope, it is the oldest continuous Christian institution in the world.</div>
-    <div style="margin-top: 10px;">
-      <a href="#" onclick={(e) => { e.preventDefault(); e.currentTarget.parentElement.style.display='none'; const next = e.currentTarget.parentElement.nextElementSibling; if (next) next.style.display='block'; }} style="font-size: 14px; font-weight: 600; color: var(--accent-blue); text-decoration: none;">Learn More →</a>
+  {#if !introExpanded}
+    <div class="card card-padded" style="margin-top: -8px; position: relative; z-index: 2; background: var(--bg-warm); border: 1.5px solid rgba(212,160,84,0.18);">
+      <div style="font-size: 28px;">🛐</div>
+      <div style="font-weight: 600; font-size: 15px; color: var(--primary); margin: 6px 0;">What is the Catholic Church?</div>
+      <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">The Catholic Church is a global community of over a billion people who follow Jesus Christ, united by shared beliefs, traditions, and a commitment to love and serve others. Founded by Jesus and led by the Pope, it is the oldest continuous Christian institution in the world.</div>
+      <div style="margin-top: 10px;">
+        <button type="button" onclick={() => (introExpanded = true)} style="background: none; border: none; padding: 0; font-size: 14px; font-weight: 600; color: var(--accent-blue); cursor: pointer;">Learn More →</button>
+      </div>
     </div>
-  </div>
-
-  <div style="display: none; margin: -8px 16px 0; padding: 16px; background: var(--bg-warm); border: 1.5px solid rgba(212,160,84,0.18); border-radius: var(--radius-sm);">
-    <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">The word "Catholic" means universal. The Church teaches that God's love is for everyone — no exception. Catholics believe in the real presence of Jesus in the Eucharist, the authority of the Pope as successor to St. Peter, and the importance of both Scripture and Sacred Tradition.</div>
-  </div>
+  {:else}
+    <div style="margin: -8px 16px 0; padding: 16px; background: var(--bg-warm); border: 1.5px solid rgba(212,160,84,0.18); border-radius: var(--radius-sm);">
+      <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">The word "Catholic" means universal. The Church teaches that God's love is for everyone — no exception. Catholics believe in the real presence of Jesus in the Eucharist, the authority of the Pope as successor to St. Peter, and the importance of both Scripture and Sacred Tradition.</div>
+    </div>
+  {/if}
 
   <div style="padding: 20px 16px 0;">
     <div class="section-title" style="padding: 0; margin-bottom: 10px;">Common Questions</div>
   </div>
 
   <div class="card" style="margin-bottom: 10px;">
-    <div class="schedule-item" style="padding: 14px 16px; border-bottom: 1px solid #F3F4F6; cursor: pointer;" onclick={(e) => { const el = e.currentTarget.querySelector('.qa-answer'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; }}>
-      <div style="flex: 1;">
-        <div style="font-size: 14px; font-weight: 600; color: var(--text);">Why do Catholics go to Mass?</div>
-        <div class="qa-answer" style="display:none; font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">Mass is the center of Catholic life — a weekly celebration of the Eucharist where Catholics believe bread and wine become the body and blood of Christ. It's a commandment from Jesus himself at the Last Supper.</div>
-        <div class="qa-summary" style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">It's the center of our faith — a weekly celebration of...</div>
-      </div>
-      <div style="font-size: 14px; color: var(--text-light);">→</div>
-    </div>
-    <div class="schedule-item" style="padding: 14px 16px; border-bottom: 1px solid #F3F4F6; cursor: pointer;" onclick={(e) => { const el = e.currentTarget.querySelector('.qa-answer'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; }}>
-      <div style="flex: 1;">
-        <div style="font-size: 14px; font-weight: 600; color: var(--text);">What happens during Mass?</div>
-        <div class="qa-answer" style="display:none; font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">Mass follows a set structure: introductory rites, Scripture readings, a homily, the Creed, the Eucharistic prayer, and communion. The whole service typically lasts about 45–60 minutes.</div>
-        <div class="qa-summary" style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">A structured service with readings, prayer, and communion that...</div>
-      </div>
-      <div style="font-size: 14px; color: var(--text-light);">→</div>
-    </div>
-    <div class="schedule-item" style="padding: 14px 16px; border-bottom: 1px solid #F3F4F6; cursor: pointer;" onclick={(e) => { const el = e.currentTarget.querySelector('.qa-answer'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; }}>
-      <div style="flex: 1;">
-        <div style="font-size: 14px; font-weight: 600; color: var(--text);">Can I just visit a church?</div>
-        <div class="qa-answer" style="display:none; font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">Absolutely! Churches are open to everyone. You don't need to be Catholic or a member to attend Mass or visit. Just walk in, sit down, and follow along. No one will ask for ID or membership.</div>
-        <div class="qa-summary" style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Absolutely! You're welcome anytime. No membership required.</div>
-      </div>
-      <div style="font-size: 14px; color: var(--text-light);">→</div>
-    </div>
-    <div class="schedule-item" style="padding: 14px 16px; border-bottom: 1px solid #F3F4F6; cursor: pointer;" onclick={(e) => { const el = e.currentTarget.querySelector('.qa-answer'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; }}>
-      <div style="flex: 1;">
-        <div style="font-size: 14px; font-weight: 600; color: var(--text);">What's confession?</div>
-        <div class="qa-answer" style="display:none; font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">Also called the Sacrament of Reconciliation, confession is a private conversation with a priest where you share where you've fallen short. The priest offers guidance and absolution. It's healing, not judgment.</div>
-        <div class="qa-summary" style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">A private conversation with a priest where you can share...</div>
-      </div>
-      <div style="font-size: 14px; color: var(--text-light);">→</div>
-    </div>
-    <div class="schedule-item" style="padding: 14px 16px; cursor: pointer;" onclick={(e) => { const el = e.currentTarget.querySelector('.qa-answer'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; }}>
-      <div style="flex: 1;">
-        <div style="font-size: 14px; font-weight: 600; color: var(--text);">How is Catholicism different?</div>
-        <div class="qa-answer" style="display:none; font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">Catholics trace their faith back 2,000 years to Jesus and the apostles. Key differences include: the Pope as spiritual leader, seven sacraments, devotion to Mary and saints, and belief in the real presence of Christ in the Eucharist.</div>
-        <div class="qa-summary" style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Catholics trace their faith back 2,000 years to Jesus and...</div>
-      </div>
-      <div style="font-size: 14px; color: var(--text-light);">→</div>
-    </div>
+    {#each questions as item, index (item.question)}
+      <button
+        type="button"
+        class="schedule-item"
+        aria-expanded={expanded === index}
+        onclick={() => toggle(index)}
+        style="display: flex; width: 100%; text-align: left; background: none; padding: 14px 16px; cursor: pointer; border: none; border-bottom: {index === questions.length - 1 ? 'none' : '1px solid #F3F4F6'};"
+      >
+        <div style="flex: 1;">
+          <div style="font-size: 14px; font-weight: 600; color: var(--text);">{item.question}</div>
+          {#if expanded === index}
+            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">{item.answer}</div>
+          {:else}
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">{item.summary}</div>
+          {/if}
+        </div>
+        <div style="font-size: 14px; color: var(--text-light); transition: transform 0.2s; transform: rotate({expanded === index ? 90 : 0}deg);">→</div>
+      </button>
+    {/each}
   </div>
 
   <div style="padding: 8px 16px 0;">

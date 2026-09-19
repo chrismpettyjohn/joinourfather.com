@@ -101,3 +101,19 @@ export interface Saint {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface Prayer {
+  id: string;
+  slug: string;
+  name: string;
+  subtitle: string;
+  icon: string;
+  category: string;
+  duration: string;
+  /** Prayer text authored as Markdown. */
+  body: string;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}

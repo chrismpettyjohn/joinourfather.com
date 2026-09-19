@@ -29,7 +29,7 @@
 </div>
 
 <div style="text-align: center; margin-top: 16px;">
-  <a href="#" onclick={(e) => { e.preventDefault(); hideModal('give-confirm'); navigate('you'); }} style="font-size: 13px; color: var(--accent-gold); text-decoration: none; font-weight: 500;">Manage recurring gifts</a>
+  <button type="button" class="pressable-inline" onclick={(e) => { e.preventDefault(); hideModal('give-confirm'); navigate('settings'); }} style="font-size: 13px; color: var(--accent-gold); text-decoration: none; font-weight: 500;">Manage recurring gifts</button>
 </div>
   </div>
 </div>

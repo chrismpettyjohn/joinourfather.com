@@ -9,6 +9,7 @@
   import ParishWebsite from './lib/overlays/ParishWebsite.svelte';
   import SaintDetail from './lib/overlays/SaintDetail.svelte';
   import PrayerDetail from './lib/overlays/PrayerDetail.svelte';
+  import PrayerAdminDetail from './lib/overlays/PrayerAdminDetail.svelte';
   import ReadingsDetail from './lib/overlays/ReadingsDetail.svelte';
   import NotificationsDetail from './lib/overlays/NotificationsDetail.svelte';
   import PremiumDetail from './lib/overlays/PremiumDetail.svelte';
@@ -16,6 +17,9 @@
   import SearchDetail from './lib/overlays/SearchDetail.svelte';
   import BookmarksDetail from './lib/overlays/BookmarksDetail.svelte';
   import SettingsDetail from './lib/overlays/SettingsDetail.svelte';
+  import SettingsNotificationsDetail from './lib/overlays/SettingsNotificationsDetail.svelte';
+  import SettingsThemeDetail from './lib/overlays/SettingsThemeDetail.svelte';
+  import SettingsLanguageDetail from './lib/overlays/SettingsLanguageDetail.svelte';
   import OnboardingDetail from './lib/overlays/OnboardingDetail.svelte';
   import ClaimDetail from './lib/overlays/ClaimDetail.svelte';
   import PaymentDetail from './lib/overlays/PaymentDetail.svelte';
@@ -68,7 +72,7 @@
 {#if !$authInitialized}
   <div class="app-loading-screen">
     <div class="app-loading-logo">⛪</div>
-    <div class="app-loading-title">Parish Haven</div>
+    <div class="app-loading-title">Our Father</div>
     <div class="loading-spinner"></div>
   </div>
 {:else if !$currentUser}
@@ -82,6 +86,7 @@
       <ParishDetail />
       <SaintDetail />
       <PrayerDetail />
+      <PrayerAdminDetail />
       <ReadingsDetail />
       <NotificationsDetail />
       <PremiumDetail />
@@ -89,6 +94,9 @@
       <SearchDetail />
       <BookmarksDetail />
       <SettingsDetail />
+      <SettingsNotificationsDetail />
+      <SettingsThemeDetail />
+      <SettingsLanguageDetail />
       <OnboardingDetail />
       <ClaimDetail />
       <PaymentDetail />
@@ -108,7 +116,7 @@
         <PagePray />
       {:else if $currentPage === 'give' && $featureFlags['enable-give']}
         <PageGive />
-      {:else if $currentPage === 'you'}
+      {:else if $currentPage === 'settings'}
         <PageYou />
       {:else}
         <PageHome />

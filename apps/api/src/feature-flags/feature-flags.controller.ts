@@ -1,7 +1,9 @@
-import { Controller, Get, Req } from '@nestjs/common';
 import type { Request } from 'express';
-import { FeatureFlagsService } from './feature-flags.service';
+
+import { Controller, Get, Req } from '@nestjs/common';
+
 import { FeatureFlagsWireDTO } from './feature-flags.dto';
+import { FeatureFlagsService } from './feature-flags.service';
 
 @Controller('feature-flags')
 export class FeatureFlagsController {

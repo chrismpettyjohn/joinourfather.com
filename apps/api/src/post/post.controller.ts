@@ -1,8 +1,28 @@
-import { Controller, Get, Post, Delete, Param, Query, Body, UnauthorizedException, NotFoundException, ConflictException } from '@nestjs/common';
-import { PostRepository, LikeRepository, CommentRepository, UserEntity } from '@parishhaven/backend';
-import { CreatePostInputDTO, CreateCommentInputDTO, PostWireDTO, CommentWireDTO, LikeWireDTO, LikeResponseWireDTO, UnlikeResponseWireDTO } from './post.dto';
+import { PaginatedWire } from '@ourfather/types';
+import { PostRepository, LikeRepository, CommentRepository, UserEntity } from '@ourfather/database';
+import {
+  Controller,
+  Get,
+  Post,
+  Delete,
+  Param,
+  Query,
+  Body,
+  UnauthorizedException,
+  NotFoundException,
+  ConflictException,
+} from '@nestjs/common';
+
 import { GetUser } from '../auth/get-user.decorator';
-import { PaginatedWire } from '@parishhaven/types';
+import {
+  CreatePostInputDTO,
+  CreateCommentInputDTO,
+  PostWireDTO,
+  CommentWireDTO,
+  LikeWireDTO,
+  LikeResponseWireDTO,
+  UnlikeResponseWireDTO,
+} from './post.dto';
 
 @Controller('post')
 export class PostController {
@@ -21,7 +41,7 @@ export class PostController {
     const pPage = page ? parseInt(page, 10) : 1;
     const pPageSize = pageSize ? parseInt(pageSize, 10) : 20;
     const { data, total } = await this.postRepository.getFeed(parishId, pPage, pPageSize);
-    
+
     return {
       data: data.map((post) => PostWireDTO.fromEntity(post, this.timeAgo(post.createdAt))),
       pagination: {
@@ -71,7 +91,10 @@ export class PostController {
   }
 
   @Post(':id/like')
-  async likePost(@GetUser() user: UserEntity | undefined, @Param('id') id: string): Promise<LikeResponseWireDTO> {
+  async likePost(
+    @GetUser() user: UserEntity | undefined,
+    @Param('id') id: string,
+  ): Promise<LikeResponseWireDTO> {
     if (!user) throw new UnauthorizedException('Not authenticated');
 
     const post = await this.postRepository.findOne({ where: { id } });
@@ -88,7 +111,10 @@ export class PostController {
   }
 
   @Delete(':id/like')
-  async unlikePost(@GetUser() user: UserEntity | undefined, @Param('id') id: string): Promise<UnlikeResponseWireDTO> {
+  async unlikePost(
+    @GetUser() user: UserEntity | undefined,
+    @Param('id') id: string,
+  ): Promise<UnlikeResponseWireDTO> {
     if (!user) throw new UnauthorizedException('Not authenticated');
     const result = await this.likeRepository.delete({ postId: id, userId: user.id });
     return { unliked: result.affected ? true : false };
@@ -140,4 +166,3 @@ export class PostController {
     return `${days}d ago`;
   }
 }
-

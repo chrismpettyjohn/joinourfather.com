@@ -1,4 +1,4 @@
-import type { DonationSessionResponseWire, StripeOnboardResponseWire } from '@parishhaven/types';
+import type { DonationSessionResponseWire, StripeOnboardResponseWire } from '@ourfather/types';
 
 import { BaseSDK } from './base.sdk';
 

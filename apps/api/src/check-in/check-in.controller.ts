@@ -1,7 +1,15 @@
-import { Controller, Get, Post, Body, UnauthorizedException, NotFoundException } from '@nestjs/common';
-import { CheckInRepository, UserEntity } from '@parishhaven/backend';
-import { CreateCheckInInputDTO, CheckInWireDTO } from './check-in.dto';
+import { CheckInRepository, UserEntity } from '@ourfather/database';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  UnauthorizedException,
+  NotFoundException,
+} from '@nestjs/common';
+
 import { GetUser } from '../auth/get-user.decorator';
+import { CreateCheckInInputDTO, CheckInWireDTO } from './check-in.dto';
 
 @Controller('check-in')
 export class CheckInController {
@@ -13,7 +21,7 @@ export class CheckInController {
       throw new UnauthorizedException('Not authenticated');
     }
     const checkIns = await this.checkInRepository.findForUser(user.id);
-    return checkIns.map(c => CheckInWireDTO.fromEntity(c));
+    return checkIns.map((c) => CheckInWireDTO.fromEntity(c));
   }
 
   @Post()

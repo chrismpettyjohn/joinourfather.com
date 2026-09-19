@@ -1,11 +1,9 @@
+import { UserRepository, UserEntity } from '@ourfather/database';
 import { Injectable, ConflictException, UnauthorizedException } from '@nestjs/common';
-import { UserRepository, UserEntity } from '@parishhaven/backend';
 
 @Injectable()
 export class AuthService {
-  constructor(
-    private userRepository: UserRepository,
-  ) {}
+  constructor(private userRepository: UserRepository) {}
 
   async register(email: string, password: string, name: string): Promise<UserEntity> {
     const existing = await this.userRepository.findOne({ where: { email } });
@@ -19,7 +17,17 @@ export class AuthService {
   async validateUser(email: string, password: string): Promise<UserEntity> {
     const user = await this.userRepository.findOne({
       where: { email },
-      select: ['id', 'email', 'name', 'avatar', 'parishId', 'password', 'memberSince', 'createdAt', 'updatedAt'],
+      select: [
+        'id',
+        'email',
+        'name',
+        'avatar',
+        'parishId',
+        'password',
+        'memberSince',
+        'createdAt',
+        'updatedAt',
+      ],
     });
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');

@@ -1,5 +1,5 @@
 import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
-import { AuthRegisterInput, AuthWire, UserWire, MessageResponseWire } from '@parishhaven/types';
+import { AuthRegisterInput, AuthWire, MessageResponseWire } from '@ourfather/types';
 
 export class AuthRegisterInputDTO implements AuthRegisterInput {
   @IsEmail()
@@ -15,7 +15,7 @@ export class AuthRegisterInputDTO implements AuthRegisterInput {
   name!: string;
 }
 
-import { UserEntity } from '@parishhaven/backend';
+import { UserEntity } from '@ourfather/database';
 
 export class AuthWireDTO implements AuthWire {
   user!: {
@@ -24,6 +24,7 @@ export class AuthWireDTO implements AuthWire {
     name: string;
     avatar: string | null;
     parishId: string | null;
+    isSuperAdmin: boolean;
   } | null;
 
   static fromEntity(user: UserEntity | null): AuthWireDTO {
@@ -35,6 +36,7 @@ export class AuthWireDTO implements AuthWire {
             name: user.name,
             avatar: user.avatar,
             parishId: user.parishId,
+            isSuperAdmin: !!user.isSuperAdmin,
           }
         : null,
     };

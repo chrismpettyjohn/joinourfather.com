@@ -1,4 +1,5 @@
-import type { SaintWire, PaginatedWire } from '@parishhaven/types';
+import type { SaintWire, PaginatedWire } from '@ourfather/types';
+
 import { BaseSDK } from './base.sdk';
 
 export class SaintSDK extends BaseSDK {
@@ -11,7 +12,6 @@ export class SaintSDK extends BaseSDK {
   }
 
   list(page = 1, pageSize = 20) {
-    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
-    return this.get<PaginatedWire<SaintWire>>(`/saint?${params}`);
+    return this.get<PaginatedWire<SaintWire>>(`/saint${this.query({ page, pageSize })}`);
   }
 }

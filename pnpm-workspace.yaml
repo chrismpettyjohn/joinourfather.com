@@ -1,9 +1,0 @@
-packages:
-  - 'apps/*'
-  - 'libs/*'
-  - 'scripts/*'
-allowBuilds:
-  bcrypt: true
-  esbuild: true
-  sqlite3: true
-  unrs-resolver: true

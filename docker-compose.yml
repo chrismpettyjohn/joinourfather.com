@@ -1,11 +1,54 @@
+# The development stack: the backing services the apps talk to, nothing else.
+# The apps themselves run on the host under pm2 with hot reload - `bun run dev:up`
+# brings this up, applies migrations, then starts them.
+#
+# The project name and volume are pinned so the data directory survives a rename
+# of the checkout: the volume is `ourfather_postgres-data` either way.
+name: ourfather
+
 services:
-  mariadb:
-    image: mariadb:latest
-    ports:
-      - '3306:3306'
-    environment:
-      MARIADB_ROOT_PASSWORD: password
-      MARIADB_DATABASE: parishhaven
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    shm_size: 256mb
     command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_unicode_ci
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - track_io_timing=on
+      - -c
+      - log_min_duration_statement=250
+      - -c
+      - jit=off
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: parish_haven
+      TZ: America/New_York
+    # Bound to loopback: nothing outside this machine reaches the dev database.
+    # with POSTGRES_PORT in the shell or a root .env, and match it in
+    # apps/api/.env's DATABASE_PORT.
+    ports:
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Runs once, when the data directory is empty. `uuid-ossp` is what
+      # uuid_generate_v4() in the initial migration needs, and the template
+      # database is what every throwaway test database is cloned from.
+      - ./docker/postgres/10-extensions.sql:/docker-entrypoint-initdb.d/10-extensions.sql:ro
+    healthcheck:
+      # Over TCP, not the unix socket: during init postgres accepts on the socket
+      # well before it is ready on the network the apps reach it on.
+      test: ['CMD-SHELL', 'pg_isready -q -h 127.0.0.1 -U root -d parish_haven']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  postgres-data:

@@ -1,19 +1,29 @@
-import { Injectable, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import Stripe from 'stripe';
-import { ParishRepository, DonationRepository } from '@parishhaven/backend';
+
+// Pinned so a Stripe-side default bump cannot change this integration's behaviour.
+const STRIPE_API_VERSION = '2023-10-16' as Stripe.StripeConfig['apiVersion'];
+import { ParishRepository, DonationRepository } from '@ourfather/database';
+import { Injectable, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
+
+import { env, stripe as stripeConfig, stripeIsSimulated } from '../config/env';
+
+/** Stripe throws its own error shapes; narrow rather than assuming `.message` exists. */
+function describe(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
 @Injectable()
 export class DonationService {
   private stripe: Stripe;
   private readonly logger = new Logger(DonationService.name);
+  private readonly frontendUrl = env.FRONTEND_URL;
 
   constructor(
     private parishRepository: ParishRepository,
     private donationRepository: DonationRepository,
   ) {
-    const secretKey = process.env.STRIPE_SECRET_KEY || 'sk_test_dummy_key';
-    this.stripe = new Stripe(secretKey, {
-      apiVersion: '2023-10-16' as any, // Standard stable API version
+    this.stripe = new Stripe(stripeConfig.secretKey, {
+      apiVersion: STRIPE_API_VERSION,
     });
   }
 
@@ -28,12 +38,12 @@ export class DonationService {
 
     try {
       // Mock onboarding link in development if using dummy keys
-      if (process.env.STRIPE_SECRET_KEY === undefined || process.env.STRIPE_SECRET_KEY === 'sk_test_dummy_key') {
+      if (stripeIsSimulated) {
         const mockAccountId = `acct_mock_${Math.random().toString(36).substring(7)}`;
         parish.stripeAccountId = mockAccountId;
         await this.parishRepository.save(parish);
         this.logger.warn(`Using simulated Stripe onboarding for parish: ${parish.name}`);
-        return `http://localhost:5173/give?status=onboard_success&mock=true&parishId=${parish.id}`;
+        return `${this.frontendUrl}/give?status=onboard_success&mock=true&parishId=${parish.id}`;
       }
 
       const account = await this.stripe.accounts.create({
@@ -49,19 +59,23 @@ export class DonationService {
 
       const accountLink = await this.stripe.accountLinks.create({
         account: account.id,
-        refresh_url: `http://localhost:5173/give?status=onboard_refresh&parishId=${parish.id}`,
-        return_url: `http://localhost:5173/give?status=onboard_success&parishId=${parish.id}`,
+        refresh_url: `${this.frontendUrl}/give?status=onboard_refresh&parishId=${parish.id}`,
+        return_url: `${this.frontendUrl}/give?status=onboard_success&parishId=${parish.id}`,
         type: 'account_onboarding',
       });
 
       return accountLink.url;
-    } catch (err: any) {
-      this.logger.error('Stripe Connect onboarding failed', err.stack);
-      throw new BadRequestException(`Stripe Onboarding error: ${err.message}`);
+    } catch (err) {
+      this.logger.error('Stripe Connect onboarding failed', err);
+      throw new BadRequestException(`Stripe Onboarding error: ${describe(err)}`);
     }
   }
 
-  async createDonationSession(parishId: string, amount: number, userId?: string | null): Promise<string> {
+  async createDonationSession(
+    parishId: string,
+    amount: number,
+    userId?: string | null,
+  ): Promise<string> {
     let parish = await this.parishRepository.findOne({ where: { id: parishId } });
     if (!parish) {
       parish = await this.parishRepository.findOne({ where: { slug: parishId } });
@@ -71,15 +85,10 @@ export class DonationService {
     }
 
     // Default platform fee to 5% if not set
-    const feePercent = parseInt(process.env.PLATFORM_FEE_PERCENT || '5', 10);
-    const platformFee = Math.round(amount * (feePercent / 100));
+    const platformFee = Math.round(amount * (stripeConfig.platformFeePercent / 100));
 
     // Simulated Checkout session in development if using dummy keys
-    if (
-      !parish.stripeAccountId ||
-      process.env.STRIPE_SECRET_KEY === undefined ||
-      process.env.STRIPE_SECRET_KEY === 'sk_test_dummy_key'
-    ) {
+    if (!parish.stripeAccountId || stripeIsSimulated) {
       this.logger.warn(`Using simulated Stripe checkout session for parish: ${parish.name}`);
       const mockSessionId = `cs_mock_${Math.random().toString(36).substring(7)}`;
 
@@ -97,7 +106,7 @@ export class DonationService {
       donation.status = 'succeeded';
       await this.donationRepository.save(donation);
 
-      return `http://localhost:5173/give?status=success&amount=${amount}&parishId=${parishId}&mock=true`;
+      return `${this.frontendUrl}/give?status=success&amount=${amount}&parishId=${parishId}&mock=true`;
     }
 
     try {
@@ -122,8 +131,8 @@ export class DonationService {
             destination: parish.stripeAccountId,
           },
         },
-        success_url: `http://localhost:5173/give?status=success&amount=${amount}&parishId=${parishId}`,
-        cancel_url: `http://localhost:5173/give?status=cancel`,
+        success_url: `${this.frontendUrl}/give?status=success&amount=${amount}&parishId=${parishId}`,
+        cancel_url: `${this.frontendUrl}/give?status=cancel`,
       });
 
       const donation = this.donationRepository.create({
@@ -137,9 +146,9 @@ export class DonationService {
       await this.donationRepository.save(donation);
 
       return session.url!;
-    } catch (err: any) {
-      this.logger.error('Stripe Checkout session creation failed', err.stack);
-      throw new BadRequestException(`Stripe Checkout error: ${err.message}`);
+    } catch (err) {
+      this.logger.error('Stripe Checkout session creation failed', err);
+      throw new BadRequestException(`Stripe Checkout error: ${describe(err)}`);
     }
   }
 }

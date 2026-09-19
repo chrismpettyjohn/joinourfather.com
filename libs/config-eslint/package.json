@@ -1,12 +1,9 @@
 {
-  "name": "@parishhaven/config-eslint",
-  "version": "0.0.0",
+  "name": "@ourfather/config-eslint",
+  "version": "0.0.1",
   "private": true,
   "main": "index.js",
-  "scripts": {
-    "lint": "eslint .",
-    "lint:fix": "pnpm exec eslint . --fix --no-error-on-unmatched-pattern && pnpm exec prettier . --write"
-  },
+  "scripts": {},
   "dependencies": {
     "@rushstack/eslint-patch": "^1.16.1",
     "typescript": "^5.4.5"

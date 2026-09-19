@@ -49,27 +49,27 @@
   <div class="card card-padded" style="margin-bottom: 10px;">
     <div style="font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 10px;">Prayer</div>
     <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.7; font-style: italic; margin-bottom: 14px;">"{$selectedSaint ? $selectedSaint.prayer : 'O St. Onuphrius, you who abandoned all worldly pursuits to seek God alone in the wilderness, pray for us that we may find time for silence and prayer in our busy lives. Amen.'}"</div>
-    <button class="btn btn-gold btn-block" onclick={() => showDetail('prayer')}>🙏 Pray This</button>
+    <button class="btn btn-gold btn-block" onclick={(e) => { const el = e.currentTarget as HTMLElement; el.innerHTML = '🙏 Praying...'; setTimeout(() => { el.innerHTML = '🙏 Amen ✓'; el.style.background = 'var(--success)'; }, 2000); }}>🙏 Pray This</button>
   </div>
 
   <div style="padding: 16px 16px 24px;">
     <div class="section-title" style="padding: 0; margin-bottom: 10px;">More Saints</div>
     <div style="display: flex; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;">
-      <div style="min-width: 120px; background: var(--card); border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('saint')}>
+      <button type="button" class="pressable-tight" style="min-width: 120px; background: var(--card); border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('saint')}>
         <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 6px;">🏜️</div>
         <div style="font-size: 13px; font-weight: 600; color: var(--text);">St. Anthony</div>
         <div style="font-size: 11px; color: var(--text-secondary);">Desert Father</div>
-      </div>
-      <div style="min-width: 120px; background: var(--card); border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('saint')}>
+      </button>
+      <button type="button" class="pressable-tight" style="min-width: 120px; background: var(--card); border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('saint')}>
         <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--success), #34D399); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 6px;">🦜</div>
         <div style="font-size: 13px; font-weight: 600; color: var(--text);">St. Francis</div>
         <div style="font-size: 11px; color: var(--text-secondary);">Patron of Animals</div>
-      </div>
-      <div style="min-width: 120px; background: var(--card); border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('saint')}>
+      </button>
+      <button type="button" class="pressable-tight" style="min-width: 120px; background: var(--card); border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('saint')}>
         <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-light)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 6px;">📖</div>
         <div style="font-size: 13px; font-weight: 600; color: var(--text);">St. Benedict</div>
         <div style="font-size: 11px; color: var(--text-secondary);">Patron of Monks</div>
-      </div>
+      </button>
     </div>
   </div>
 </div>

@@ -1,6 +1,14 @@
+import { PostEntity, CommentEntity, LikeEntity } from '@ourfather/database';
 import { IsNotEmpty, IsString, IsOptional, IsBoolean } from 'class-validator';
-import { CreatePostInput, CreateCommentInput, PostWire, CommentWire, LikeWire, PaginatedWire, PaginationWire, LikeResponseWire, UnlikeResponseWire } from '@parishhaven/types';
-import { PostEntity, CommentEntity, LikeEntity } from '@parishhaven/backend';
+import {
+  CreatePostInput,
+  CreateCommentInput,
+  PostWire,
+  CommentWire,
+  LikeWire,
+  LikeResponseWire,
+  UnlikeResponseWire,
+} from '@ourfather/types';
 
 export class CreatePostInputDTO implements CreatePostInput {
   @IsString()
@@ -54,8 +62,8 @@ export class PostWireDTO implements PostWire {
       authorGradient: 'var(--primary), var(--accent-gold)',
       parishId: post.parishId,
       text: post.text,
-      likes: likesCount ?? (post as any).likeCount ?? 0,
-      comments: commentsCount ?? (post as any).commentCount ?? 0,
+      likes: likesCount ?? post.likeCount ?? 0,
+      comments: commentsCount ?? post.commentCount ?? 0,
       time: timeAgo,
       likedBy,
       commentList,

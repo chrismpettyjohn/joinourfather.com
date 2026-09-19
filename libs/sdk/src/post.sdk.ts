@@ -7,15 +7,13 @@ import type {
   CreateCommentInput,
   LikeResponseWire,
   UnlikeResponseWire,
-} from '@parishhaven/types';
+} from '@ourfather/types';
 
 import { BaseSDK } from './base.sdk';
 
 export class PostSDK extends BaseSDK {
   getFeed(parishId?: string, page = 1, pageSize = 20) {
-    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
-    if (parishId) params.set('parishId', parishId);
-    return this.get<FeedWire>(`/post?${params}`);
+    return this.get<FeedWire>(`/post${this.query({ page, pageSize, parishId })}`);
   }
 
   getPost(id: string) {

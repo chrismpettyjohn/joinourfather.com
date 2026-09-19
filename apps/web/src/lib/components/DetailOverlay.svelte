@@ -10,10 +10,16 @@
 </script>
 
 {#if $activeDetail === id}
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <div class="detail-overlay active" onclick={close} role="dialog">
-    <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <div class="detail-overlay-inner" onclick={(e) => e.stopPropagation()}>
+  <div
+    class="detail-overlay active"
+    role="dialog"
+    aria-modal="true"
+    aria-label={title}
+    tabindex="-1"
+    onclick={(e) => { if (e.target === e.currentTarget) close(); }}
+    onkeydown={(e) => { if (e.key === 'Escape') close(); }}
+  >
+    <div class="detail-overlay-inner">
       <div class="detail-header">
         <button class="back-btn" onclick={close}>←</button>
         <div class="detail-title">{title}</div>

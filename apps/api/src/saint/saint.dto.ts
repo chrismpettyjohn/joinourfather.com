@@ -1,5 +1,5 @@
-import { SaintWire } from '@parishhaven/types';
-import { SaintEntity } from '@parishhaven/backend';
+import { SaintWire } from '@ourfather/types';
+import { SaintEntity } from '@ourfather/database';
 
 export class SaintWireDTO implements SaintWire {
   id!: string;

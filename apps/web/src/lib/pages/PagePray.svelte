@@ -1,5 +1,9 @@
 <script lang="ts">
-  import { showDetail, navigate } from '../stores';
+  import { showDetail, navigate, showPrayer, prayers, prayersLoading, isGlobalAdmin } from '../stores';
+
+  const published = $derived($prayers.filter((p) => p.isPublished));
+  const quickPrayers = $derived(published.slice(0, 4));
+  const morePrayers = $derived(published.slice(4));
 </script>
 
 <div class="app-page active">
@@ -8,7 +12,7 @@
     <div style="font-size: 13px; color: var(--accent-gold-light);">Wednesday · 10th Week in Ordinary Time</div>
   </div>
 
-  <div class="card card-padded" style="cursor: pointer; margin-top: 12px;" onclick={() => showDetail('readings')}>
+  <button type="button" class="card card-padded pressable" style="cursor: pointer; margin-top: 12px;" onclick={() => showDetail('readings')}>
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
         <span style="font-size: 20px;">📖</span>
         <div style="font-size: 14px; font-weight: 600; color: var(--primary);">Today's Readings</div>
@@ -24,65 +28,61 @@
         <div style="font-size: 14px; font-weight: 600; color: var(--text);">Matthew 5:17-19</div>
         <div style="font-size: 13px; color: var(--text-secondary);">"I have come not to abolish but to fulfill"</div>
       </div>
-    </div>
+    </button>
 
   <div style="padding: 16px 16px 0;">
-    <div class="section-title" style="padding: 0; margin-bottom: 10px;">Quick Prayers</div>
-    <div class="prayer-grid">
-      <div class="prayer-card" onclick={() => showDetail('prayer')}>
-        <div class="prayer-card-icon">✝️</div>
-        <div class="prayer-card-name">Our Father</div>
-        <div class="prayer-card-time">1 min</div>
-      </div>
-      <div class="prayer-card" onclick={() => showDetail('prayer')}>
-        <div class="prayer-card-icon">🌹</div>
-        <div class="prayer-card-name">Hail Mary</div>
-        <div class="prayer-card-time">1 min</div>
-      </div>
-      <div class="prayer-card" onclick={() => showDetail('prayer')}>
-        <div class="prayer-card-icon">📿</div>
-        <div class="prayer-card-name">Rosary</div>
-        <div class="prayer-card-time">Guided</div>
-      </div>
-      <div class="prayer-card" onclick={() => showDetail('prayer')}>
-        <div class="prayer-card-icon">🛡️</div>
-        <div class="prayer-card-name">St. Michael</div>
-        <div class="prayer-card-time">&lt; 1 min</div>
-      </div>
+    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+      <div class="section-title" style="padding: 0; margin: 0;">Quick Prayers</div>
+      {#if $isGlobalAdmin}
+        <button class="manage-link" onclick={() => showDetail('prayer-admin')}>Manage ›</button>
+      {/if}
     </div>
+    {#if $prayersLoading && published.length === 0}
+      <div style="padding: 20px 0; text-align: center; font-size: 13px; color: var(--text-secondary);">Loading prayers…</div>
+    {:else if published.length === 0}
+      <div style="padding: 20px 0; text-align: center; font-size: 13px; color: var(--text-secondary);">No prayers published yet.</div>
+    {:else}
+      <div class="prayer-grid">
+        {#each quickPrayers as prayer (prayer.id)}
+          <button type="button" class="prayer-card pressable" onclick={() => showPrayer(prayer.slug)}>
+            <div class="prayer-card-icon">{prayer.icon}</div>
+            <div class="prayer-card-name">{prayer.name}</div>
+            <div class="prayer-card-time">{prayer.duration}</div>
+          </button>
+        {/each}
+      </div>
+    {/if}
   </div>
 
   <div style="padding: 16px 0 0;">
     <div class="section-title">Saint of the Day</div>
-    <div class="card card-padded" style="display: flex; gap: 12px; align-items: center; cursor: pointer;" onclick={() => showDetail('saint')}>
+    <button type="button" class="card card-padded pressable" style="display: flex; gap: 12px; align-items: center; cursor: pointer;" onclick={() => showDetail('saint')}>
       <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), #C89530); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">🕯️</div>
       <div style="flex: 1;">
         <div style="font-size: 15px; font-weight: 600; color: var(--text);">St. Onuphrius</div>
         <div style="font-size: 13px; color: var(--text-secondary);">Hermit · Patron of Hermits</div>
         <div style="font-size: 12px; color: var(--accent-gold); margin-top: 2px;">Read his story ›</div>
       </div>
-    </div>
+    </button>
   </div>
 
   <div style="padding: 16px 16px 24px;">
     <div class="section-title" style="padding: 0; margin-bottom: 10px;">Explore</div>
     <div class="explore-scroll">
-      <div style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('prayer')}>
-        <div style="font-size: 20px; margin-bottom: 4px;">🌈</div>
-        <div style="font-size: 12px; font-weight: 500; color: var(--text);">Novena</div>
-      </div>
-      <div style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('prayer')}>
-        <div style="font-size: 20px; margin-bottom: 4px;">🍞</div>
-        <div style="font-size: 12px; font-weight: 500; color: var(--text);">Eucharist</div>
-      </div>
-      <div style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('curious')}>
+      {#each morePrayers as prayer (prayer.id)}
+        <button type="button" class="pressable" style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showPrayer(prayer.slug)}>
+          <div style="font-size: 20px; margin-bottom: 4px;">{prayer.icon}</div>
+          <div style="font-size: 12px; font-weight: 500; color: var(--text);">{prayer.name}</div>
+        </button>
+      {/each}
+      <button type="button" class="pressable" style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('curious')}>
         <div style="font-size: 20px; margin-bottom: 4px;">⛪</div>
         <div style="font-size: 12px; font-weight: 500; color: var(--text);">History</div>
-      </div>
-      <div style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('curious')}>
+      </button>
+      <button type="button" class="pressable" style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('curious')}>
         <div style="font-size: 20px; margin-bottom: 4px;">📚</div>
         <div style="font-size: 12px; font-weight: 500; color: var(--text);">Catechism</div>
-      </div>
+      </button>
     </div>
   </div>
 </div>
@@ -100,6 +100,16 @@
     -webkit-overflow-scrolling: touch;
   }
   .explore-scroll::-webkit-scrollbar { display: none; }
+  .manage-link {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-gold);
+    cursor: pointer;
+    padding: 0;
+  }
 
   @media (min-width: 640px) {
     .prayer-grid {

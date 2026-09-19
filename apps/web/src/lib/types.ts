@@ -32,7 +32,7 @@ export interface FeedPost extends Post {
   hasPhotos?: boolean;
 }
 
-export type PageId = 'home' | 'explore' | 'pray' | 'give' | 'you';
+export type PageId = 'home' | 'explore' | 'pray' | 'give' | 'settings';
 export type DetailId = string;
 export type ScheduleView = 'daily' | 'weekly' | 'monthly';
 

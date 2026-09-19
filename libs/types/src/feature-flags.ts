@@ -1,9 +1,5 @@
 export type FeatureFlagName =
-  | 'enable-explore'
-  | 'enable-pray'
-  | 'enable-give'
-  | 'enable-premium-themes'
-  | 'enable-posts';
+  'enable-explore' | 'enable-pray' | 'enable-give' | 'enable-premium-themes' | 'enable-posts';
 
 export const FEATURE_FLAG_DEFAULTS: Record<FeatureFlagName, boolean> = {
   'enable-explore': true,

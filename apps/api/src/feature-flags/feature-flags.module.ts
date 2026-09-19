@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
-import { FeatureFlagsController } from './feature-flags.controller';
+
 import { FeatureFlagsService } from './feature-flags.service';
+import { FeatureFlagsController } from './feature-flags.controller';
 
 @Module({
   controllers: [FeatureFlagsController],

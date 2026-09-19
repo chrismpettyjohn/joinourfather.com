@@ -28,18 +28,18 @@
     </div>
   </div>
 
-  <div style="padding: 12px 16px; cursor: pointer;" onclick={() => alert('Card entry coming soon in a future update!')}>
-    <div style="border: 2px dashed var(--border); border-radius: var(--radius-sm); padding: 18px 16px; text-align: center; cursor: pointer; transition: all 0.2s;" onmouseenter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--accent-gold)'; (e.currentTarget as HTMLElement).style.background = '#FFF8E7'; }} onmouseleave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)'; (e.currentTarget as HTMLElement).style.background = 'transparent'; }}>
+  <button type="button" class="pressable" style="padding: 12px 16px; cursor: pointer;" onclick={() => alert('Card entry coming soon in a future update!')}>
+    <div class="add-card-target">
       <div style="font-size: 22px; margin-bottom: 4px;">➕</div>
       <div style="font-size: 14px; font-weight: 600; color: var(--text);">Add a payment method</div>
       <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">We accept Visa, Mastercard, and American Express</div>
     </div>
-  </div>
+  </button>
 
   <div style="padding: 4px 16px 0;">
     <div style="background: #F9FAFB; border-radius: var(--radius-xs); padding: 12px 14px; display: flex; align-items: flex-start; gap: 8px;">
       <div style="font-size: 14px; flex-shrink: 0;">🔒</div>
-      <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">Your payment information is encrypted and secure. Parish Haven never stores your full card number.</div>
+      <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">Your payment information is encrypted and secure. Our Father never stores your full card number.</div>
     </div>
   </div>
 
@@ -86,3 +86,21 @@
 </div>
 </div>
 {/if}
+
+<style>
+  /* Was a pair of mouseenter/mouseleave handlers writing inline styles, which no
+     keyboard user could ever trigger. */
+  .add-card-target {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  :global(.pressable:hover) .add-card-target,
+  :global(.pressable:focus-visible) .add-card-target {
+    border-color: var(--accent-gold);
+    background: #fff8e7;
+  }
+</style>

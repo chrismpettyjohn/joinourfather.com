@@ -1,18 +1,20 @@
-import { defineConfig } from 'vite'
-import { svelte } from '@sveltejs/vite-plugin-svelte'
-import { fileURLToPath } from 'url'
-import path from 'path'
+import { defineConfig } from 'vite';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-
+// No `resolve.alias` for the workspace libraries: each one declares
+// `exports: "./src/index.ts"` and is linked into node_modules by bun, so vite
+// resolves straight to their TypeScript source on its own. The aliases were a
+// second, hand-maintained copy of that mapping - adding a library meant
+// remembering to add a line here too.
 export default defineConfig({
   plugins: [svelte()],
   appType: 'spa',
-  resolve: {
-    alias: {
-      '@parishhaven/types': path.resolve(__dirname, '../../libs/types/src/index.ts'),
-      '@parishhaven/sdk': path.resolve(__dirname, '../../libs/sdk/src/index.ts'),
-    },
+  server: {
+    port: 5201,
+    strictPort: true,
   },
-})
+  preview: {
+    port: 5201,
+    strictPort: true,
+  },
+});

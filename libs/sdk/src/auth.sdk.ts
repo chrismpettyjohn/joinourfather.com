@@ -1,4 +1,4 @@
-import type { LoginInput, RegisterInput, AuthWire, MessageResponseWire } from '@parishhaven/types';
+import type { LoginInput, RegisterInput, AuthWire, MessageResponseWire } from '@ourfather/types';
 
 import { BaseSDK } from './base.sdk';
 

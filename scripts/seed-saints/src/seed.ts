@@ -1,15 +1,9 @@
 import 'reflect-metadata';
-import * as dotenv from 'dotenv';
-import * as path from 'path';
-
-// Load env files from root or apps/api/.env depending on cwd
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
-dotenv.config({ path: path.resolve(process.cwd(), 'apps/api/.env') });
-dotenv.config({ path: path.resolve(process.cwd(), '../../apps/api/.env') });
-import { NestFactory } from '@nestjs/core';
-import { DatabaseModule, SaintRepository } from '@parishhaven/backend';
-import { Module } from '@nestjs/common';
 import * as fs from 'fs';
+import * as path from 'path';
+import { Module } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { DatabaseModule, SaintRepository } from '@ourfather/database';
 
 @Module({
   imports: [DatabaseModule],
@@ -22,23 +16,10 @@ async function bootstrap() {
 
   const saintRepository = app.get(SaintRepository);
 
-  const pathsToTry = [
-    path.resolve(process.cwd(), 'saints.json'),
-    path.resolve(process.cwd(), 'scripts/seed-saints/saints.json'),
-    path.resolve(__dirname, '../saints.json'),
-    path.resolve(__dirname, '../../../../saints.json'),
-  ];
-  let saintsJsonPath = '';
-  for (const p of pathsToTry) {
-    if (fs.existsSync(p)) {
-      saintsJsonPath = p;
-      break;
-    }
-  }
+  const saintsJsonPath = path.resolve(import.meta.dirname, '..', 'saints.json');
 
-  if (!saintsJsonPath) {
-    console.error('saints.json not found in any of the searched paths:');
-    pathsToTry.forEach(p => console.error(` - ${p}`));
+  if (!fs.existsSync(saintsJsonPath)) {
+    console.error(`saints.json not found at ${saintsJsonPath}`);
     await app.close();
     process.exit(1);
   }

@@ -1,7 +1,8 @@
+import { PaginatedWire } from '@ourfather/types';
+import { ParishRepository } from '@ourfather/database';
 import { Controller, Get, Param, Query, NotFoundException } from '@nestjs/common';
-import { ParishRepository } from '@parishhaven/backend';
+
 import { ParishWireDTO } from './parish.dto';
-import { PaginatedWire } from '@parishhaven/types';
 
 @Controller('parish')
 export class ParishController {
@@ -15,9 +16,18 @@ export class ParishController {
   ): Promise<PaginatedWire<ParishWireDTO>> {
     const pPage = page ? parseInt(page, 10) : 1;
     const pPageSize = pageSize ? parseInt(pageSize, 10) : 20;
-    const parsedTags = tags ? tags.split(',').map(t => t.trim()).filter(Boolean) : undefined;
-    const { data, total } = await this.parishRepository.findAllPaginated(pPage, pPageSize, parsedTags);
-    
+    const parsedTags = tags
+      ? tags
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean)
+      : undefined;
+    const { data, total } = await this.parishRepository.findAllPaginated(
+      pPage,
+      pPageSize,
+      parsedTags,
+    );
+
     return {
       data: data.map((parish) => ParishWireDTO.fromEntity(parish)),
       pagination: {

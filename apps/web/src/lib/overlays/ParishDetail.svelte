@@ -150,10 +150,10 @@
 
 <!-- Tabs -->
 <div style="display: flex; border-bottom: 2px solid #E5E1D8; margin: 0;">
-  <div class="parish-tab-fb active" onclick={() => showParishTab('schedule')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Schedule</div>
-  <div class="parish-tab-fb" onclick={() => showParishTab('passport')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Passport</div>
-  <div class="parish-tab-fb" onclick={() => showParishTab('media')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Media</div>
-  <div class="parish-tab-fb" onclick={() => showParishTab('about')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>About</div>
+  <button type="button" class="parish-tab-fb active pressable-tight" onclick={() => showParishTab('schedule')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Schedule</button>
+  <button type="button" class="parish-tab-fb pressable-tight" onclick={() => showParishTab('passport')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Passport</button>
+  <button type="button" class="parish-tab-fb pressable-tight" onclick={() => showParishTab('media')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Media</button>
+  <button type="button" class="parish-tab-fb pressable-tight" onclick={() => showParishTab('about')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>About</button>
 </div>
 
 <!-- Schedule tab -->
@@ -164,20 +164,20 @@
     <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; border-bottom: 1px solid #EDEDED;">
       <div style="font-size: 13px; color: var(--text-light); font-weight: 500;" id="sched-date-label">Friday, June 12, 2026</div>
       <div style="display: flex; gap: 12px; font-size: 12px; font-weight: 600;">
-        <span class="sched-view-btn active" data-view="daily" onclick={() => switchSchedView('daily')} style="color: var(--primary); cursor: pointer;">Today</span>
+        <button type="button" class="sched-view-btn active pressable-inline" data-view="daily" onclick={() => switchSchedView('daily')} style="color: var(--primary); cursor: pointer;">Today</button>
         <span style="color: #DDD;">|</span>
-        <span class="sched-view-btn" data-view="weekly" onclick={() => switchSchedView('weekly')} style="color: var(--text-light); cursor: pointer;">Week</span>
+        <button type="button" class="sched-view-btn pressable-inline" data-view="weekly" onclick={() => switchSchedView('weekly')} style="color: var(--text-light); cursor: pointer;">Week</button>
         <span style="color: #DDD;">|</span>
-        <span class="sched-view-btn" data-view="monthly" onclick={() => switchSchedView('monthly')} style="color: var(--text-light); cursor: pointer;">Month</span>
+        <button type="button" class="sched-view-btn pressable-inline" data-view="monthly" onclick={() => switchSchedView('monthly')} style="color: var(--text-light); cursor: pointer;">Month</button>
       </div>
     </div>
 
     <!-- Icon filter key -->
     <div style="display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid #EDEDED; flex-wrap: wrap;">
-      <span class="sched-filter active" data-filter="mass" onclick={() => toggleFilter('mass')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #FFF8E7; color: #92400E; cursor: pointer; transition: all 0.1s;">✝️ Mass</span>
-      <span class="sched-filter active" data-filter="confession" onclick={() => toggleFilter('confession')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #EEF0FF; color: var(--primary); cursor: pointer; transition: all 0.1s;">🕊️ Confession</span>
-      <span class="sched-filter active" data-filter="adoration" onclick={() => toggleFilter('adoration')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #F3E8FF; color: #7C3AED; cursor: pointer; transition: all 0.1s;">🛐 Adoration</span>
-      <span class="sched-filter active" data-filter="event" onclick={() => toggleFilter('event')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #ECFDF5; color: #059669; cursor: pointer; transition: all 0.1s;">🎉 Events</span>
+      <button type="button" class="sched-filter active pressable-inline" data-filter="mass" onclick={() => toggleFilter('mass')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #FFF8E7; color: #92400E; cursor: pointer; transition: all 0.1s;">✝️ Mass</button>
+      <button type="button" class="sched-filter active pressable-inline" data-filter="confession" onclick={() => toggleFilter('confession')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #EEF0FF; color: var(--primary); cursor: pointer; transition: all 0.1s;">🕊️ Confession</button>
+      <button type="button" class="sched-filter active pressable-inline" data-filter="adoration" onclick={() => toggleFilter('adoration')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #F3E8FF; color: #7C3AED; cursor: pointer; transition: all 0.1s;">🛐 Adoration</button>
+      <button type="button" class="sched-filter active pressable-inline" data-filter="event" onclick={() => toggleFilter('event')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #ECFDF5; color: #059669; cursor: pointer; transition: all 0.1s;">🎉 Events</button>
     </div>
 
     <!-- Daily view -->
@@ -405,54 +405,54 @@
 <div class="parish-tab-content" id="parish-tab-media">
   <div style="padding: 12px 16px;">
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;">
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, var(--primary), #2D2378); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, var(--primary), #2D2378); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">⛪</div>
-      </div>
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #059669, #34D399); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+      </button>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, #059669, #34D399); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">🌿</div>
-      </div>
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, var(--accent-gold), #C89530); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+      </button>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, var(--accent-gold), #C89530); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">🕯️</div>
-      </div>
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #7C3AED, var(--accent-blue)); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+      </button>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, #7C3AED, var(--accent-blue)); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">🔔</div>
-      </div>
-      <div style="aspect-ratio: 1; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Playing video...')}>
+      </button>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Playing video...')}>
         <div style="width: 36px; height: 36px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
           <div style="width: 0; height: 0; border-left: 14px solid var(--primary); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 3px;"></div>
         </div>
         <div style="position: absolute; bottom: 6px; right: 6px; font-size: 10px; background: rgba(0,0,0,0.7); color: white; padding: 2px 6px; border-radius: 3px;">3:24</div>
-      </div>
-      <div style="aspect-ratio: 1; background: linear-gradient(135deg, #DC2626, #F87171); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;" onclick={() => alert('Opening photo gallery...')}>
+      </button>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, #DC2626, #F87171); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">❤️</div>
-      </div>
+      </button>
     </div>
   </div>
 
   <div style="padding: 0 16px 16px;">
     <div style="font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 10px;">Sermons</div>
     <div class="card">
-      <div class="schedule-item" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
+      <button type="button" class="schedule-item pressable" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
         <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-blue));">🎧</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">Grace in Ordinary Time</div>
           <div class="schedule-item-detail">Fr. Michael · June 8, 2026 · 12 min</div>
         </div>
-      </div>
-      <div class="schedule-item" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
+      </button>
+      <button type="button" class="schedule-item pressable" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
         <div class="schedule-icon" style="background: linear-gradient(135deg, var(--accent-gold), #C89530);">🎧</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">The Call to Discipleship</div>
           <div class="schedule-item-detail">Fr. Michael · June 1, 2026 · 15 min</div>
         </div>
-      </div>
-      <div class="schedule-item" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
+      </button>
+      <button type="button" class="schedule-item pressable" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
         <div class="schedule-icon" style="background: linear-gradient(135deg, #059669, #34D399);">🎧</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">Trinity Sunday Reflection</div>
           <div class="schedule-item-detail">Deacon James · May 25, 2026 · 8 min</div>
         </div>
-      </div>
+      </button>
     </div>
   </div>
 </div>
@@ -467,37 +467,37 @@
     <!-- Ministries grid -->
     <div style="font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 12px;">Ministries & Services</div>
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px;">
-      <div style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
+      <button type="button" class="pressable-tight" style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
         <div style="font-size: 24px; margin-bottom: 6px;">♿</div>
         <div style="font-size: 11px; font-weight: 600; color: var(--text);">Accessible</div>
-      </div>
-      <div style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
+      </button>
+      <button type="button" class="pressable-tight" style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
         <div style="font-size: 24px; margin-bottom: 6px;">🧒</div>
         <div style="font-size: 11px; font-weight: 600; color: var(--text);">Children's</div>
-      </div>
-      <div style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
+      </button>
+      <button type="button" class="pressable-tight" style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
         <div style="font-size: 24px; margin-bottom: 6px;">🎵</div>
         <div style="font-size: 11px; font-weight: 600; color: var(--text);">Choir</div>
-      </div>
-      <div style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
+      </button>
+      <button type="button" class="pressable-tight" style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
         <div style="font-size: 24px; margin-bottom: 6px;">🕊️</div>
         <div style="font-size: 11px; font-weight: 600; color: var(--text);">Confession</div>
-      </div>
-      <div style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
+      </button>
+      <button type="button" class="pressable-tight" style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
         <div style="font-size: 24px; margin-bottom: 6px;">🛐</div>
         <div style="font-size: 11px; font-weight: 600; color: var(--text);">Adoration</div>
-      </div>
-      <div style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
+      </button>
+      <button type="button" class="pressable-tight" style="background: var(--card); border-radius: 12px; padding: 16px 8px; box-shadow: var(--shadow); text-align: center; cursor: pointer;" onclick={() => showDetail('readings')}>
         <div style="font-size: 24px; margin-bottom: 6px;">🍽️</div>
         <div style="font-size: 11px; font-weight: 600; color: var(--text);">Food Pantry</div>
-      </div>
+      </button>
     </div>
 
     <!-- Clergy & Staff -->
     <div style="font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 12px;">Clergy & Staff</div>
     <div class="card" style="margin-bottom: 24px; overflow: hidden;">
       <!-- Fr. James -->
-      <div onclick={() => toggleClergy('james')} style="cursor: pointer;">
+      <button type="button" class="pressable" aria-expanded={expandedClergy === 'james'} onclick={() => toggleClergy('james')} style="cursor: pointer;">
         <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F3F4F6;">
           <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">FJ</div>
           <div style="flex: 1;">
@@ -506,19 +506,19 @@
           </div>
           <span style="font-size: 12px; color: var(--text-light);">{expandedClergy === 'james' ? '▾' : '›'}</span>
         </div>
+      </button>
         {#if expandedClergy === 'james'}
           <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid #F3F4F6;">
             <div style="margin-bottom: 8px;">Fr. James has served as pastor of St. Mary's since 2019. He was ordained in 2005 and previously served at St. Patrick's Cathedral and Our Lady of Grace Parish.</div>
             <div style="display: flex; gap: 10px; align-items: center;">
-              <span style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Fr. James...')}>✉️ Email</span>
-              <span style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</span>
-              <span style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</span>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Fr. James...')}>✉️ Email</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
+              <button type="button" class="pressable-inline" style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</button>
             </div>
           </div>
         {/if}
-      </div>
       <!-- Fr. Michael -->
-      <div onclick={() => toggleClergy('michael')} style="cursor: pointer;">
+      <button type="button" class="pressable" aria-expanded={expandedClergy === 'michael'} onclick={() => toggleClergy('michael')} style="cursor: pointer;">
         <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F3F4F6;">
           <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--secondary), var(--accent-blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">MR</div>
           <div style="flex: 1;">
@@ -527,19 +527,19 @@
           </div>
           <span style="font-size: 12px; color: var(--text-light);">{expandedClergy === 'michael' ? '▾' : '›'}</span>
         </div>
+      </button>
         {#if expandedClergy === 'michael'}
           <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid #F3F4F6;">
             <div style="margin-bottom: 8px;">Fr. Michael joined St. Mary's in 2023 as parochial vicar. A fluent Spanish speaker, he leads the Hispanic ministry and young adult group. Ordained in 2018.</div>
             <div style="display: flex; gap: 10px; align-items: center;">
-              <span style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Fr. Michael...')}>✉️ Email</span>
-              <span style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</span>
-              <span style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</span>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Fr. Michael...')}>✉️ Email</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
+              <button type="button" class="pressable-inline" style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</button>
             </div>
           </div>
         {/if}
-      </div>
       <!-- Deacon William -->
-      <div onclick={() => toggleClergy('william')} style="cursor: pointer;">
+      <button type="button" class="pressable" aria-expanded={expandedClergy === 'william'} onclick={() => toggleClergy('william')} style="cursor: pointer;">
         <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F3F4F6;">
           <div style="width: 44px; height: 44px; background: linear-gradient(135deg, #059669, #34D399); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">DW</div>
           <div style="flex: 1;">
@@ -548,19 +548,19 @@
           </div>
           <span style="font-size: 12px; color: var(--text-light);">{expandedClergy === 'william' ? '▾' : '›'}</span>
         </div>
+      </button>
         {#if expandedClergy === 'william'}
           <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid #F3F4F6;">
             <div style="margin-bottom: 8px;">Deacon William was ordained a permanent deacon in 2020. He oversees baptism preparation and marriage ministry, and serves at the weekend Masses. By day, he's a high school teacher.</div>
             <div style="display: flex; gap: 10px; align-items: center;">
-              <span style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Deacon William...')}>✉️ Email</span>
-              <span style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</span>
-              <span style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</span>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Deacon William...')}>✉️ Email</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
+              <button type="button" class="pressable-inline" style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</button>
             </div>
           </div>
         {/if}
-      </div>
       <!-- Sarah -->
-      <div onclick={() => toggleClergy('sarah')} style="cursor: pointer;">
+      <button type="button" class="pressable" aria-expanded={expandedClergy === 'sarah'} onclick={() => toggleClergy('sarah')} style="cursor: pointer;">
         <div style="display: flex; align-items: center; gap: 12px; padding: 14px;">
           <div style="width: 44px; height: 44px; background: linear-gradient(135deg, #7C3AED, #A78BFA); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">SK</div>
           <div style="flex: 1;">
@@ -569,17 +569,17 @@
           </div>
           <span style="font-size: 12px; color: var(--text-light);">{expandedClergy === 'sarah' ? '▾' : '›'}</span>
         </div>
+      </button>
         {#if expandedClergy === 'sarah'}
           <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
             <div style="margin-bottom: 8px;">Sarah has been the friendly voice at the parish office since 2015. She handles registrations, scheduling, and coordinates volunteer schedules. Available Mon-Fri 9 AM – 4 PM.</div>
             <div style="display: flex; gap: 10px; align-items: center;">
-              <span style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Sarah...')}>✉️ Email</span>
-              <span style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</span>
-              <span style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</span>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Sarah...')}>✉️ Email</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
+              <button type="button" class="pressable-inline" style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</button>
             </div>
           </div>
         {/if}
-      </div>
     </div>
 
     <!-- Contact -->
@@ -593,34 +593,34 @@
     <!-- Social Media -->
     <div style="font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 12px;">Follow Us</div>
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px;">
-      <div onclick={() => alert('Opening Instagram...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
+      <button type="button" class="pressable-tight" onclick={() => alert('Opening Instagram...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
         <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #E1306C, #F77737); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">📸</div>
         <div>
           <div style="font-size: 13px; font-weight: 600; color: var(--text);">Instagram</div>
           <div style="font-size: 11px; color: var(--text-light);">@stmarysdowntown</div>
         </div>
-      </div>
-      <div onclick={() => alert('Opening Facebook...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
+      </button>
+      <button type="button" class="pressable-tight" onclick={() => alert('Opening Facebook...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
         <div style="width: 40px; height: 40px; background: #1877F2; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">📘</div>
         <div>
           <div style="font-size: 13px; font-weight: 600; color: var(--text);">Facebook</div>
           <div style="font-size: 11px; color: var(--text-light);">/StMarysDowntown</div>
         </div>
-      </div>
-      <div onclick={() => alert('Opening YouTube...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
+      </button>
+      <button type="button" class="pressable-tight" onclick={() => alert('Opening YouTube...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
         <div style="width: 40px; height: 40px; background: #FF0000; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">▶️</div>
         <div>
           <div style="font-size: 13px; font-weight: 600; color: var(--text);">YouTube</div>
           <div style="font-size: 11px; color: var(--text-light);">/StMarysChurch</div>
         </div>
-      </div>
-      <div onclick={() => alert('Opening Flocknote...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
+      </button>
+      <button type="button" class="pressable-tight" onclick={() => alert('Opening Flocknote...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
         <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">✉️</div>
         <div>
           <div style="font-size: 13px; font-weight: 600; color: var(--text);">Flocknote</div>
           <div style="font-size: 11px; color: var(--text-light);">Weekly emails</div>
         </div>
-      </div>
+      </button>
     </div>
 
     <!-- Give button -->
@@ -799,14 +799,6 @@
     /* Give button in schedule section */
     #parish-tab-schedule > div > div:last-child {
       grid-column: 1 / -1;
-    }
-
-    /* Posts section: 2-column grid */
-    #parish-tab-posts > div {
-      display: grid !important;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      padding: 24px 0 !important;
     }
 
     /* Media tab: 3-column grid */

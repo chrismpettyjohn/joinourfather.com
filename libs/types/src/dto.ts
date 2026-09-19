@@ -18,6 +18,7 @@ export class AuthWire {
     name: string;
     avatar: string | null;
     parishId: string | null;
+    isSuperAdmin: boolean;
   } | null;
 }
 
@@ -194,6 +195,47 @@ export class CheckInWire {
   parishName?: string;
   parishGradient?: string;
   parishAvatar?: string;
+}
+
+// ===== Prayers =====
+export class CreatePrayerInput {
+  slug!: string;
+  name!: string;
+  subtitle?: string;
+  icon?: string;
+  category?: string;
+  duration?: string;
+  body!: string;
+  sortOrder?: number;
+  isPublished?: boolean;
+}
+
+export class UpdatePrayerInput {
+  slug?: string;
+  name?: string;
+  subtitle?: string;
+  icon?: string;
+  category?: string;
+  duration?: string;
+  body?: string;
+  sortOrder?: number;
+  isPublished?: boolean;
+}
+
+export class PrayerWire {
+  id!: string;
+  slug!: string;
+  name!: string;
+  subtitle!: string;
+  icon!: string;
+  category!: string;
+  duration!: string;
+  /** Prayer text authored as Markdown. */
+  body!: string;
+  sortOrder!: number;
+  isPublished!: boolean;
+  createdAt!: string;
+  updatedAt!: string;
 }
 
 // ===== Saints =====

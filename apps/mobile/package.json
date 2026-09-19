@@ -1,23 +1,27 @@
 {
-  "name": "@parishhaven/mobile",
+  "name": "@ourfather/mobile",
   "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "echo 'Use cap:copy after building web'",
-    "cap:copy": "cap copy",
+    "build": "bun scripts/check-web-bundle.ts && cap copy",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "cap:sync": "cap sync",
-    "cap:open:ios": "cap open ios",
-    "cap:open:android": "cap open android",
     "cap:add:ios": "cap add ios",
-    "cap:add:android": "cap add android"
+    "cap:add:android": "cap add android",
+    "cap:open:ios": "cap open ios",
+    "cap:open:android": "cap open android"
   },
   "dependencies": {
+    "@ourfather/web": "workspace:*",
     "@capacitor/android": "^7.0.0",
     "@capacitor/core": "^7.0.0",
     "@capacitor/ios": "^7.0.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.0.0"
+    "@capacitor/cli": "^7.0.0",
+    "@ourfather/config-typescript": "workspace:*",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
   }
 }

@@ -69,6 +69,7 @@ web_modules/
 .env
 .env.*
 !.env.example
+!.env.example
 
 # parcel-bundler cache
 .cache
@@ -141,3 +142,11 @@ vite.config.ts.timestamp-*
 
 # macOS system files
 .DS_Store
+
+# Bun
+# bun.lock is committed - it is the lockfile the whole repo installs from.
+.bun/
+
+# pm2 writes here; `bun run dev:logs` reads it
+logs/
+*.tsbuildinfo

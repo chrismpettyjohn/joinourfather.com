@@ -1,0 +1,5 @@
+[install]
+workspaces = ["apps/*", "libs/*", "scripts/*"]
+
+[test]
+preload = ["./scripts/test-preload.ts"]

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { loginUser, registerUser } from '../stores';
+  import { API_URL } from '../config';
 
   let mode: 'login' | 'register' = 'login';
   let email = '';
@@ -42,14 +43,14 @@
     error = '';
   }
 
-  const googleAuthUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api') + '/auth/google';
+  const googleAuthUrl = API_URL + '/auth/google';
 </script>
 
 <div class="auth-container">
   <div class="auth-card">
     <div class="auth-header">
       <div class="auth-logo">⛪</div>
-      <h1 class="auth-title">Parish Haven</h1>
+      <h1 class="auth-title">Our Father</h1>
       <p class="auth-subtitle">
         {mode === 'login' ? 'Sign in to connect with your parish' : 'Create an account to join the community'}
       </p>

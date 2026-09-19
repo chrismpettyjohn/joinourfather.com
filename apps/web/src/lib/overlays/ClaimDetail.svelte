@@ -1,5 +1,10 @@
 <script lang="ts">
-  import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal, selectedGiveAmount, selectedGiveParish } from '../stores';
+  import { activeDetail, hideDetail, showDetail } from '../stores';
+
+  // The submit handler reached for the deprecated global `event` and rewrote the
+  // button's own text and colour through it. `event` is not in scope in a module,
+  // so this was a TypeError waiting on the first click.
+  let submitted = $state(false);
 </script>
 
 {#if $activeDetail === 'claim'}
@@ -53,11 +58,16 @@
   </div>
 
   <div style="padding: 20px 16px 0;">
-    <button class="btn btn-gold btn-block" style="height: 48px; font-size: 16px; border-radius: var(--radius-sm);" onclick={() => { (event.target as HTMLElement).textContent = '✦ Request Submitted ✓'; (event.target as HTMLElement).style.background = 'var(--success)'; (event.target as HTMLButtonElement).disabled = true; }}>✦ Claim a Parish</button>
+    <button
+      class="btn btn-gold btn-block"
+      style="height: 48px; font-size: 16px; border-radius: var(--radius-sm); {submitted ? 'background: var(--success);' : ''}"
+      disabled={submitted}
+      onclick={() => (submitted = true)}
+    >{submitted ? '✦ Request Submitted ✓' : '✦ Claim a Parish'}</button>
   </div>
 
   <div style="padding: 16px 16px 32px; text-align: center;">
-    <span onclick={() => hideDetail('claim')} style="font-size: 13px; color: var(--text-secondary); cursor: pointer;">Already claimed? Sign in</span>
+      <button type="button" onclick={() => hideDetail('claim')} style="background: none; border: none; font-size: 13px; color: var(--text-secondary); cursor: pointer;">Already claimed? Sign in</button>
   </div>
 </div>
 </div>

@@ -1,5 +1,13 @@
 <script lang="ts">
-  import { activeDetail, hideDetail, showDetail, navigate } from '../stores';
+  import { activeDetail, hideDetail, showDetail, navigate, showPrayer, prayers } from '../stores';
+
+  const prayerResults = $derived($prayers.filter((p) => p.isPublished).slice(0, 2));
+
+  // The chips used to swap each other's className through
+  // `e.currentTarget.parentElement.querySelectorAll(...)`, which is typed nullable
+  // and reached across siblings to do it. Which chip is active is state.
+  const filters = ['All', 'Parishes', 'Prayers', 'Saints'];
+  let activeFilter = $state('All');
 </script>
 
 {#if $activeDetail === 'search'}
@@ -19,17 +27,21 @@
 
   <!-- Filter chips -->
   <div class="filter-chips" style="padding: 10px 16px 8px;">
-    <span class="chip active-chip" onclick={(e) => { e.currentTarget.parentElement.querySelectorAll('.chip').forEach(c => c.className='chip chip-gray'); e.currentTarget.className='chip active-chip'; }}>All</span>
-    <span class="chip chip-gray" onclick={(e) => { e.currentTarget.parentElement.querySelectorAll('.chip').forEach(c => c.className='chip chip-gray'); e.currentTarget.className='chip active-chip'; }}>Parishes</span>
-    <span class="chip chip-gray" onclick={(e) => { e.currentTarget.parentElement.querySelectorAll('.chip').forEach(c => c.className='chip chip-gray'); e.currentTarget.className='chip active-chip'; }}>Prayers</span>
-    <span class="chip chip-gray" onclick={(e) => { e.currentTarget.parentElement.querySelectorAll('.chip').forEach(c => c.className='chip chip-gray'); e.currentTarget.className='chip active-chip'; }}>Saints</span>
+    {#each filters as filter (filter)}
+      <button
+        type="button"
+        class="chip {activeFilter === filter ? 'active-chip' : 'chip-gray'}"
+        aria-pressed={activeFilter === filter}
+        onclick={() => (activeFilter = filter)}
+      >{filter}</button>
+    {/each}
   </div>
 
   <!-- Parishes section -->
   <div style="padding: 8px 0 0;">
     <div class="section-title">Parishes</div>
   </div>
-  <div class="card card-padded" style="margin-bottom: 8px; cursor: pointer;" onclick={() => showDetail('parish')}>
+  <button type="button" class="card card-padded pressable" style="margin-bottom: 8px; cursor: pointer;" onclick={() => showDetail('parish')}>
     <div style="display: flex; align-items: center; gap: 10px;">
       <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
       <div style="flex: 1; min-width: 0;">
@@ -39,8 +51,8 @@
       <div style="font-size: 12px; color: var(--text-light); white-space: nowrap;">0.3 mi</div>
       <div style="font-size: 18px; color: var(--text-light);">›</div>
     </div>
-  </div>
-  <div class="card card-padded" style="cursor: pointer;" onclick={() => showDetail('parish')}>
+  </button>
+  <button type="button" class="card card-padded pressable" style="cursor: pointer;" onclick={() => showDetail('parish')}>
     <div style="display: flex; align-items: center; gap: 10px;">
       <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--secondary), var(--accent-blue)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
       <div style="flex: 1; min-width: 0;">
@@ -50,30 +62,23 @@
       <div style="font-size: 12px; color: var(--text-light); white-space: nowrap;">2.1 mi</div>
       <div style="font-size: 18px; color: var(--text-light);">›</div>
     </div>
-  </div>
+  </button>
 
   <!-- Prayers section -->
   <div style="padding: 16px 0 0;">
     <div class="section-title">Prayers</div>
   </div>
-  <div class="card" style="cursor: pointer;" onclick={() => showDetail('prayer')}>
-    <div class="schedule-item">
-      <div class="schedule-icon" style="background: linear-gradient(135deg, var(--secondary), var(--accent-blue));">🕊️</div>
-      <div style="flex: 1;">
-        <div class="schedule-item-title">Prayer Before Confession</div>
-        <div class="schedule-item-detail">A prayer to prepare your heart for the sacrament of reconciliation</div>
+  {#each prayerResults as prayer (prayer.id)}
+    <button type="button" class="card pressable" style="cursor: pointer;" onclick={() => showPrayer(prayer.slug)}>
+      <div class="schedule-item">
+        <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold));">{prayer.icon}</div>
+        <div style="flex: 1;">
+          <div class="schedule-item-title">{prayer.name}</div>
+          <div class="schedule-item-detail">{prayer.subtitle}{#if prayer.subtitle && prayer.duration} · {/if}{prayer.duration}</div>
+        </div>
       </div>
-    </div>
-  </div>
-  <div class="card" style="cursor: pointer;" onclick={() => showDetail('prayer')}>
-    <div class="schedule-item">
-      <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold));">✝️</div>
-      <div style="flex: 1;">
-        <div class="schedule-item-title">Act of Contrition</div>
-        <div class="schedule-item-detail">O my God, I am heartily sorry for having offended thee...</div>
-      </div>
-    </div>
-  </div>
+    </button>
+  {/each}
 
   <!-- No more results -->
   <div style="text-align: center; padding: 24px 16px 32px; font-size: 13px; color: var(--text-light);">No more results</div>

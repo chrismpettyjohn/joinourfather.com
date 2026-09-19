@@ -7,11 +7,12 @@
   export let avatar: string = '';
   export let isHome: boolean = false;
   export let detail: string = '';
-  export let parishId: string = 'st-marys';
+  // Accepted for callers' convenience but not read yet - `const` says so.
+  export const parishId: string = 'st-marys';
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
-<div class="card card-padded" style="margin-bottom: 8px; cursor: pointer;" onclick={() => showDetail('parish')}>
+<button type="button" class="card card-padded pressable" style="margin-bottom: 8px; cursor: pointer;" onclick={() => showDetail('parish')}>
   <div style="display: flex; align-items: center; gap: 10px;">
     <div style="width: 44px; height: 44px; background: linear-gradient(135deg, {gradient}); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">{avatar}</div>
     <div style="flex: 1; min-width: 0;">
@@ -25,4 +26,4 @@
     </div>
     <div style="font-size: 18px; color: var(--text-light);">›</div>
   </div>
-</div>
+</button>

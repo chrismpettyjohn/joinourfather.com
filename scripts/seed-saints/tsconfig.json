@@ -1,17 +1,4 @@
 {
-  "extends": "@parishhaven/config-typescript",
-  "compilerOptions": {
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "module": "CommonJS",
-    "moduleResolution": "Node",
-    "outDir": "./dist",
-    "lib": ["ESNext"],
-    "baseUrl": "./",
-    "paths": {
-      "@parishhaven/types": ["../../libs/types/src/index.ts"],
-      "@parishhaven/backend": ["../../libs/backend/src/index.ts"]
-    }
-  },
+  "extends": "../../libs/config-typescript/tsconfig.json",
   "include": ["src"]
 }

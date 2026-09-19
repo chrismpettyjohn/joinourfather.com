@@ -6,13 +6,13 @@
 <div class="detail-overlay" id="detail-premium">
 <div class="detail-header">
   <button class="back-btn" onclick={() => hideDetail('premium')}>←</button>
-  <div class="detail-title">Parish Haven Premium</div>
+  <div class="detail-title">Our Father Premium</div>
 </div>
 <div class="detail-body">
   <div style="background: linear-gradient(135deg, var(--accent-gold), #C89530); padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden; border-radius: 0 0 16px 16px;">
     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.1) 0%, transparent 60%); pointer-events: none;"></div>
     <div style="font-size: 40px; position: relative; z-index: 1;">✦</div>
-    <div style="font-weight: 700; font-size: 20px; color: white; margin-top: 8px; position: relative; z-index: 1;">Parish Haven Premium</div>
+    <div style="font-weight: 700; font-size: 20px; color: white; margin-top: 8px; position: relative; z-index: 1;">Our Father Premium</div>
     <div style="font-size: 15px; color: rgba(255,255,255,0.85); margin-top: 4px; position: relative; z-index: 1;">$3.99/month</div>
   </div>
 
@@ -77,7 +77,7 @@
   </div>
 
   <div style="padding: 20px 16px 32px; text-align: center;">
-    <a href="#" onclick={() => { hideDetail('premium'); return false; }} style="font-size: 13px; color: var(--text-secondary); text-decoration: none;">Maybe Later</a>
+    <button type="button" class="pressable-inline" onclick={() => { hideDetail('premium'); return false; }} style="font-size: 13px; color: var(--text-secondary); text-decoration: none;">Maybe Later</button>
   </div>
 </div>
 </div>

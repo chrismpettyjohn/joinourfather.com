@@ -98,18 +98,18 @@
 
   <!-- Parish selector -->
   <div class="parish-selector">
-    <div class="parish-tab {$selectedGiveParish === 'st-marys' ? 'active' : ''}" onclick={() => selectGiveParish('st-marys')}>
+    <button type="button" class="parish-tab {$selectedGiveParish === 'st-marys' ? 'active' : ''} pressable" onclick={() => selectGiveParish('st-marys')}>
       <div class="tab-name">St. Mary's</div>
       <div class="tab-detail">Home · $50/mo</div>
-    </div>
-    <div class="parish-tab {$selectedGiveParish === 'st-josephs' ? 'active' : ''}" onclick={() => selectGiveParish('st-josephs')}>
+    </button>
+    <button type="button" class="parish-tab {$selectedGiveParish === 'st-josephs' ? 'active' : ''} pressable" onclick={() => selectGiveParish('st-josephs')}>
       <div class="tab-name">St. Joseph's</div>
       <div class="tab-detail">Adoration · $25/mo</div>
-    </div>
-    <div class="parish-tab {$selectedGiveParish === 'cathedral' ? 'active' : ''}" onclick={() => selectGiveParish('cathedral')}>
+    </button>
+    <button type="button" class="parish-tab {$selectedGiveParish === 'cathedral' ? 'active' : ''} pressable" onclick={() => selectGiveParish('cathedral')}>
       <div class="tab-name">Cathedral</div>
       <div class="tab-detail">No recurring</div>
-    </div>
+    </button>
   </div>
 
   <!-- Quick Give card -->
@@ -123,10 +123,10 @@
     </div>
 
     <div class="amount-grid">
-      <div class="amount-btn {$selectedGiveAmount === 50 ? 'selected' : ''}" onclick={() => selectAmount(50)}>$50</div>
-      <div class="amount-btn {$selectedGiveAmount === 25 ? 'selected' : ''}" onclick={() => selectAmount(25)}>$25</div>
-      <div class="amount-btn {$selectedGiveAmount === 100 ? 'selected' : ''}" onclick={() => selectAmount(100)}>$100</div>
-      <div class="amount-btn {$selectedGiveAmount === 0 ? 'selected' : ''}" onclick={() => selectAmount(0)}>Other</div>
+      <button type="button" class="amount-btn {$selectedGiveAmount === 50 ? 'selected' : ''} pressable" onclick={() => selectAmount(50)}>$50</button>
+      <button type="button" class="amount-btn {$selectedGiveAmount === 25 ? 'selected' : ''} pressable" onclick={() => selectAmount(25)}>$25</button>
+      <button type="button" class="amount-btn {$selectedGiveAmount === 100 ? 'selected' : ''} pressable" onclick={() => selectAmount(100)}>$100</button>
+      <button type="button" class="amount-btn {$selectedGiveAmount === 0 ? 'selected' : ''} pressable" onclick={() => selectAmount(0)}>Other</button>
     </div>
 
     <button class="btn btn-gold" style="width: 100%; padding: 14px; font-size: 16px; border-radius: 12px; font-weight: 700; min-height: 44px;" onclick={() => handleGiveClick()}>
@@ -142,7 +142,7 @@
   <!-- Recent Giving -->
   <div class="section-header">
     <h2>Recent Giving</h2>
-    <span class="see-all" onclick={() => showDetail('payment')} style="cursor:pointer">History</span>
+    <button type="button" class="see-all pressable-inline" onclick={() => showDetail('payment')} style="cursor:pointer">History</button>
   </div>
 
   <!-- Giving history rows -->

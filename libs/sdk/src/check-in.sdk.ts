@@ -1,4 +1,4 @@
-import type { CheckInWire, CreateCheckInInput } from '@parishhaven/types';
+import type { CheckInWire, CreateCheckInInput } from '@ourfather/types';
 
 import { BaseSDK } from './base.sdk';
 

@@ -2,14 +2,14 @@
   import { currentPage, navigate, featureFlags } from '../stores';
   import type { PageId } from '../types';
   import { House, Compass, BookHeart, HandHeart, User } from 'lucide-svelte';
-  import type { FeatureFlagName } from '@parishhaven/types';
+  import type { FeatureFlagName } from '@ourfather/types';
 
   const tabs: { id: PageId; label: string; icon: typeof House; flag?: FeatureFlagName }[] = [
     { id: 'home', label: 'Home', icon: House },
     { id: 'explore', label: 'Explore', icon: Compass, flag: 'enable-explore' },
     { id: 'pray', label: 'Pray', icon: BookHeart, flag: 'enable-pray' },
     { id: 'give', label: 'Give', icon: HandHeart, flag: 'enable-give' },
-    { id: 'you', label: 'You', icon: User },
+    { id: 'settings', label: 'You', icon: User },
   ];
 
   function go(page: PageId) {

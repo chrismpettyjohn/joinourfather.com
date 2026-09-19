@@ -1,4 +1,4 @@
-import { FeatureFlagsWire, FeatureFlagName } from '@parishhaven/types';
+import { FeatureFlagsWire, FeatureFlagName } from '@ourfather/types';
 
 export class FeatureFlagsWireDTO implements FeatureFlagsWire {
   flags!: Record<FeatureFlagName, boolean>;

@@ -1,6 +1,6 @@
+import { CheckInEntity } from '@ourfather/database';
 import { IsNotEmpty, IsString, IsOptional } from 'class-validator';
-import { CreateCheckInInput, CheckInWire } from '@parishhaven/types';
-import { CheckInEntity } from '@parishhaven/backend';
+import { CreateCheckInInput, CheckInWire } from '@ourfather/types';
 
 export class CreateCheckInInputDTO implements CreateCheckInInput {
   @IsString()

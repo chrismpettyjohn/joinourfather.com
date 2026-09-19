@@ -1,7 +1,6 @@
 {
-  "extends": "@parishhaven/config-typescript",
+  "extends": "../config-typescript/tsconfig.json",
   "compilerOptions": {
-    "outDir": "./dist",
     "lib": ["ESNext", "DOM"]
   },
   "include": ["src"]

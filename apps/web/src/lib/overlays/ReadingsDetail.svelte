@@ -1,5 +1,28 @@
 <script lang="ts">
-  import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal } from '../stores';
+  import { activeDetail, hideDetail } from '../stores';
+
+  // Same `this`-in-an-arrow-function bug as the notifications header: the handler
+  // threw before the label ever changed.
+  type PlaybackState = 'idle' | 'playing' | 'finished';
+
+  let playback = $state<PlaybackState>('idle');
+
+  const playbackLabel = $derived(
+    playback === 'playing'
+      ? '🎧 Playing...'
+      : playback === 'finished'
+        ? '🎧 ✓ Finished'
+        : '🎧  Listen to Readings',
+  );
+
+  function listen() {
+    if (playback !== 'idle') return;
+
+    playback = 'playing';
+    setTimeout(() => {
+      playback = 'finished';
+    }, 3000);
+  }
 </script>
 
 {#if $activeDetail === 'readings'}
@@ -57,12 +80,12 @@
 
   <!-- Listen to Readings button -->
   <div style="padding: 4px 16px 8px;">
-    <button class="btn btn-gold btn-block" style="font-size: 15px; padding: 14px 24px;" onclick={() => { (this as HTMLElement).innerHTML = '🎧 Playing...'; setTimeout(() => { (this as HTMLElement).innerHTML = '🎧 ✓ Finished'; }, 3000); }}>🎧 &nbsp;Listen to Readings</button>
+    <button class="btn btn-gold btn-block" style="font-size: 15px; padding: 14px 24px;" onclick={listen}>{playbackLabel}</button>
   </div>
 
   <!-- Next Sunday's Readings link -->
   <div style="text-align: center; padding: 8px 16px 32px;">
-    <a href="#" onclick={(e) => { e.preventDefault(); alert('Next Sunday readings coming soon!'); }} style="font-size: 14px; color: var(--accent-gold); text-decoration: none; font-weight: 500; cursor: pointer;">Next Sunday's Readings →</a>
+    <button type="button" class="pressable-inline" onclick={(e) => { e.preventDefault(); alert('Next Sunday readings coming soon!'); }} style="font-size: 14px; color: var(--accent-gold); text-decoration: none; font-weight: 500; cursor: pointer;">Next Sunday's Readings →</button>
   </div>
 </div>
   </div>

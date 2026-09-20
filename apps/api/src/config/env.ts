@@ -1,4 +1,5 @@
 import {
+  GLOBAL_PREFIX,
   baseEnvSchema,
   databaseEnvSchema,
   defineEnv,
@@ -31,7 +32,7 @@ export const googleOAuth = {
   clientID: process.env.GOOGLE_CLIENT_ID ?? 'dummy-google-client-id',
   clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? 'dummy-google-client-secret',
   callbackURL:
-    process.env.GOOGLE_CALLBACK_URL ?? `http://localhost:${env.PORT}/api/auth/google/callback`,
+    process.env.GOOGLE_CALLBACK_URL ?? `${env.BACKEND_URL}/${GLOBAL_PREFIX}/auth/google/callback`,
 } as const;
 
 export const stripe = {

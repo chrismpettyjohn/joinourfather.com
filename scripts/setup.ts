@@ -83,6 +83,7 @@ writeIfAbsent(
     'SESSION_SECRET=our-father-dev-session-secret',
     '',
     `FRONTEND_URL=http://localhost:${webPort}`,
+    `BACKEND_URL=http://localhost:${apiPort}`,
     '',
     '# Optional. Left blank, Google login is wired up but unusable.',
     'GOOGLE_CLIENT_ID=',
@@ -109,7 +110,7 @@ console.log('\ninstalling dependencies ...');
 run('bun', ['install']);
 
 console.log('\nstarting postgres ...');
-  run('docker', ['compose', '--env-file', './apps/api/.env', 'up', '-d', '--wait']);
+run('docker', ['compose', '--env-file', './apps/api/.env', 'up', '-d', '--wait']);
 
 console.log('\napplying migrations ...');
 run('bun', ['run', 'migrate']);

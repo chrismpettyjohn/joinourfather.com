@@ -15,6 +15,8 @@ import { z } from 'zod';
 
 export const DEFAULT_DATABASE_PORT = 5432;
 
+export const DEFAULT_HTTP_PORT = 5200;
+
 /** `'1' | 'true' | 'yes' | 'on'` are true; everything else, including unset, is false. */
 const booleanFromString = (fallback: boolean) =>
   z
@@ -46,9 +48,11 @@ export const databaseEnvSchema = {
 };
 
 export const httpEnvSchema = {
-  PORT: z.coerce.number().int().min(0).max(65535).default(5200),
+  PORT: z.coerce.number().int().min(0).max(65535).default(DEFAULT_HTTP_PORT),
   /** Origin the browser app is served from: the CORS allow-list and the OAuth return target. */
   FRONTEND_URL: z.string().min(1).default('http://localhost:5201'),
+  /** Public origin the API is reachable at: the OAuth callback base. */
+  BACKEND_URL: z.string().min(1).default(`http://localhost:${DEFAULT_HTTP_PORT}`),
 };
 
 export function loadEnv<S extends z.ZodRawShape>(

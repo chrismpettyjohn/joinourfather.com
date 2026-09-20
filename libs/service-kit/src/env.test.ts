@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 
-import { databaseEnvSchema, defineEnv, httpEnvSchema, requiredSecret } from './env';
+import {
+  DEFAULT_HTTP_PORT,
+  databaseEnvSchema,
+  defineEnv,
+  httpEnvSchema,
+  requiredSecret,
+} from './env';
 
 describe('defineEnv', () => {
   it('applies defaults for everything absent', () => {
@@ -15,6 +21,24 @@ describe('defineEnv', () => {
     const env = defineEnv(databaseEnvSchema, { DATABASE_PORT: '5433' } as NodeJS.ProcessEnv);
 
     expect(env.DATABASE_PORT).toBe(5433);
+  });
+
+  it('defaults the frontend and backend origins to the http port', () => {
+    const env = defineEnv(httpEnvSchema, {} as NodeJS.ProcessEnv);
+
+    expect(env.PORT).toBe(DEFAULT_HTTP_PORT);
+    expect(env.FRONTEND_URL).toBe('http://localhost:5201');
+    expect(env.BACKEND_URL).toBe(`http://localhost:${DEFAULT_HTTP_PORT}`);
+  });
+
+  it('takes custom frontend and backend origins from the environment', () => {
+    const env = defineEnv(httpEnvSchema, {
+      FRONTEND_URL: 'https://app.joinourfather.dev',
+      BACKEND_URL: 'https://api.joinourfather.dev',
+    } as NodeJS.ProcessEnv);
+
+    expect(env.FRONTEND_URL).toBe('https://app.joinourfather.dev');
+    expect(env.BACKEND_URL).toBe('https://api.joinourfather.dev');
   });
 
   it('names every offending variable when the environment is wrong', () => {

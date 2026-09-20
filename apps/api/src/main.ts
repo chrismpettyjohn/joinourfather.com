@@ -12,7 +12,7 @@ async function bootstrap(): Promise<void> {
   // the identical application rather than an approximation of it.
   configureHttpApp(app, {
     sessionSecret,
-    corsOrigins: [env.FRONTEND_URL],
+    corsOrigins: [env.FRONTEND_URL, env.BACKEND_URL],
     secureCookies: isProduction,
   });
 

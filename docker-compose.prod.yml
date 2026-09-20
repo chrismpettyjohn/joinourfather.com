@@ -4,6 +4,18 @@
 #
 # A distinct project name and volume keep this separate from the development
 # stack (`docker-compose.yml`): the two postgres instances never share data.
+#
+# Everything is configured from `apps/api/.env`. FRONTEND_URL and BACKEND_URL are
+# the domains nginx routes by, PORT is the port the api listens on, and the
+# DATABASE_* values are the credentials postgres is created with. `prod:up` runs
+# `scripts/prod-config.ts` first, which renders docker/web/conf.d/default.conf
+# from those and writes VITE_API_URL to .env.prod.generated (a build arg, so it
+# has to be known before the image is built).
+#
+# nginx is the only ingress: it binds host 80 and 443, and neither the api nor
+# postgres publishes a port. cert.pem + key.pem come from ./certs (gitignored);
+# `prod:up` mints a self-signed stand-in if they are absent. Put Cloudflare in
+# front with SSL/TLS Full (strict) and it reaches this origin over 443.
 name: ourfather-prod
 
 services:
@@ -25,20 +37,26 @@ services:
       - log_min_duration_statement=250
       - -c
       - jit=off
+    # The DATABASE_* names are the ones apps/api/.env actually defines, so a real
+    # password there reaches both postgres and the api. Reading POSTGRES_* here
+    # meant both silently fell back to the literal `password`.
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-root}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
-      POSTGRES_DB: ${POSTGRES_DB:-parish_haven}
+      POSTGRES_USER: ${DATABASE_USER:-root}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-password}
+      POSTGRES_DB: ${DATABASE_NAME:-parish_haven}
       TZ: America/New_York
-    # 5434 rather than the dev stack's 5433, so dev and prod postgres can run at
-    # once. The api reaches this over the compose network on 5432, not here.
-    ports:
-      - '127.0.0.1:${DATABASE_PORT:-5434}:5432'
+    # No published port. The api reaches this over the compose network on 5432,
+    # and publishing it here used to collide with the dev stack: DATABASE_PORT in
+    # apps/api/.env is the *dev* host port.
     volumes:
       - prod-postgres-data:/var/lib/postgresql/data
       - ./docker/postgres/10-extensions.sql:/docker-entrypoint-initdb.d/10-extensions.sql:ro
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -q -h 127.0.0.1 -U ${POSTGRES_USER:-root} -d ${POSTGRES_DB:-parish_haven}']
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -q -h 127.0.0.1 -U ${DATABASE_USER:-root} -d ${DATABASE_NAME:-parish_haven}',
+        ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -54,13 +72,17 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: production
-      PORT: 5200
+      PORT: ${PORT:-5200}
+      # Compose-network facts, not user config: these deliberately override the
+      # host-shaped values in apps/api/.env.
       DATABASE_HOST: postgres
       DATABASE_PORT: 5432
-      DATABASE_NAME: ${POSTGRES_DB:-parish_haven}
-      DATABASE_USER: ${POSTGRES_USER:-root}
-      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      DATABASE_NAME: ${DATABASE_NAME:-parish_haven}
+      DATABASE_USER: ${DATABASE_USER:-root}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-password}
       SESSION_SECRET: ${SESSION_SECRET:-}
+      # The CORS allow-list and the OAuth return target. nginx routes to this
+      # container by the hostname in BACKEND_URL.
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5201}
       BACKEND_URL: ${BACKEND_URL:-http://localhost:5200}
       # The dummy defaults are the app's own "simulated" sentinels: an empty
@@ -72,20 +94,33 @@ services:
       GOOGLE_CALLBACK_URL: ${GOOGLE_CALLBACK_URL:-http://localhost:5200/api/auth/google/callback}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_dummy_key}
       PLATFORM_FEE_PERCENT: ${PLATFORM_FEE_PERCENT:-5}
-    ports:
-      - '${API_PORT:-5200}:5200'
+    # No published port: nginx is the only way in, so nothing bypasses TLS.
 
   web:
     build:
       context: .
       dockerfile: docker/web/Dockerfile
       args:
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:5200/api}
+        # Derived from FRONTEND_URL and BACKEND_URL by scripts/prod-config.ts and
+        # read from .env.prod.generated: `/api` when one origin serves both, the
+        # absolute backend origin when the API has its own domain. Baked into the
+        # bundle by `vite build`, which is why it cannot be worked out at runtime.
+        # The fallback only keeps `prod:down` and `ps` - which do not pass the
+        # generated env file, and never build - from failing to interpolate.
+        VITE_API_URL: ${VITE_API_URL:-/api}
     restart: unless-stopped
     depends_on:
       - api
+    # The public origin, for both domains. Cloudflare reaches 443; 80 stays open
+    # so a Full (non-strict) origin pull still works.
     ports:
-      - '${WEB_PORT:-5201}:80'
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+      # Rendered from apps/api/.env by scripts/prod-config.ts, so routing changes
+      # need `prod:restart`, not an image rebuild.
+      - ./docker/web/conf.d:/etc/nginx/conf.d:ro
 
 volumes:
   prod-postgres-data:

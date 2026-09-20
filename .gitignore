@@ -149,3 +149,13 @@ vite.config.ts.timestamp-*
 # pm2 writes here; `bun run dev:logs` reads it
 logs/
 *.tsbuildinfo
+
+# TLS certificates - production secrets, never committed. certs/README.md
+# documents what goes in here and which files nginx expects.
+certs/*
+!certs/README.md
+
+# Rendered from apps/api/.env by scripts/prod-config.ts on every `prod:up`.
+# Derived artifacts, not sources: apps/api/.env is the thing you edit.
+docker/web/conf.d/
+.env.prod.generated

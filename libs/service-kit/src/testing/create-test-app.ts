@@ -3,7 +3,7 @@ import type { ModuleMetadata } from '@nestjs/common/interfaces';
 import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule, TestingModuleBuilder } from '@nestjs/testing';
 
-import { configureHttpApp } from '../http-app';
+import { HttpAppOptions, configureHttpApp } from '../http-app';
 
 /**
  * Boots an application for an e2e suite through the same `configureHttpApp` the
@@ -25,6 +25,12 @@ export interface CreateTestAppOptions {
   readonly configure?: (builder: TestingModuleBuilder) => TestingModuleBuilder;
   /** Runs after the pipeline is configured and before `app.init()`. */
   readonly beforeInit?: (app: INestApplication, moduleRef: TestingModule) => void | Promise<void>;
+  /**
+   * Overrides for the pipeline itself, for suites that need to exercise a
+   * different deployment shape - `secureCookies` and `trustProxy` are what the
+   * production stack turns on and development does not.
+   */
+  readonly httpApp?: Partial<Omit<HttpAppOptions, 'sessionSecret' | 'corsOrigins'>>;
 }
 
 export interface TestApp {
@@ -46,6 +52,7 @@ export async function createTestApp(options: CreateTestAppOptions): Promise<Test
     sessionSecret: TEST_SESSION_SECRET,
     corsOrigins: [TEST_FRONTEND_URL],
     secureCookies: false,
+    ...options.httpApp,
   });
 
   await options.beforeInit?.(app, moduleRef);

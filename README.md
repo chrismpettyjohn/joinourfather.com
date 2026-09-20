@@ -63,18 +63,77 @@ via `--env-file ./apps/api/.env`.
 bun run prod:up        # build images, then start postgres + api (pm2) + web (nginx)
 bun run prod:restart   # rebuild images and recreate the containers
 bun run prod:down      # stop and remove the containers
+bun run prod:config    # re-render the nginx config and print what it derived
 ```
 
 `docker-compose.prod.yml` runs the whole stack in containers: postgres, the API
 running from source under pm2, and the web bundle built with `vite build` and
-served by nginx. The API image applies migrations before pm2 starts. Configuration
-comes from `apps/api/.env` (copy `apps/api/.env.example` and fill in
-`SESSION_SECRET`). It uses a separate project (`ourfather-prod`) and volume, so it
-never touches the development data; its postgres publishes on **5434**.
+served by nginx. The API image applies migrations before pm2 starts. It uses a
+separate project (`ourfather-prod`) and volume, so it never touches the
+development data.
 
-- web: http://localhost:5201
-- api: http://localhost:5200/api
-- postgres: `127.0.0.1:5434`
+**`apps/api/.env` is the only thing you configure.** Three values shape the
+deployment:
+
+| variable       | what it does in production                                 |
+| -------------- | ---------------------------------------------------------- |
+| `FRONTEND_URL` | the domain nginx serves the web bundle on                  |
+| `BACKEND_URL`  | the domain nginx reverse-proxies to the API                |
+| `PORT`         | the port the API listens on, and the port nginx proxies to |
+
+`prod:up` runs `scripts/prod-config.ts` before compose. It reads those three,
+renders `docker/web/conf.d/default.conf` (bind-mounted into nginx, gitignored),
+and writes the derived `VITE_API_URL` to `.env.prod.generated`. Name two different
+hostnames and you get split domains routed by `Host`; name the same hostname twice
+and the API is served under `/api/` on it. Either way the SPA is built against the
+right API base, because `VITE_API_URL` is baked into the bundle at build time.
+
+nginx is the only ingress: it binds host **80 and 443**, and neither the API nor
+postgres publishes a port. The API is reachable inside the compose network as
+`api:$PORT`, postgres as `postgres:5432`.
+
+A production `apps/api/.env` therefore differs from the development one in about
+four lines:
+
+```
+NODE_ENV=production
+SESSION_SECRET=<a long random value, not the example one>
+FRONTEND_URL=https://joinourfather.com
+BACKEND_URL=https://api.joinourfather.com
+```
+
+`prod:config` prints what it derived and warns about the things that otherwise
+fail silently - a URL still carrying a port number, a placeholder `SESSION_SECRET`,
+a certificate that does not cover your hostnames.
+
+Postgres is created with `DATABASE_USER` / `DATABASE_PASSWORD` / `DATABASE_NAME`
+from the same file. Those only apply to an **empty** data directory, so changing
+the password later does not reach an existing volume - the api then fails with
+`password authentication failed for user "root"`. Change it inside the database
+instead, or drop the volume if it holds nothing worth keeping:
+
+```bash
+bun run prod:down && docker volume rm ourfather-prod_prod-postgres-data
+```
+
+### HTTPS behind Cloudflare
+
+Point **both** hostnames at the server with proxied (orange-cloud) DNS records.
+
+nginx serves TLS on 443 from `certs/cert.pem` and `certs/key.pem` (gitignored).
+Generate a Cloudflare **Origin Server** certificate (SSL/TLS > Origin Server) that
+covers both hostnames - the default `example.com, *.example.com` pair does - and
+save its two `.pem` files as exactly `cert.pem` and `key.pem` in `certs/`. If
+either is missing, `prod:up` mints a self-signed stand-in so the stack boots
+locally; `prod:config` then warns that it does not cover your domains. Set
+Cloudflare SSL/TLS to **Full (strict)** once the real certificate is in place.
+
+Port 80 stays open and unredirected: Cloudflare does the http -> https redirect at
+the edge, so the origin never needs to.
+
+Cloudflare error codes map cleanly onto what is wrong: **521** means nothing is
+listening on the origin's 443, **526** means the certificate there is not one it
+will trust.
 
 ## Everything else
 

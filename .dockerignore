@@ -10,3 +10,5 @@ logs
 apps/mobile/ios
 apps/mobile/android
 .DS_Store
+# Certs are mounted at runtime, never baked into an image.
+certs

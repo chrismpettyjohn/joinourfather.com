@@ -21,6 +21,18 @@ export interface HttpAppOptions {
   readonly corsOrigins: readonly string[];
   /** Send the session cookie over HTTPS only. True in any real deployment. */
   readonly secureCookies: boolean;
+  /**
+   * True when a reverse proxy in front of this app terminates TLS - the
+   * production nginx does.
+   *
+   * Without it, `secureCookies` silently suppresses every `Set-Cookie`.
+   * express-session refuses to send a `Secure` cookie unless it believes the
+   * request arrived over HTTPS, and it asks express, which answers from the
+   * socket it actually accepted on - plain HTTP, on the proxy's side of the hop.
+   * The response still succeeds; it simply carries no session. Registering and
+   * logging in return 201/200 and leave the browser logged out.
+   */
+  readonly trustProxy?: boolean;
   readonly sessionMaxAgeMs?: number;
 }
 
@@ -29,11 +41,21 @@ export function configureHttpApp(app: INestApplication, options: HttpAppOptions)
 
   app.setGlobalPrefix(GLOBAL_PREFIX);
 
+  if (options.trustProxy) {
+    // One hop, so one: nginx *overwrites* X-Forwarded-Proto with $scheme rather
+    // than appending to it, so exactly one value ever reaches express. Trusting
+    // more hops than exist would let a client forge the header.
+    app.getHttpAdapter().getInstance().set('trust proxy', 1);
+  }
+
   app.use(
     session({
       secret: options.sessionSecret,
       resave: false,
       saveUninitialized: false,
+      // Explicit, rather than relying on `trust proxy` reaching `req.secure`:
+      // it is the half of the fix that is easy to drop by accident.
+      proxy: options.trustProxy === true ? true : undefined,
       cookie: {
         maxAge: options.sessionMaxAgeMs ?? SESSION_MAX_AGE_MS,
         httpOnly: true,

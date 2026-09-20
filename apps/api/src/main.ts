@@ -14,6 +14,10 @@ async function bootstrap(): Promise<void> {
     sessionSecret,
     corsOrigins: [env.FRONTEND_URL, env.BACKEND_URL],
     secureCookies: isProduction,
+    // The production stack always runs behind the nginx in docker-compose.prod.yml,
+    // which is what terminates TLS. Without this, `secureCookies` above would
+    // suppress every session cookie instead of marking it Secure.
+    trustProxy: isProduction,
   });
 
   await app.listen(env.PORT, '0.0.0.0');

@@ -54,3 +54,54 @@ describe('configureHttpApp', () => {
     await harness.close();
   });
 });
+
+// Behind the production nginx the API is reached over plain HTTP on the proxy's
+// side of the hop, so a `secure` cookie is only sent if the app is told to trust
+// X-Forwarded-Proto. Getting this wrong is silent: the request still succeeds and
+// simply carries no session, which is what a permanently logged-out app looks like.
+describe('session cookie behind a TLS-terminating proxy', () => {
+  it('suppresses a secure cookie when the proxy is not trusted', async () => {
+    const harness = await createTestApp({
+      imports: [ProbeModule],
+      httpApp: { secureCookies: true },
+    });
+
+    const res = await request(harness.http)
+      .post('/api/probe')
+      .set('X-Forwarded-Proto', 'https')
+      .send({ name: 'ok' })
+      .expect(201);
+
+    expect(res.headers['set-cookie']).toBeUndefined();
+
+    await harness.close();
+  });
+
+  it('sends it when the proxy is trusted and reports https', async () => {
+    const harness = await createTestApp({
+      imports: [ProbeModule],
+      httpApp: { secureCookies: true, trustProxy: true },
+      beforeInit: (app) => {
+        // saveUninitialized is false, so something has to touch the session
+        // before there is a cookie to send at all.
+        app.use((req: { session?: Record<string, unknown> }, _res: unknown, next: () => void) => {
+          if (req.session) req.session.probe = 'touched';
+          next();
+        });
+      },
+    });
+
+    const res = await request(harness.http)
+      .post('/api/probe')
+      .set('X-Forwarded-Proto', 'https')
+      .send({ name: 'ok' })
+      .expect(201);
+
+    const cookies = res.headers['set-cookie'] as unknown as string[] | undefined;
+
+    expect(cookies ?? []).not.toBeEmpty();
+    expect((cookies ?? []).join(';')).toContain('Secure');
+
+    await harness.close();
+  });
+});

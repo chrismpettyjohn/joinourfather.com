@@ -72,7 +72,7 @@ writeIfAbsent(
     `PORT=${apiPort}`,
     'NODE_ENV=development',
     '',
-    '# Database - DATABASE_PORT must match POSTGRES_PORT in docker-compose.yml',
+    '# Database - DATABASE_PORT is the host port docker compose publishes',
     'DATABASE_HOST=localhost',
     `DATABASE_PORT=${dbPort}`,
     `DATABASE_NAME=${dbName}`,
@@ -109,7 +109,7 @@ console.log('\ninstalling dependencies ...');
 run('bun', ['install']);
 
 console.log('\nstarting postgres ...');
-run('docker', ['compose', 'up', '-d', '--wait']);
+  run('docker', ['compose', '--env-file', './apps/api/.env', 'up', '-d', '--wait']);
 
 console.log('\napplying migrations ...');
 run('bun', ['run', 'migrate']);

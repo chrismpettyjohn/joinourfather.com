@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { showDetail, selectParish, parishSDK } from '../stores';
+  import { dragScroll } from '../actions';
   import { PARISHES } from '../data';
   import type { ParishWire } from '@ourfather/types';
 
@@ -56,7 +57,7 @@
 </button>
 
 <!-- Filter chips -->
-<div class="filter-chips">
+<div class="filter-chips" use:dragScroll>
   <button type="button" class="chip {selectedTags.includes('Mass') ? 'chip-gold' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Mass')}>✝️ Mass</button>
   <button type="button" class="chip {selectedTags.includes('Confession') ? 'chip-purple' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Confession')}>🕊️ Confession</button>
   <button type="button" class="chip {selectedTags.includes('Adoration') ? 'chip-primary' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Adoration')}>🛐 Adoration</button>

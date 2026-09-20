@@ -54,8 +54,8 @@ with another checkout's `api` and silently restart it under this repository's
 configuration.
 
 Postgres publishes on **5433**, not 5432, so a second project on this machine can
-keep the default. Override with `POSTGRES_PORT` and match it in `apps/api/.env`'s
-`DATABASE_PORT`.
+keep the default. Override `DATABASE_PORT` in `apps/api/.env`; compose reads it
+via `--env-file ./apps/api/.env`.
 
 ## Everything else
 

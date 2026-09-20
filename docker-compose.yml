@@ -31,10 +31,9 @@ services:
       POSTGRES_DB: parish_haven
       TZ: America/New_York
     # Bound to loopback: nothing outside this machine reaches the dev database.
-    # with POSTGRES_PORT in the shell or a root .env, and match it in
-    # apps/api/.env's DATABASE_PORT.
+    # Host port is DATABASE_PORT from apps/api/.env (`docker compose --env-file`).
     ports:
-      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+      - '127.0.0.1:${DATABASE_PORT:-5433}:5432'
     volumes:
       - postgres-data:/var/lib/postgresql/data
       # Runs once, when the data directory is empty. `uuid-ossp` is what

@@ -26,9 +26,9 @@ services:
       - -c
       - jit=off
     environment:
-      POSTGRES_USER: root
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: parish_haven
+      POSTGRES_USER: ${DATABASE_USER:-root}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-password}
+      POSTGRES_DB: ${DATABASE_NAME:-parish_haven}
       TZ: America/New_York
     # Bound to loopback: nothing outside this machine reaches the dev database.
     # Host port is DATABASE_PORT from apps/api/.env (`docker compose --env-file`).
@@ -43,7 +43,7 @@ services:
     healthcheck:
       # Over TCP, not the unix socket: during init postgres accepts on the socket
       # well before it is ready on the network the apps reach it on.
-      test: ['CMD-SHELL', 'pg_isready -q -h 127.0.0.1 -U root -d parish_haven']
+      test: ['CMD-SHELL', 'pg_isready -q -h 127.0.0.1 -U ${DATABASE_USER:-root} -d ${DATABASE_NAME:-parish_haven}']
       interval: 5s
       timeout: 5s
       retries: 20

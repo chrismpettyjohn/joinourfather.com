@@ -70,30 +70,15 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    env_file:
+      - apps/api/.env
+      - .env.prod.generated
     environment:
       NODE_ENV: production
-      PORT: ${PORT:-5200}
       # Compose-network facts, not user config: these deliberately override the
       # host-shaped values in apps/api/.env.
       DATABASE_HOST: postgres
       DATABASE_PORT: 5432
-      DATABASE_NAME: ${DATABASE_NAME:-parish_haven}
-      DATABASE_USER: ${DATABASE_USER:-root}
-      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-password}
-      SESSION_SECRET: ${SESSION_SECRET:-}
-      # The CORS allow-list and the OAuth return target. nginx routes to this
-      # container by the hostname in BACKEND_URL.
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5201}
-      BACKEND_URL: ${BACKEND_URL:-http://localhost:5200}
-      # The dummy defaults are the app's own "simulated" sentinels: an empty
-      # GOOGLE_* or STRIPE_* here resolves to the same value the app would have
-      # used had the variable been left unset, so Stripe runs in simulation and
-      # Google login stays wired-but-unusable instead of crashing on boot.
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-dummy-google-client-id}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-dummy-google-client-secret}
-      GOOGLE_CALLBACK_URL: ${GOOGLE_CALLBACK_URL:-http://localhost:5200/api/auth/google/callback}
-      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_dummy_key}
-      PLATFORM_FEE_PERCENT: ${PLATFORM_FEE_PERCENT:-5}
     # No published port: nginx is the only way in, so nothing bypasses TLS.
 
   web:

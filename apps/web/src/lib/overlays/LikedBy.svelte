@@ -14,7 +14,7 @@
     </div>
     {#each $likedByNames as name}
       <div style="display:flex;align-items:center;gap:10px;padding:8px 0;">
-        <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1B1464,#D4A054);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0;">
+        <div style="width:34px;height:34px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0;">
           {name.split(' ').map(n => n[0]).join('')}
         </div>
         <div style="font-weight:600;font-size:14px;color:var(--text);">{name}</div>

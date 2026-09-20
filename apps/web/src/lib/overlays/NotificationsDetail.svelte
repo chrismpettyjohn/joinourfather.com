@@ -24,7 +24,7 @@
     <div class="section-title">Today</div>
   </div>
   <div class="card">
-    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F3F4F6; cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='#F9FAFB'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); showDetail('parish'); }}>
+    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='var(--surface-active)'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); showDetail('parish'); }}>
       <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
         <div class="notification-dot" style:display={allRead ? "none" : undefined} style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gold); flex-shrink: 0; margin-top: 6px;"></div>
         <div style="flex: 1;">
@@ -34,7 +34,7 @@
       </div>
       <div style="font-size: 12px; color: var(--text-light); white-space: nowrap; margin-top: 4px;">2h ago</div>
     </button>
-    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F3F4F6; cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='#F9FAFB'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); showDetail('parish'); }}>
+    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='var(--surface-active)'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); showDetail('parish'); }}>
       <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
         <div class="notification-dot" style:display={allRead ? "none" : undefined} style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gold); flex-shrink: 0; margin-top: 6px;"></div>
         <div style="flex: 1;">
@@ -44,7 +44,7 @@
       </div>
       <div style="font-size: 12px; color: var(--text-light); white-space: nowrap; margin-top: 4px;">30 min ago</div>
     </button>
-    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='#F9FAFB'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); navigate('give'); }}>
+    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='var(--surface-active)'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); navigate('give'); }}>
       <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
         <div class="notification-dot" style:display={allRead ? "none" : undefined} style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gold); flex-shrink: 0; margin-top: 6px;"></div>
         <div style="flex: 1;">
@@ -61,7 +61,7 @@
     <div class="section-title">Earlier</div>
   </div>
   <div class="card">
-    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F3F4F6; cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='#F9FAFB'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); showDetail('readings'); }}>
+    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='var(--surface-active)'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); showDetail('readings'); }}>
       <div style="width: 8px; flex-shrink: 0; margin-top: 6px;"></div>
       <div style="flex: 1;">
         <div style="font-size: 14px; font-weight: 500; color: var(--text);">📖 Readings</div>
@@ -69,7 +69,7 @@
       </div>
       <div style="font-size: 12px; color: var(--text-light); white-space: nowrap; margin-top: 4px;">Yesterday</div>
     </button>
-    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='#F9FAFB'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); showDetail('parish'); }}>
+    <button type="button" class="notification-item pressable" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; cursor: pointer; transition: background 0.15s;" onmouseenter={(e) => (e.target as HTMLElement).style.background='var(--surface-active)'} onmouseleave={(e) => (e.target as HTMLElement).style.background='transparent'} onclick={() => { hideDetail('notifications'); showDetail('parish'); }}>
       <div style="width: 8px; flex-shrink: 0; margin-top: 6px;"></div>
       <div style="flex: 1;">
         <div style="font-size: 14px; font-weight: 500; color: var(--text);">🛐 St. Joseph's</div>

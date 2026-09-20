@@ -57,7 +57,7 @@
   <div style="padding: 16px 0 0;">
     <div class="section-title">Saint of the Day</div>
     <button type="button" class="card card-padded pressable" style="display: flex; gap: 12px; align-items: center; cursor: pointer;" onclick={() => showDetail('saint')}>
-      <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent-gold), #C89530); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">🕯️</div>
+      <div style="width: 50px; height: 50px; background: var(--accent-gold); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">🕯️</div>
       <div style="flex: 1;">
         <div style="font-size: 15px; font-weight: 600; color: var(--text);">St. Onuphrius</div>
         <div style="font-size: 13px; color: var(--text-secondary);">Hermit · Patron of Hermits</div>
@@ -70,16 +70,16 @@
     <div class="section-title" style="padding: 0; margin-bottom: 10px;">Explore</div>
     <div class="explore-scroll">
       {#each morePrayers as prayer (prayer.id)}
-        <button type="button" class="pressable" style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showPrayer(prayer.slug)}>
+        <button type="button" class="pressable" style="min-width: 100px; background: var(--card); border-radius: var(--radius); padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showPrayer(prayer.slug)}>
           <div style="font-size: 20px; margin-bottom: 4px;">{prayer.icon}</div>
           <div style="font-size: 12px; font-weight: 500; color: var(--text);">{prayer.name}</div>
         </button>
       {/each}
-      <button type="button" class="pressable" style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('curious')}>
+      <button type="button" class="pressable" style="min-width: 100px; background: var(--card); border-radius: var(--radius); padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('curious')}>
         <div style="font-size: 20px; margin-bottom: 4px;">⛪</div>
         <div style="font-size: 12px; font-weight: 500; color: var(--text);">History</div>
       </button>
-      <button type="button" class="pressable" style="min-width: 100px; background: white; border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('curious')}>
+      <button type="button" class="pressable" style="min-width: 100px; background: var(--card); border-radius: var(--radius); padding: 14px 10px; box-shadow: var(--shadow); text-align: center; cursor: pointer; flex-shrink: 0;" onclick={() => showDetail('curious')}>
         <div style="font-size: 20px; margin-bottom: 4px;">📚</div>
         <div style="font-size: 12px; font-weight: 500; color: var(--text);">Catechism</div>
       </button>

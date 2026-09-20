@@ -132,7 +132,7 @@
     {:else if isEditing}
       <div style="padding: 16px;">
         {#if error}
-          <div style="margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: #FEF2F2; border: 1px solid var(--error); color: var(--error); font-size: 13px;">{error}</div>
+          <div style="margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--error-light); border: 1px solid var(--error); color: var(--error); font-size: 13px;">{error}</div>
         {/if}
 
         <div class="card card-padded" style="margin-bottom: 12px;">
@@ -216,7 +216,7 @@
           <div class="card">
             {#each $prayers as prayer (prayer.id)}
               <div class="schedule-item">
-                <div class="schedule-icon" style="background: linear-gradient(135deg, var(--accent-gold), #C89530);">{prayer.icon}</div>
+                <div class="schedule-icon" style="background: var(--accent-gold);">{prayer.icon}</div>
                 <div style="flex: 1; min-width: 0;">
                   <div class="schedule-item-title">
                     {prayer.name}
@@ -256,7 +256,7 @@
     width: 100%;
     box-sizing: border-box;
     padding: 10px 12px;
-    border: 1px solid var(--border, #E5E1D8);
+    border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--bg);
     color: var(--text);
@@ -294,7 +294,7 @@
   }
   .admin-tab {
     background: transparent;
-    border: 1px solid var(--border, #E5E1D8);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 6px 10px;
     font-size: 12px;
@@ -313,7 +313,7 @@
     margin-left: 6px;
     padding: 1px 6px;
     border-radius: 6px;
-    background: #FFF8E7;
+    background: var(--warning-light);
     border: 1px solid var(--accent-gold);
     color: var(--accent-gold);
     font-size: 10px;
@@ -324,7 +324,7 @@
   .admin-preview {
     min-height: 200px;
     padding: 12px;
-    border: 1px dashed var(--border, #E5E1D8);
+    border: 1px dashed var(--border);
     border-radius: var(--radius-sm);
     font-size: 15px;
     line-height: 1.9;

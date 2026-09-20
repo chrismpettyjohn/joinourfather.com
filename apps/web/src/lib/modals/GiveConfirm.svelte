@@ -9,7 +9,7 @@
 <div class="modal-handle"></div>
 
 <div style="text-align: center; padding: 12px 0 8px;">
-  <div style="width: 64px; height: 64px; margin: 0 auto 16px; background: linear-gradient(135deg, var(--accent-gold), #C89530); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--primary); box-shadow: 0 4px 16px rgba(212,160,84,0.2);">✦</div>
+  <div style="width: 64px; height: 64px; margin: 0 auto 16px; background: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--primary); box-shadow: 0 4px 16px rgba(212,160,84,0.2);">✦</div>
 
   <h2 style="font-weight: 800; font-size: 22px; color: var(--primary); margin-bottom: 8px;">Thank you!</h2>
 

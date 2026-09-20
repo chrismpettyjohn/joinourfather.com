@@ -13,7 +13,7 @@
     <button type="button" class="pressable-tight" style="width: 44px; height: 44px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer;" onclick={() => showDetail('notifications')}>🔔</button>
   </div>
   <button type="button" class="pressable" onclick={() => openParishPicker()} style="background: rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
-    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent-gold), #C89530); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">⛪</div>
+    <div style="width: 40px; height: 40px; background: var(--accent-gold); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">⛪</div>
     <div style="flex: 1; min-width: 0;">
       <div id="parish-selector-name" style="font-weight: 600; font-size: 15px; color: white;">St. Mary's</div>
       <div id="parish-selector-detail" style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 1px;">0.3 mi · Home</div>
@@ -39,7 +39,7 @@
 <button type="button" class="starting-soon-card pressable" onclick={() => showDetail('parish')}>
   <div class="starting-soon-badge">Starting Soon</div>
   <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
-    <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold)); font-size: 16px;">✝️</div>
+    <div class="schedule-icon" style="background: var(--primary); font-size: 16px;">✝️</div>
     <div style="flex: 1;">
       <div style="font-size: 15px; font-weight: 600; color: var(--text);">Daily Mass</div>
       <div style="font-size: 13px; color: var(--text-secondary);">12:10 PM · St. Mary's · 0.3 mi</div>
@@ -51,7 +51,7 @@
 <!-- Schedule -->
 <div class="card">
   <button type="button" class="schedule-item pressable" onclick={() => showDetail('parish')}>
-    <div class="schedule-icon" style="background: linear-gradient(135deg, var(--secondary), var(--accent-blue));">🕊️</div>
+    <div class="schedule-icon" style="background: var(--secondary);">🕊️</div>
     <div style="flex: 1;">
       <div class="schedule-item-title">Confession</div>
       <div class="schedule-item-detail">3:00 – 4:00 PM · St. Mary's</div>
@@ -59,7 +59,7 @@
     <div class="schedule-item-time">in 2h</div>
   </button>
   <button type="button" class="schedule-item pressable" onclick={() => showDetail('parish')}>
-    <div class="schedule-icon" style="background: linear-gradient(135deg, #059669, #34D399);">🛐</div>
+    <div class="schedule-icon" style="background: var(--success);">🛐</div>
     <div style="flex: 1;">
       <div class="schedule-item-title">Adoration</div>
       <div class="schedule-item-detail">5:00 PM · St. Joseph's · 1.2 mi</div>
@@ -67,7 +67,7 @@
     <div class="schedule-item-time">in 4h</div>
   </button>
   <button type="button" class="schedule-item pressable" onclick={() => showDetail('parish')}>
-    <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), #2D2378);">✝️</div>
+    <div class="schedule-icon" style="background: var(--primary);">✝️</div>
     <div style="flex: 1;">
       <div class="schedule-item-title">Evening Mass</div>
       <div class="schedule-item-detail">5:30 PM · St. Mary's · 0.3 mi</div>
@@ -86,7 +86,7 @@
 
 <div class="card" style="margin-bottom: 10px; padding: 0; overflow: hidden;">
   <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px;">
-    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; cursor: pointer;" onclick={() => showDetail('parish')}>⛪</button>
+    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; cursor: pointer;" onclick={() => showDetail('parish')}>⛪</button>
     <button type="button" class="pressable-tight" style="flex: 1; cursor: pointer;" onclick={() => showDetail('parish')}>
       <div style="font-size: 13px; font-weight: 600;">St. Mary's</div>
       <div style="font-size: 11px; color: var(--text-light);">2 hours ago</div>
@@ -105,7 +105,7 @@
 
 <div class="card" style="margin-bottom: 10px; padding: 0; overflow: hidden;">
   <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px;">
-    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: linear-gradient(135deg, #E8D5B0, #C9A84C); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; font-weight: 600; cursor: pointer;" onclick={() => showProfile('person-margaret')}>MR</button>
+    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; font-weight: 600; cursor: pointer;" onclick={() => showProfile('person-margaret')}>MR</button>
     <button type="button" class="pressable-tight" style="flex: 1; cursor: pointer;" onclick={() => showProfile('person-margaret')}>
       <div style="font-size: 13px; font-weight: 600;">Margaret R.</div>
       <div style="font-size: 11px; color: var(--text-light);">St. Mary's · 1 hour ago</div>
@@ -124,7 +124,7 @@
 
 <div class="card" style="margin-bottom: 10px; padding: 0; overflow: hidden;">
   <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px;">
-    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: linear-gradient(135deg, #7C3AED, #A78BFA); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; cursor: pointer;" onclick={() => showProfile('group-choir')}>🎵</button>
+    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: var(--stained-amethyst); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; cursor: pointer;" onclick={() => showProfile('group-choir')}>🎵</button>
     <button type="button" class="pressable-tight" style="flex: 1; cursor: pointer;" onclick={() => showProfile('group-choir')}>
       <div style="font-size: 13px; font-weight: 600;">St. Mary's Choir</div>
       <div style="font-size: 11px; color: var(--text-light);">4 hours ago</div>
@@ -143,7 +143,7 @@
 
 <div class="card" style="margin-bottom: 10px; padding: 0; overflow: hidden;">
   <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px;">
-    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: linear-gradient(135deg, #059669, #34D399); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; cursor: pointer;" onclick={() => showDetail('parish')}>⛪</button>
+    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; cursor: pointer;" onclick={() => showDetail('parish')}>⛪</button>
     <button type="button" class="pressable-tight" style="flex: 1; cursor: pointer;" onclick={() => showDetail('parish')}>
       <div style="font-size: 13px; font-weight: 600;">Cathedral of St. Patrick</div>
       <div style="font-size: 11px; color: var(--text-light);">5 hours ago</div>
@@ -162,7 +162,7 @@
 
 <div class="card" style="margin-bottom: 10px; padding: 0; overflow: hidden;">
   <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px;">
-    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: linear-gradient(135deg, #DB2777, #F472B6); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; font-weight: 600; cursor: pointer;" onclick={() => showProfile('person-teresa')}>TK</button>
+    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: var(--stained-ruby); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; font-weight: 600; cursor: pointer;" onclick={() => showProfile('person-teresa')}>TK</button>
     <button type="button" class="pressable-tight" style="flex: 1; cursor: pointer;" onclick={() => showProfile('person-teresa')}>
       <div style="font-size: 13px; font-weight: 600;">Teresa K.</div>
       <div style="font-size: 11px; color: var(--text-light);">Cathedral of St. Patrick · 6 hours ago</div>
@@ -181,7 +181,7 @@
 
 <div class="card" style="margin-bottom: 10px; padding: 0; overflow: hidden;">
   <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px;">
-    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: linear-gradient(135deg, #2563EB, #60A5FA); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; cursor: pointer;" onclick={() => showProfile('group-svdp')}>🛐</button>
+    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: var(--stained-sapphire); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; cursor: pointer;" onclick={() => showProfile('group-svdp')}>🛐</button>
     <button type="button" class="pressable-tight" style="flex: 1; cursor: pointer;" onclick={() => showProfile('group-svdp')}>
       <div style="font-size: 13px; font-weight: 600;">St. Vincent de Paul Society</div>
       <div style="font-size: 11px; color: var(--text-light);">St. Joseph's · 8 hours ago</div>
@@ -200,7 +200,7 @@
 
 <div class="card" style="margin-bottom: 10px; padding: 0; overflow: hidden;">
   <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px;">
-    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--secondary), var(--accent-blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; cursor: pointer;" onclick={() => showDetail('parish')}>⛪</button>
+    <button type="button" class="pressable-tight" style="width: 32px; height: 32px; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; cursor: pointer;" onclick={() => showDetail('parish')}>⛪</button>
     <button type="button" class="pressable-tight" style="flex: 1; cursor: pointer;" onclick={() => showDetail('parish')}>
       <div style="font-size: 13px; font-weight: 600;">St. Joseph's Chapel</div>
       <div style="font-size: 11px; color: var(--text-light);">Yesterday</div>
@@ -213,7 +213,7 @@
   <button type="button" class="pressable" onclick={() => showDetail('parish')} style="margin: 0 14px; border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;">
     <div style="aspect-ratio: 1; background: #E8DCC8; display: flex; align-items: center; justify-content: center; font-size: 20px;">📸</div>
     <div style="aspect-ratio: 1; background: #D4E8D0; display: flex; align-items: center; justify-content: center; font-size: 20px;">📸</div>
-    <div style="aspect-ratio: 1; background: #D8DCE8; display: flex; align-items: center; justify-content: center; font-size: 20px;">📸</div>
+    <div style="aspect-ratio: 1; background: #E4DDCF; display: flex; align-items: center; justify-content: center; font-size: 20px;">📸</div>
   </button>
   <div style="display: flex; align-items: center; gap: 16px; padding: 10px 14px 12px; font-size: 13px; color: var(--text-light);">
     <button type="button" class="pressable-inline" style="cursor: pointer;" onclick={() => showLikedBy(['Margaret R.', 'Teresa K.', 'David C.', 'Michael S.'])}>🤍 67</button>
@@ -249,12 +249,11 @@
     <div class="section-title" style="margin-bottom: 0; padding: 0;">Saint of the Day</div>
   </div>
   <button type="button" class="card pressable" style="margin: 0 16px 16px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;" onclick={() => { if ($todaySaint) { loadSaintDetails($todaySaint.id); } showDetail('saint'); }}>
-    <div style="height: 90px; background: linear-gradient(135deg, var(--accent-gold), #C89530); display: flex; align-items: center; padding: 16px; gap: 14px; position: relative;">
-      <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.2) 0%, transparent 60%);"></div>
+    <div style="height: 90px; background: var(--accent-gold); display: flex; align-items: center; padding: 16px; gap: 14px; position: relative;">
       <div style="width: 46px; height: 46px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; border: 2px solid rgba(255,255,255,0.3); z-index: 1;">{$todaySaint ? $todaySaint.avatar : '🕯️'}</div>
       <div style="z-index: 1;">
         <div style="font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--primary);">{$todaySaint ? $todaySaint.name : 'St. Onuphrius'}</div>
-        <div style="font-size: 11px; color: rgba(27,20,100,0.6); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Feast Day · {$todaySaint ? $todaySaint.feastDate : 'June 12'}</div>
+        <div style="font-size: 11px; color: rgba(123,34,49,0.65); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Feast Day · {$todaySaint ? $todaySaint.feastDate : 'June 12'}</div>
       </div>
     </div>
     <div style="padding: 14px; background: var(--card);">
@@ -272,7 +271,7 @@
   <div style="padding: 8px 16px 4px;">
     <div class="section-title" style="margin-bottom: 0; padding: 0;">My Pilgrimage Progress</div>
   </div>
-  <button type="button" class="card card-padded pressable" style="margin: 0 16px 24px; cursor: pointer; background: linear-gradient(135deg, rgba(27,20,100,0.02), rgba(212,160,84,0.02)); border: 1.5px dashed var(--border);" onclick={() => navigate('settings')}>
+  <button type="button" class="card card-padded pressable" style="margin: 0 16px 24px; cursor: pointer; background: var(--bg-warm);" onclick={() => navigate('settings')}>
     <div style="display: flex; align-items: center; gap: 14px;">
       <div style="width: 44px; height: 44px; background: var(--bg-warm); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">🗺️</div>
       <div style="flex: 1;">

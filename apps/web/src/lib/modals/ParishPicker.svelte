@@ -17,7 +17,7 @@
       <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 8px;">Primary</div>
       
       <button type="button" class="parish-pick-item active-pick pressable" onclick={() => selectParishAndClose('st-marys')}>
-        <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
+        <div style="width: 44px; height: 44px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
         <div style="flex: 1; min-width: 0; margin-left: 14px;">
           <div style="font-size: 15px; font-weight: 600; color: var(--text);">St. Mary's Catholic Church</div>
           <div style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">0.3 mi · Downtown · 5 Masses/week</div>
@@ -28,7 +28,7 @@
       <div style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin: 20px 0 8px;">Also following</div>
       
       <button type="button" class="parish-pick-item pressable" onclick={() => selectParishAndClose('st-josephs')}>
-        <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--secondary), var(--accent-blue)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
+        <div style="width: 44px; height: 44px; background: var(--secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
         <div style="flex: 1; min-width: 0; margin-left: 14px;">
           <div style="font-size: 15px; font-weight: 600; color: var(--text);">St. Joseph's Chapel</div>
           <div style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">1.2 mi · East side · 3 Masses/week</div>
@@ -36,7 +36,7 @@
       </button>
 
       <button type="button" class="parish-pick-item pressable" onclick={() => selectParishAndClose('cathedral')}>
-        <div style="width: 44px; height: 44px; background: linear-gradient(135deg, #059669, #34D399); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
+        <div style="width: 44px; height: 44px; background: var(--success); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">⛪</div>
         <div style="flex: 1; min-width: 0; margin-left: 14px;">
           <div style="font-size: 15px; font-weight: 600; color: var(--text);">Cathedral of St. Patrick</div>
           <div style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">2.1 mi · Midtown · 7 Masses/week</div>

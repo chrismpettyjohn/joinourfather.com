@@ -149,7 +149,7 @@
 </div>
 
 <!-- Tabs -->
-<div style="display: flex; border-bottom: 2px solid #E5E1D8; margin: 0;">
+<div style="display: flex; border-bottom: 2px solid var(--border); margin: 0;">
   <button type="button" class="parish-tab-fb active pressable-tight" onclick={() => showParishTab('schedule')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Schedule</button>
   <button type="button" class="parish-tab-fb pressable-tight" onclick={() => showParishTab('passport')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Passport</button>
   <button type="button" class="parish-tab-fb pressable-tight" onclick={() => showParishTab('media')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Media</button>
@@ -161,43 +161,43 @@
   <div class="card" style="padding: 0; overflow: hidden;">
 
     <!-- Card header with date + view switcher -->
-    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; border-bottom: 1px solid #EDEDED;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; border-bottom: 1px solid var(--border);">
       <div style="font-size: 13px; color: var(--text-light); font-weight: 500;" id="sched-date-label">Friday, June 12, 2026</div>
       <div style="display: flex; gap: 12px; font-size: 12px; font-weight: 600;">
         <button type="button" class="sched-view-btn active pressable-inline" data-view="daily" onclick={() => switchSchedView('daily')} style="color: var(--primary); cursor: pointer;">Today</button>
-        <span style="color: #DDD;">|</span>
+        <span style="color: var(--border);">|</span>
         <button type="button" class="sched-view-btn pressable-inline" data-view="weekly" onclick={() => switchSchedView('weekly')} style="color: var(--text-light); cursor: pointer;">Week</button>
-        <span style="color: #DDD;">|</span>
+        <span style="color: var(--border);">|</span>
         <button type="button" class="sched-view-btn pressable-inline" data-view="monthly" onclick={() => switchSchedView('monthly')} style="color: var(--text-light); cursor: pointer;">Month</button>
       </div>
     </div>
 
     <!-- Icon filter key -->
-    <div style="display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid #EDEDED; flex-wrap: wrap;">
-      <button type="button" class="sched-filter active pressable-inline" data-filter="mass" onclick={() => toggleFilter('mass')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #FFF8E7; color: #92400E; cursor: pointer; transition: all 0.1s;">✝️ Mass</button>
-      <button type="button" class="sched-filter active pressable-inline" data-filter="confession" onclick={() => toggleFilter('confession')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #EEF0FF; color: var(--primary); cursor: pointer; transition: all 0.1s;">🕊️ Confession</button>
-      <button type="button" class="sched-filter active pressable-inline" data-filter="adoration" onclick={() => toggleFilter('adoration')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #F3E8FF; color: #7C3AED; cursor: pointer; transition: all 0.1s;">🛐 Adoration</button>
-      <button type="button" class="sched-filter active pressable-inline" data-filter="event" onclick={() => toggleFilter('event')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: #ECFDF5; color: #059669; cursor: pointer; transition: all 0.1s;">🎉 Events</button>
+    <div style="display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap;">
+      <button type="button" class="sched-filter active pressable-inline" data-filter="mass" onclick={() => toggleFilter('mass')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: var(--warning-light); color: var(--gold-deep); cursor: pointer; transition: all 0.1s;">✝️ Mass</button>
+      <button type="button" class="sched-filter active pressable-inline" data-filter="confession" onclick={() => toggleFilter('confession')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); cursor: pointer; transition: all 0.1s;">🕊️ Confession</button>
+      <button type="button" class="sched-filter active pressable-inline" data-filter="adoration" onclick={() => toggleFilter('adoration')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: var(--secondary-light); color: var(--secondary); cursor: pointer; transition: all 0.1s;">🛐 Adoration</button>
+      <button type="button" class="sched-filter active pressable-inline" data-filter="event" onclick={() => toggleFilter('event')} style="font-size: 11px; padding: 4px 10px; border-radius: 6px; background: var(--success-light); color: var(--success); cursor: pointer; transition: all 0.1s;">🎉 Events</button>
     </div>
 
     <!-- Daily view -->
     <div class="sched-view-content" id="sched-daily">
       <div class="schedule-item" data-type="mass" style="padding: 12px 16px;">
-        <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold));">✝️</div>
+        <div class="schedule-icon" style="background: var(--primary);">✝️</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">Daily Mass</div>
           <div class="schedule-item-detail">7:00 AM · 12:10 PM · <span style="color: var(--accent-gold); font-weight: 600;">5:30 PM ▸ upcoming</span></div>
         </div>
       </div>
       <div class="schedule-item" data-type="confession" style="padding: 12px 16px;">
-        <div class="schedule-icon" style="background: linear-gradient(135deg, var(--secondary), var(--accent-blue));">🕊️</div>
+        <div class="schedule-icon" style="background: var(--secondary);">🕊️</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">Confession</div>
           <div class="schedule-item-detail">3:00 – 4:00 PM</div>
         </div>
       </div>
       <div class="schedule-item" data-type="adoration" style="padding: 12px 16px;">
-        <div class="schedule-icon" style="background: linear-gradient(135deg, #059669, #34D399);">🛐</div>
+        <div class="schedule-icon" style="background: var(--success);">🛐</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">Adoration</div>
           <div class="schedule-item-detail">9:00 AM – 12:00 PM</div>
@@ -207,65 +207,65 @@
 
     <!-- Weekly view -->
     <div class="sched-view-content" id="sched-weekly" style="display: none;">
-      <div class="week-row" data-types="mass confession" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #F3F4F6;">
+      <div class="week-row" data-types="mass confession" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border);">
         <div style="width: 32px; height: 32px; background: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-light);">S</div>
         <div style="font-weight: 600; font-size: 14px; color: var(--text); flex: 1;">Sunday</div>
         <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 8</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 10</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 5:30</span>
-          <span style="font-size: 11px; background: #EEF0FF; color: var(--primary); padding: 2px 6px; border-radius: 4px;">🕊️ 3–4</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 8</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 10</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 5:30</span>
+          <span style="font-size: 11px; background: var(--primary-soft); color: var(--primary); padding: 2px 6px; border-radius: 4px;">🕊️ 3–4</span>
         </div>
       </div>
-      <div class="week-row" data-types="mass" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #F3F4F6;">
+      <div class="week-row" data-types="mass" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border);">
         <div style="width: 32px; height: 32px; background: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-light);">M</div>
         <div style="font-weight: 600; font-size: 14px; color: var(--text); flex: 1;">Monday</div>
         <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
         </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #F3F4F6;">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border);">
         <div style="width: 32px; height: 32px; background: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-light);">T</div>
         <div style="font-weight: 600; font-size: 14px; color: var(--text); flex: 1;">Tuesday</div>
         <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
         </div>
       </div>
-      <div class="week-row" data-types="mass" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #F3F4F6;">
+      <div class="week-row" data-types="mass" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border);">
         <div style="width: 32px; height: 32px; background: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-light);">W</div>
         <div style="font-weight: 600; font-size: 14px; color: var(--text); flex: 1;">Wednesday</div>
         <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
         </div>
       </div>
-      <div class="week-row" data-types="mass" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #F3F4F6;">
+      <div class="week-row" data-types="mass" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border);">
         <div style="width: 32px; height: 32px; background: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-light);">T</div>
         <div style="font-weight: 600; font-size: 14px; color: var(--text); flex: 1;">Thursday</div>
         <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
         </div>
       </div>
-      <div class="week-row" data-types="mass confession adoration" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #F3F4F6; background: #F8F7FF;">
+      <div class="week-row" data-types="mass confession adoration" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--primary-soft);">
         <div style="width: 32px; height: 32px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white;">F</div>
         <div style="font-weight: 600; font-size: 14px; color: var(--text); flex: 1;">Friday</div>
         <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 5:30</span>
-          <span style="font-size: 11px; background: #EEF0FF; color: var(--primary); padding: 2px 6px; border-radius: 4px;">🕊️ 3–4</span>
-          <span style="font-size: 11px; background: #F3E8FF; color: #7C3AED; padding: 2px 6px; border-radius: 4px;">🛐 9–12</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 7:00</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 12:10</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 5:30</span>
+          <span style="font-size: 11px; background: var(--primary-soft); color: var(--primary); padding: 2px 6px; border-radius: 4px;">🕊️ 3–4</span>
+          <span style="font-size: 11px; background: var(--secondary-light); color: var(--secondary); padding: 2px 6px; border-radius: 4px;">🛐 9–12</span>
         </div>
       </div>
       <div class="week-row" data-types="mass" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px;">
         <div style="width: 32px; height: 32px; background: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-light);">S</div>
         <div style="font-weight: 600; font-size: 14px; color: var(--text); flex: 1;">Saturday</div>
         <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 8:00</span>
-          <span style="font-size: 11px; background: #FFF8E7; color: #92400E; padding: 2px 6px; border-radius: 4px;">✝️ 5:00 Vigil</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 8:00</span>
+          <span style="font-size: 11px; background: var(--warning-light); color: var(--gold-deep); padding: 2px 6px; border-radius: 4px;">✝️ 5:00 Vigil</span>
         </div>
       </div>
     </div>
@@ -321,15 +321,15 @@
         <div style="margin-top: 12px; display: flex; gap: 14px; font-size: 11px; color: var(--text-light); flex-wrap: wrap;">
           <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; vertical-align: middle; margin-right: 4px;"></span>Today</span>
           <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--accent-gold); border-radius: 50%; vertical-align: middle; margin-right: 4px;"></span>Mass</span>
-          <span><span style="display: inline-block; width: 10px; height: 10px; background: #EEF0FF; border: 2px solid var(--primary); border-radius: 50%; vertical-align: middle; margin-right: 4px; display: inline-block;"></span>Confession</span>
-          <span><span style="display: inline-block; width: 10px; height: 10px; background: #F3E8FF; border: 2px solid #7C3AED; border-radius: 50%; vertical-align: middle; margin-right: 4px; display: inline-block;"></span>Adoration</span>
+          <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--primary-soft); border: 2px solid var(--primary); border-radius: 50%; vertical-align: middle; margin-right: 4px; display: inline-block;"></span>Confession</span>
+          <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--secondary-light); border: 2px solid var(--secondary); border-radius: 50%; vertical-align: middle; margin-right: 4px; display: inline-block;"></span>Adoration</span>
           <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--success); border-radius: 50%; vertical-align: middle; margin-right: 4px;"></span>Events</span>
         </div>
       </div>
     </div>
 
     <!-- Give button -->
-    <div style="padding: 8px 16px 14px; border-top: 1px solid #EDEDED;">
+    <div style="padding: 8px 16px 14px; border-top: 1px solid var(--border);">
       <button class="btn btn-outline btn-block" onclick={() => navigate('give')} style="border-color: var(--accent-gold); color: var(--accent-gold); font-size: 13px; padding: 10px; min-height: 44px;">✦ Give to St. Mary's</button>
     </div>
 
@@ -340,7 +340,7 @@
 <div class="parish-tab-content" id="parish-tab-passport">
   <div style="padding: 16px;">
     <!-- Record Visit card -->
-    <div class="card card-padded" style="margin-bottom: 16px; border: 1.5px solid var(--accent-gold); background: linear-gradient(135deg, rgba(212,160,84,0.02), rgba(27,20,100,0.02));">
+    <div class="card card-padded" style="margin-bottom: 16px; background: var(--warning-light);">
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
         <span style="font-size: 24px;">📍</span>
         <div>
@@ -405,16 +405,16 @@
 <div class="parish-tab-content" id="parish-tab-media">
   <div style="padding: 12px 16px;">
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;">
-      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, var(--primary), #2D2378); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">⛪</div>
       </button>
-      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, #059669, #34D399); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: var(--success); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">🌿</div>
       </button>
-      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, var(--accent-gold), #C89530); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: var(--accent-gold); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; overflow: hidden; position: relative;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">🕯️</div>
       </button>
-      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, #7C3AED, var(--accent-blue)); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Opening photo gallery...')}>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: var(--stained-amethyst); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">🔔</div>
       </button>
       <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; position: relative;" onclick={() => alert('Playing video...')}>
@@ -423,7 +423,7 @@
         </div>
         <div style="position: absolute; bottom: 6px; right: 6px; font-size: 10px; background: rgba(0,0,0,0.7); color: white; padding: 2px 6px; border-radius: 3px;">3:24</div>
       </button>
-      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: linear-gradient(135deg, #DC2626, #F87171); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;" onclick={() => alert('Opening photo gallery...')}>
+      <button type="button" class="pressable-tight" style="aspect-ratio: 1; background: var(--error); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px;" onclick={() => alert('Opening photo gallery...')}>
         <div style="font-size: 28px;">❤️</div>
       </button>
     </div>
@@ -433,21 +433,21 @@
     <div style="font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 10px;">Sermons</div>
     <div class="card">
       <button type="button" class="schedule-item pressable" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
-        <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-blue));">🎧</div>
+        <div class="schedule-icon" style="background: var(--primary);">🎧</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">Grace in Ordinary Time</div>
           <div class="schedule-item-detail">Fr. Michael · June 8, 2026 · 12 min</div>
         </div>
       </button>
       <button type="button" class="schedule-item pressable" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
-        <div class="schedule-icon" style="background: linear-gradient(135deg, var(--accent-gold), #C89530);">🎧</div>
+        <div class="schedule-icon" style="background: var(--accent-gold);">🎧</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">The Call to Discipleship</div>
           <div class="schedule-item-detail">Fr. Michael · June 1, 2026 · 15 min</div>
         </div>
       </button>
       <button type="button" class="schedule-item pressable" style="padding: 14px 16px; cursor: pointer;" onclick={() => alert('Playing sermon...')}>
-        <div class="schedule-icon" style="background: linear-gradient(135deg, #059669, #34D399);">🎧</div>
+        <div class="schedule-icon" style="background: var(--success);">🎧</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">Trinity Sunday Reflection</div>
           <div class="schedule-item-detail">Deacon James · May 25, 2026 · 8 min</div>
@@ -498,8 +498,8 @@
     <div class="card" style="margin-bottom: 24px; overflow: hidden;">
       <!-- Fr. James -->
       <button type="button" class="pressable" aria-expanded={expandedClergy === 'james'} onclick={() => toggleClergy('james')} style="cursor: pointer;">
-        <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F3F4F6;">
-          <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">FJ</div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid var(--border);">
+          <div style="width: 44px; height: 44px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">FJ</div>
           <div style="flex: 1;">
             <div style="font-size: 14px; font-weight: 600; color: var(--text);">Fr. James Mitchell</div>
             <div style="font-size: 12px; color: var(--text-secondary);">Pastor</div>
@@ -508,19 +508,19 @@
         </div>
       </button>
         {#if expandedClergy === 'james'}
-          <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid #F3F4F6;">
+          <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid var(--border);">
             <div style="margin-bottom: 8px;">Fr. James has served as pastor of St. Mary's since 2019. He was ordained in 2005 and previously served at St. Patrick's Cathedral and Our Lady of Grace Parish.</div>
             <div style="display: flex; gap: 10px; align-items: center;">
-              <button type="button" class="pressable-inline" style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Fr. James...')}>✉️ Email</button>
-              <button type="button" class="pressable-inline" style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: var(--primary-soft); color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Fr. James...')}>✉️ Email</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: var(--success-light); color: var(--success); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
               <button type="button" class="pressable-inline" style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</button>
             </div>
           </div>
         {/if}
       <!-- Fr. Michael -->
       <button type="button" class="pressable" aria-expanded={expandedClergy === 'michael'} onclick={() => toggleClergy('michael')} style="cursor: pointer;">
-        <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F3F4F6;">
-          <div style="width: 44px; height: 44px; background: linear-gradient(135deg, var(--secondary), var(--accent-blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">MR</div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid var(--border);">
+          <div style="width: 44px; height: 44px; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">MR</div>
           <div style="flex: 1;">
             <div style="font-size: 14px; font-weight: 600; color: var(--text);">Fr. Michael Rodriguez</div>
             <div style="font-size: 12px; color: var(--text-secondary);">Parochial Vicar</div>
@@ -529,19 +529,19 @@
         </div>
       </button>
         {#if expandedClergy === 'michael'}
-          <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid #F3F4F6;">
+          <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid var(--border);">
             <div style="margin-bottom: 8px;">Fr. Michael joined St. Mary's in 2023 as parochial vicar. A fluent Spanish speaker, he leads the Hispanic ministry and young adult group. Ordained in 2018.</div>
             <div style="display: flex; gap: 10px; align-items: center;">
-              <button type="button" class="pressable-inline" style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Fr. Michael...')}>✉️ Email</button>
-              <button type="button" class="pressable-inline" style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: var(--primary-soft); color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Fr. Michael...')}>✉️ Email</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: var(--success-light); color: var(--success); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
               <button type="button" class="pressable-inline" style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</button>
             </div>
           </div>
         {/if}
       <!-- Deacon William -->
       <button type="button" class="pressable" aria-expanded={expandedClergy === 'william'} onclick={() => toggleClergy('william')} style="cursor: pointer;">
-        <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #F3F4F6;">
-          <div style="width: 44px; height: 44px; background: linear-gradient(135deg, #059669, #34D399); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">DW</div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid var(--border);">
+          <div style="width: 44px; height: 44px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">DW</div>
           <div style="flex: 1;">
             <div style="font-size: 14px; font-weight: 600; color: var(--text);">Deacon William Chen</div>
             <div style="font-size: 12px; color: var(--text-secondary);">Permanent Deacon</div>
@@ -550,11 +550,11 @@
         </div>
       </button>
         {#if expandedClergy === 'william'}
-          <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid #F3F4F6;">
+          <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid var(--border);">
             <div style="margin-bottom: 8px;">Deacon William was ordained a permanent deacon in 2020. He oversees baptism preparation and marriage ministry, and serves at the weekend Masses. By day, he's a high school teacher.</div>
             <div style="display: flex; gap: 10px; align-items: center;">
-              <button type="button" class="pressable-inline" style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Deacon William...')}>✉️ Email</button>
-              <button type="button" class="pressable-inline" style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: var(--primary-soft); color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Deacon William...')}>✉️ Email</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: var(--success-light); color: var(--success); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
               <button type="button" class="pressable-inline" style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</button>
             </div>
           </div>
@@ -562,7 +562,7 @@
       <!-- Sarah -->
       <button type="button" class="pressable" aria-expanded={expandedClergy === 'sarah'} onclick={() => toggleClergy('sarah')} style="cursor: pointer;">
         <div style="display: flex; align-items: center; gap: 12px; padding: 14px;">
-          <div style="width: 44px; height: 44px; background: linear-gradient(135deg, #7C3AED, #A78BFA); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">SK</div>
+          <div style="width: 44px; height: 44px; background: var(--stained-amethyst); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; font-weight: 600;">SK</div>
           <div style="flex: 1;">
             <div style="font-size: 14px; font-weight: 600; color: var(--text);">Sarah Kowalski</div>
             <div style="font-size: 12px; color: var(--text-secondary);">Parish Secretary</div>
@@ -574,8 +574,8 @@
           <div style="padding: 0 14px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
             <div style="margin-bottom: 8px;">Sarah has been the friendly voice at the parish office since 2015. She handles registrations, scheduling, and coordinates volunteer schedules. Available Mon-Fri 9 AM – 4 PM.</div>
             <div style="display: flex; gap: 10px; align-items: center;">
-              <button type="button" class="pressable-inline" style="font-size: 12px; background: #EEF0FF; color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Sarah...')}>✉️ Email</button>
-              <button type="button" class="pressable-inline" style="font-size: 12px; background: #ECFDF5; color: #059669; padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: var(--primary-soft); color: var(--primary); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Emailing Sarah...')}>✉️ Email</button>
+              <button type="button" class="pressable-inline" style="font-size: 12px; background: var(--success-light); color: var(--success); padding: 3px 10px; border-radius: 6px; cursor: pointer;" onclick={() => alert('Calling parish office...')}>📞 Call</button>
               <button type="button" class="pressable-inline" style="margin-left: auto; font-size: 12px; color: var(--text-light); cursor: pointer;" onclick={() => expandedClergy = null}>✕ Close</button>
             </div>
           </div>
@@ -594,7 +594,7 @@
     <div style="font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 12px;">Follow Us</div>
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px;">
       <button type="button" class="pressable-tight" onclick={() => alert('Opening Instagram...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
-        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #E1306C, #F77737); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">📸</div>
+        <div style="width: 40px; height: 40px; background: #E1306C; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">📸</div>
         <div>
           <div style="font-size: 13px; font-weight: 600; color: var(--text);">Instagram</div>
           <div style="font-size: 11px; color: var(--text-light);">@stmarysdowntown</div>
@@ -615,7 +615,7 @@
         </div>
       </button>
       <button type="button" class="pressable-tight" onclick={() => alert('Opening Flocknote...')} style="display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); cursor: pointer;">
-        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">✉️</div>
+        <div style="width: 40px; height: 40px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;">✉️</div>
         <div>
           <div style="font-size: 13px; font-weight: 600; color: var(--text);">Flocknote</div>
           <div style="font-size: 11px; color: var(--text-light);">Weekly emails</div>
@@ -659,7 +659,7 @@
     height: 88px;
     border-radius: 50%;
     border: 4px solid white;
-    background: linear-gradient(135deg, var(--primary), var(--accent-gold));
+    background: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -678,11 +678,10 @@
 
   .info-card {
     background: var(--card);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 14px;
     box-shadow: var(--shadow);
     text-align: center;
-    border: 1px solid var(--border);
   }
 
   .info-card-icon {

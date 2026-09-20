@@ -6,9 +6,9 @@
   // so every click threw a ReferenceError. It also only set inline styles, which
   // meant the chosen parish was thrown away the moment Continue was pressed.
   const nearbyParishes = [
-    { id: 'st-marys', name: "St. Mary's Catholic Church", detail: '0.3 mi · Downtown', gradient: 'var(--primary), var(--accent-gold)' },
-    { id: 'st-josephs', name: "St. Joseph's Chapel", detail: '1.2 mi · East side', gradient: 'var(--secondary), var(--accent-blue)' },
-    { id: 'cathedral', name: 'Cathedral of St. Patrick', detail: '2.1 mi · Midtown', gradient: '#059669, #34D399' },
+    { id: 'st-marys', name: "St. Mary's Catholic Church", detail: '0.3 mi · Downtown', gradient: 'var(--primary)' },
+    { id: 'st-josephs', name: "St. Joseph's Chapel", detail: '1.2 mi · East side', gradient: 'var(--secondary)' },
+    { id: 'cathedral', name: 'Cathedral of St. Patrick', detail: '2.1 mi · Midtown', gradient: 'var(--success)' },
   ];
 
   let chosen = $state<string | null>(null);
@@ -32,8 +32,7 @@
 </div>
 <div class="detail-body" style="display: flex; flex-direction: column; min-height: 100%;">
   <!-- Onboarding hero -->
-  <div style="background: linear-gradient(180deg, var(--primary) 0%, #2D2378 100%); padding: 24px 20px 20px; text-align: center; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 40%, rgba(212,160,84,0.1) 0%, transparent 60%); pointer-events: none;"></div>
+  <div style="background: var(--primary); padding: 24px 20px 20px; text-align: center; position: relative; overflow: hidden;">
     <div style="position: relative; z-index: 1;">
       <div style="font-size: 48px; margin-bottom: 10px;">⛪</div>
       <div style="font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: white;">Welcome to Our Father</div>
@@ -61,9 +60,9 @@
         id="parish-{parish.id}"
         aria-pressed={chosen === parish.id}
         onclick={() => choose(parish.id)}
-        style="display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer; transition: all 0.2s; background: var(--card); border: 2px solid {chosen === parish.id ? 'var(--accent-gold)' : 'transparent'};"
+        style="display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer; transition: all 0.2s; background: var(--card); border: none; box-shadow: {chosen === parish.id ? '0 0 0 2px var(--accent-gold)' : 'var(--shadow)'};"
       >
-        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, {parish.gradient}); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">⛪</div>
+        <div style="width: 40px; height: 40px; background: {parish.gradient}; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">⛪</div>
         <div style="flex: 1; min-width: 0;">
           <div style="font-size: 15px; font-weight: 600; color: var(--text);">{parish.name}</div>
           <div style="font-size: 13px; color: var(--text-secondary); margin-top: 1px;">{parish.detail}</div>

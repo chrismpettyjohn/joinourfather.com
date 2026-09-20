@@ -23,7 +23,7 @@ export class ParishEntity {
   @Column({ default: 'Following' })
   label!: string;
 
-  @Column({ default: 'var(--primary), var(--accent-gold)' })
+  @Column({ default: 'var(--primary)' })
   gradient!: string;
 
   @Column({ default: '⛪' })

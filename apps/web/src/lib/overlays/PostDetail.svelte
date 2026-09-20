@@ -31,7 +31,7 @@
     <div style="padding:16px;flex:1;">
       <!-- Author Header -->
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,{post.gradient});display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;flex-shrink:0;">{post.avatar}</div>
+        <div style="width:40px;height:40px;border-radius:50%;background:{post.gradient};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;flex-shrink:0;">{post.avatar}</div>
         <div>
           <div style="font-weight:700;font-size:14px;color:var(--primary);">{post.author}</div>
           <div style="font-size:11px;color:var(--text-light);margin-top:1px;">{post.time}</div>
@@ -53,7 +53,7 @@
       <div style="font-weight:700;font-size:15px;color:var(--primary);margin-bottom:10px;">Comments</div>
       {#each post.commentList as comment, i}
         <div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);">
-          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,{COMMENT_GRADIENTS[i % COMMENT_GRADIENTS.length]});display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:white;flex-shrink:0;margin-top:2px;">
+          <div style="width:28px;height:28px;border-radius:50%;background:{COMMENT_GRADIENTS[i % COMMENT_GRADIENTS.length]};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:white;flex-shrink:0;margin-top:2px;">
             {COMMENT_NAMES[i % COMMENT_NAMES.length].split(' ').map(n => n[0]).join('')}
           </div>
           <div style="flex:1;">

@@ -24,7 +24,7 @@
     </div>
 
     {#if !$selectedPrayer.isPublished}
-      <div style="margin: 12px 16px 0; padding: 10px 14px; border-radius: var(--radius-sm); background: #FFF8E7; border: 1px solid var(--accent-gold); font-size: 13px; color: var(--text-secondary);">
+      <div style="margin: 12px 16px 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--warning-light); font-size: 13px; color: var(--text-secondary);">
         📝 This prayer is a draft — only global admins can see it.
       </div>
     {/if}
@@ -47,7 +47,7 @@
         <div class="card">
           {#each related as prayer (prayer.id)}
             <button type="button" class="schedule-item pressable" onclick={() => showPrayer(prayer.slug)} style="cursor:pointer">
-              <div class="schedule-icon" style="background: linear-gradient(135deg, var(--accent-gold), #C89530);">{prayer.icon}</div>
+              <div class="schedule-icon" style="background: var(--accent-gold);">{prayer.icon}</div>
               <div style="flex: 1;">
                 <div class="schedule-item-title">{prayer.name}</div>
                 <div class="schedule-item-detail">{prayer.subtitle}{#if prayer.subtitle && prayer.duration} · {/if}{prayer.duration}</div>
@@ -123,7 +123,7 @@
   }
   .prayer-body :global(hr) {
     border: none;
-    border-top: 1px solid var(--border, #E5E1D8);
+    border-top: 1px solid var(--border);
     margin: 20px 0;
   }
 </style>

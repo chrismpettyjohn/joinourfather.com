@@ -9,8 +9,7 @@
   <div class="detail-title">Our Father Premium</div>
 </div>
 <div class="detail-body">
-  <div style="background: linear-gradient(135deg, var(--accent-gold), #C89530); padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden; border-radius: 0 0 16px 16px;">
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.1) 0%, transparent 60%); pointer-events: none;"></div>
+  <div style="background: var(--accent-gold); padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden; border-radius: 0 0 var(--radius) var(--radius);">
     <div style="font-size: 40px; position: relative; z-index: 1;">✦</div>
     <div style="font-weight: 700; font-size: 20px; color: white; margin-top: 8px; position: relative; z-index: 1;">Our Father Premium</div>
     <div style="font-size: 15px; color: rgba(255,255,255,0.85); margin-top: 4px; position: relative; z-index: 1;">$3.99/month</div>
@@ -18,26 +17,26 @@
 
   <div style="padding: 16px 16px 0;">
     <div class="card card-padded">
-      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F3F4F6;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border);">
         <span style="font-size: 20px;">✦</span>
         <div>
           <div style="font-size: 14px; font-weight: 600; color: var(--text);">Follow unlimited parishes</div>
           <div style="font-size: 12px; color: var(--text-secondary);">Free users: 1 parish</div>
         </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F3F4F6;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border);">
         <span style="font-size: 20px;">📥</span>
         <div style="font-size: 14px; font-weight: 600; color: var(--text);">Offline prayers & readings</div>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F3F4F6;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border);">
         <span style="font-size: 20px;">🔔</span>
         <div style="font-size: 14px; font-weight: 600; color: var(--text);">Priority notifications for schedule changes</div>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F3F4F6;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border);">
         <span style="font-size: 20px;">📊</span>
         <div style="font-size: 14px; font-weight: 600; color: var(--text);">Year-end giving statement</div>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F3F4F6;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border);">
         <span style="font-size: 20px;">🌍</span>
         <div style="font-size: 14px; font-weight: 600; color: var(--text);">Spanish language support</div>
       </div>

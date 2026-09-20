@@ -90,7 +90,7 @@
     {#each parishes as parish}
       <button type="button" class="card card-padded pressable" style="margin-bottom: 8px; cursor: pointer;" onclick={() => { selectParish(parish.id); showDetail('parish'); }}>
         <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 44px; height: 44px; background: linear-gradient(135deg, {parish.gradient || 'var(--primary), var(--accent-gold)'}); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">
+          <div style="width: 44px; height: 44px; background: {parish.gradient || 'var(--primary)'}; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">
             {parish.avatar || '⛪'}
           </div>
           <div style="flex: 1; min-width: 0;">
@@ -112,7 +112,7 @@
 </div>
 
 <!-- Curious about Catholicism? card -->
-<button type="button" class="pressable" style="margin: 8px 16px 8px; background: linear-gradient(135deg, rgba(27,20,100,0.04), rgba(212,160,84,0.06)); border: 1.5px solid rgba(212,160,84,0.3); border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick={() => showDetail('curious')}>
+<button type="button" class="pressable" style="margin: 8px 16px 8px; background: var(--warning-light); box-shadow: var(--shadow); border-radius: var(--radius); padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick={() => showDetail('curious')}>
   <div style="font-size: 28px;">✨</div>
   <div style="flex: 1;">
     <div style="font-size: 14px; font-weight: 600; color: var(--primary);">Curious about Catholicism?</div>
@@ -122,7 +122,7 @@
 </button>
 
 <!-- Explore becoming Catholic card -->
-<button type="button" class="pressable" style="margin: 0 16px 16px; background: linear-gradient(135deg, rgba(5,150,105,0.04), rgba(5,150,105,0.08)); border: 1.5px solid rgba(5,150,105,0.2); border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick={() => showDetail('curious')}>
+<button type="button" class="pressable" style="margin: 0 16px 16px; background: var(--success-light); box-shadow: var(--shadow); border-radius: var(--radius); padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick={() => showDetail('curious')}>
   <div style="font-size: 28px;">🕊️</div>
   <div style="flex: 1;">
     <div style="font-size: 14px; font-weight: 600; color: var(--success);">Explore becoming Catholic</div>

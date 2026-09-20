@@ -6,6 +6,7 @@
   --secondary: #8a5a33;
   --accent-gold: #b8862e;
   --accent-gold-light: #d9b25e;
+  --gold-deep: #92400e;
   --accent-blue: #40608a;
   --accent-blue-light: #6f8fb3;
   --stained-ruby: #c62828;
@@ -31,6 +32,7 @@
   --warning-light: #faf3e3;
   --secondary-light: #f4e9da;
   --success-light: #ecfdf5;
+  --error-light: #fef2f2;
   --primary-soft: #f7e9eb;
   --radius: 10px;
   --radius-sm: 8px;
@@ -46,6 +48,7 @@
   --secondary: #c9a06a;
   --accent-gold: #e3c078;
   --accent-gold-light: #f0d9a0;
+  --gold-deep: #e3c078;
   --accent-blue: #8aa6c4;
   --accent-blue-light: #aec4da;
   --bg: #1f1b18;
@@ -66,6 +69,7 @@
   --warning-light: #33291a;
   --secondary-light: #352a1c;
   --success-light: #1c2a20;
+  --error-light: #33201f;
   --primary-soft: #3a252b;
 }
 
@@ -75,6 +79,7 @@
   --secondary: #d4a86e;
   --accent-gold: #e8c47f;
   --accent-gold-light: #f3dda6;
+  --gold-deep: #e8c47f;
   --accent-blue: #93aecb;
   --accent-blue-light: #b8cadd;
   --bg: #2b1119;
@@ -95,45 +100,8 @@
   --warning-light: #3d2f16;
   --secondary-light: #3e2a1a;
   --success-light: #17332a;
+  --error-light: #3d1d22;
   --primary-soft: #4a2029;
-}
-
-:is([data-theme='dark'], [data-theme='royal']) [style*='border-bottom: 1px solid #F3F4F6'] {
-  border-bottom-color: var(--border) !important;
-}
-
-:is([data-theme='dark'], [data-theme='royal']) [style*='background: white'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background:white'] {
-  background: var(--card) !important;
-}
-
-:is([data-theme='dark'], [data-theme='royal']) [style*='background: #F3F4F6'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background:#F3F4F6'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background: #F9FAFB'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background:#F9FAFB'] {
-  background: var(--bg-muted, var(--surface-sunken)) !important;
-}
-
-:is([data-theme='dark'], [data-theme='royal']) [style*='background: #FFF8E7'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background:#FFF8E7'] {
-  background: var(--warning-light, #2a2418) !important;
-}
-
-:is([data-theme='dark'], [data-theme='royal']) [style*='background: #F3E8FF'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background:#F3E8FF'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background: #EEF0FF'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background:#EEF0FF'] {
-  background: var(--secondary-light, #2a1f3d) !important;
-}
-
-:is([data-theme='dark'], [data-theme='royal']) [style*='background: #ECFDF5'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='background:#ECFDF5'] {
-  background: var(--success-light, #1a2e22) !important;
-}
-
-:is([data-theme='dark'], [data-theme='royal']) [style*='color: #7C3AED'],
-:is([data-theme='dark'], [data-theme='royal']) [style*='color:#7C3AED'] {
-  color: var(--secondary) !important;
 }
 
 * {
@@ -597,6 +565,7 @@ body {
   align-items: center;
   gap: 4px;
   padding: 8px 14px;
+  border: none;
   border-radius: 20px;
   font-size: 13px;
   font-weight: 500;
@@ -611,7 +580,7 @@ body {
 }
 .chip-gold {
   background: var(--warning-light);
-  color: #92740c;
+  color: var(--gold-deep);
 }
 .chip-purple {
   background: var(--secondary-light);
@@ -677,6 +646,7 @@ body {
   flex: 1;
   text-align: center;
   padding: 14px 8px;
+  border: none;
   border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 18px;
@@ -712,6 +682,7 @@ body {
 .parish-tab {
   flex-shrink: 0;
   padding: 10px 14px;
+  border: none;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s;
@@ -759,6 +730,7 @@ body {
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
+  border: none;
   border-radius: 20px;
   font-size: 13px;
   font-weight: 600;
@@ -1205,7 +1177,7 @@ body {
 }
 .tag-gold {
   background: var(--warning-light);
-  color: #92400e;
+  color: var(--gold-deep);
 }
 
 /* App icon style replacing emoji look */
@@ -1282,7 +1254,7 @@ body {
     width: 52px;
     height: 52px;
     font-size: 24px;
-    border-radius: 14px;
+    border-radius: var(--radius);
   }
   .parish-selector {
     padding: 12px 20px 0;
@@ -1351,7 +1323,7 @@ body {
     width: 56px;
     height: 56px;
     font-size: 26px;
-    border-radius: 14px;
+    border-radius: var(--radius);
   }
 
   .parish-selector {

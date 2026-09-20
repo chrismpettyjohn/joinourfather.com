@@ -14,7 +14,7 @@
     <iframe title="Map of nearby parishes" id="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=-86.28,41.66,-86.22,41.70&amp;layer=mapnik" style="width:100%; height:100%; border:0; position:absolute; top:0; left:0;" onload={() => { const el = document.getElementById('map-loading'); if (el) el.style.display='none'; }}></iframe>
 
     <!-- Loading overlay -->
-    <div id="map-loading" style="position: absolute; inset: 0; background: #E8E0D0; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #999; font-size: 13px; z-index: 1;">
+    <div id="map-loading" style="position: absolute; inset: 0; background: var(--bg-warm); display: flex; align-items: center; justify-content: center; flex-direction: column; color: var(--text-light); font-size: 13px; z-index: 1;">
       <div style="font-size: 24px; margin-bottom: 6px;">🗺️</div>
       <div>Loading map...</div>
     </div>

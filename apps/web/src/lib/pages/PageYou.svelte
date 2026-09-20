@@ -36,7 +36,7 @@
     <!-- Stamps Horizontal Scroll -->
     <div style="display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none;">
       {#each $checkIns as checkIn}
-        <button type="button" class="card pressable-tight" style="flex: 0 0 110px; width: 110px; padding: 12px 8px; text-align: center; background: linear-gradient(135deg, {checkIn.parishGradient || 'var(--primary), var(--accent-gold)'}); border: 1px solid rgba(255,255,255,0.2); box-shadow: var(--shadow); position: relative; border-radius: var(--radius-sm); overflow: hidden; cursor: pointer;" onclick={() => { showDetail('parish'); }}>
+        <button type="button" class="card pressable-tight" style="flex: 0 0 110px; width: 110px; padding: 12px 8px; text-align: center; background: {checkIn.parishGradient || 'var(--primary)'}; box-shadow: var(--shadow); position: relative; border-radius: var(--radius-sm); overflow: hidden; cursor: pointer;" onclick={() => { showDetail('parish'); }}>
           <!-- Vignette / Stamp border effect -->
           <div style="position: absolute; inset: 3px; border: 1px dashed rgba(255,255,255,0.4); border-radius: 8px; pointer-events: none;"></div>
           
@@ -79,7 +79,7 @@
 <div style="padding: 4px 0 0;">
   <div class="section-title">My Parishes</div>
   <button type="button" class="card card-padded pressable" style="display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick={() => showDetail('parish')}>
-    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0;">⛪</div>
+    <div style="width: 40px; height: 40px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0;">⛪</div>
     <div style="flex: 1; min-width: 0;">
       <div style="display: flex; align-items: center; gap: 6px;">
         <div style="font-size: 15px; font-weight: 600;">St. Mary's</div>
@@ -91,7 +91,7 @@
   </button>
 
   <!-- Premium upsell -->
-  <button type="button" class="pressable" style="background: linear-gradient(135deg, rgba(212,160,84,0.06), rgba(123,104,238,0.08)); border: 1.5px solid rgba(212,160,84,0.3); border-radius: var(--radius-sm); padding: 14px; margin: 0 16px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick={() => showDetail('premium')}>
+  <button type="button" class="pressable" style="background: var(--warning-light); box-shadow: var(--shadow); border-radius: var(--radius-sm); padding: 14px; margin: 0 16px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick={() => showDetail('premium')}>
     <div style="font-size: 24px; flex-shrink: 0;">✦</div>
     <div style="flex: 1; min-width: 0;">
       <div style="font-size: 14px; font-weight: 700; color: var(--primary);">Follow more parishes</div>

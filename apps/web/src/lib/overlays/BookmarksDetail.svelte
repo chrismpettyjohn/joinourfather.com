@@ -20,7 +20,7 @@
     <div class="card">
       {#each savedPrayers as prayer (prayer.id)}
         <button type="button" class="schedule-item pressable" onclick={() => showPrayer(prayer.slug)} style="cursor:pointer">
-          <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold));">{prayer.icon}</div>
+          <div class="schedule-icon" style="background: var(--primary);">{prayer.icon}</div>
           <div style="flex: 1;">
             <div class="schedule-item-title">{prayer.name}</div>
             <div class="schedule-item-detail">{prayer.duration}{#if prayer.subtitle} · {prayer.subtitle}{/if}</div>
@@ -39,7 +39,7 @@
     </div>
     <div class="card">
       <button type="button" class="schedule-item pressable" onclick={() => showDetail('parish')}>
-        <div class="schedule-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold));">⛪</div>
+        <div class="schedule-icon" style="background: var(--primary);">⛪</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">St. Mary's</div>
           <div class="schedule-item-detail">Home parish · 0.3 mi</div>
@@ -47,7 +47,7 @@
         <span style="font-size: 16px; color: var(--accent-gold);">📌</span>
       </button>
       <button type="button" class="schedule-item pressable" onclick={() => showDetail('parish')}>
-        <div class="schedule-icon" style="background: linear-gradient(135deg, var(--secondary), var(--accent-blue));">⛪</div>
+        <div class="schedule-icon" style="background: var(--secondary);">⛪</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">St. Joseph's</div>
           <div class="schedule-item-detail">1.2 mi</div>
@@ -65,7 +65,7 @@
     </div>
     <div class="card">
       <button type="button" class="schedule-item pressable" onclick={() => showDetail('saint')}>
-        <div class="schedule-icon" style="background: linear-gradient(135deg, var(--accent-gold-light), var(--accent-gold));">🕯️</div>
+        <div class="schedule-icon" style="background: var(--accent-gold);">🕯️</div>
         <div style="flex: 1;">
           <div class="schedule-item-title">St. Onuphrius</div>
           <div class="schedule-item-detail">Hermit · June 12</div>

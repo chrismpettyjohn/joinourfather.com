@@ -14,8 +14,7 @@
   <div class="detail-title">Claim Your Parish</div>
 </div>
 <div class="detail-body">
-  <div style="background: linear-gradient(180deg, var(--primary) 0%, #2D2378 100%); padding: 32px 20px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 30%, rgba(212,160,84,0.12) 0%, transparent 50%); pointer-events: none;"></div>
+  <div style="background: var(--primary); padding: 32px 20px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden;">
     <div style="font-size: 48px; position: relative; z-index: 1;">🏛️</div>
     <div style="font-weight: 600; font-size: 18px; color: white; margin-top: 10px; position: relative; z-index: 1;">Are you a pastor or parish administrator?</div>
     <div style="font-size: 14px; color: rgba(255,255,255,0.8); margin-top: 6px; position: relative; z-index: 1; line-height: 1.5;">Claim your parish page to update schedules, post announcements, and connect with your community.</div>
@@ -24,11 +23,11 @@
   <div style="padding: 16px 16px 0;">
     <div class="card card-padded" style="margin: 0 0 10px;">
       <div style="display: flex; align-items: flex-start; gap: 14px;">
-        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0;">1</div>
+        <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0;">1</div>
         <div style="flex: 1;">
           <div style="font-size: 15px; font-weight: 600; color: var(--text);">Find your parish</div>
           <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">Search for your parish in our directory. If it's not listed, you can add it.</div>
-          <div style="margin-top: 10px; display: flex; align-items: center; background: #F3F4F6; border-radius: 10px; padding: 10px 12px;">
+          <div style="margin-top: 10px; display: flex; align-items: center; background: var(--bg-muted); border-radius: 10px; padding: 10px 12px;">
             <span style="margin-right: 8px; color: var(--text-secondary); font-size: 14px;">🔍</span>
             <span style="font-size: 14px; color: var(--text-light);">Search parishes...</span>
           </div>
@@ -38,7 +37,7 @@
 
     <div class="card card-padded" style="margin: 0 0 10px;">
       <div style="display: flex; align-items: flex-start; gap: 14px;">
-        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0;">2</div>
+        <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0;">2</div>
         <div style="flex: 1;">
           <div style="font-size: 15px; font-weight: 600; color: var(--text);">Verify your identity</div>
           <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">We'll verify you're authorized to manage this parish. This usually takes 1–2 business days.</div>
@@ -48,7 +47,7 @@
 
     <div class="card card-padded" style="margin: 0 0 10px;">
       <div style="display: flex; align-items: flex-start; gap: 14px;">
-        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0;">3</div>
+        <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0;">3</div>
         <div style="flex: 1;">
           <div style="font-size: 15px; font-weight: 600; color: var(--text);">Start managing</div>
           <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5;">Update Mass times, post announcements, view visitor analytics, and more.</div>

@@ -54,23 +54,23 @@
 </div>
 
 <div class="detail-body">
-  <div style="background: linear-gradient(180deg, var(--accent-blue-light) 0%, white 100%); text-align: center; padding: 32px 20px 24px;">
+  <div style="background: var(--bg-warm); text-align: center; padding: 32px 20px 24px;">
     <div style="font-size: 48px; margin-bottom: 8px;">✨</div>
     <div style="font-weight: 700; font-size: 22px; color: var(--primary); margin-bottom: 4px;">Welcome, Explorer</div>
     <div style="font-size: 14px; color: var(--text-secondary);">No pressure. No commitment. Just answers.</div>
   </div>
 
   {#if !introExpanded}
-    <div class="card card-padded" style="margin-top: -8px; position: relative; z-index: 2; background: var(--bg-warm); border: 1.5px solid rgba(212,160,84,0.18);">
+    <div class="card card-padded" style="margin-top: -8px; position: relative; z-index: 2; background: var(--bg-warm);">
       <div style="font-size: 28px;">🛐</div>
       <div style="font-weight: 600; font-size: 15px; color: var(--primary); margin: 6px 0;">What is the Catholic Church?</div>
       <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">The Catholic Church is a global community of over a billion people who follow Jesus Christ, united by shared beliefs, traditions, and a commitment to love and serve others. Founded by Jesus and led by the Pope, it is the oldest continuous Christian institution in the world.</div>
       <div style="margin-top: 10px;">
-        <button type="button" onclick={() => (introExpanded = true)} style="background: none; border: none; padding: 0; font-size: 14px; font-weight: 600; color: var(--accent-blue); cursor: pointer;">Learn More →</button>
+        <button type="button" onclick={() => (introExpanded = true)} style="background: none; border: none; padding: 0; font-size: 14px; font-weight: 600; color: var(--primary); cursor: pointer;">Learn More →</button>
       </div>
     </div>
   {:else}
-    <div style="margin: -8px 16px 0; padding: 16px; background: var(--bg-warm); border: 1.5px solid rgba(212,160,84,0.18); border-radius: var(--radius-sm);">
+    <div style="margin: -8px 16px 0; padding: 16px; background: var(--bg-warm); box-shadow: var(--shadow); border-radius: var(--radius-sm);">
       <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.7;">The word "Catholic" means universal. The Church teaches that God's love is for everyone — no exception. Catholics believe in the real presence of Jesus in the Eucharist, the authority of the Pope as successor to St. Peter, and the importance of both Scripture and Sacred Tradition.</div>
     </div>
   {/if}
@@ -86,7 +86,7 @@
         class="schedule-item"
         aria-expanded={expanded === index}
         onclick={() => toggle(index)}
-        style="display: flex; width: 100%; text-align: left; background: none; padding: 14px 16px; cursor: pointer; border: none; border-bottom: {index === questions.length - 1 ? 'none' : '1px solid #F3F4F6'};"
+        style="display: flex; width: 100%; text-align: left; background: none; padding: 14px 16px; cursor: pointer; border: none; border-bottom: {index === questions.length - 1 ? 'none' : '1px solid var(--border)'};"
       >
         <div style="flex: 1;">
           <div style="font-size: 14px; font-weight: 600; color: var(--text);">{item.question}</div>
@@ -106,9 +106,9 @@
   </div>
 
   <div style="padding: 16px;">
-    <div class="card card-padded" style="background: #ECFDF5; border: 1.5px solid rgba(5,150,105,0.2);">
+    <div class="card card-padded" style="background: var(--success-light);">
       <div style="display: flex; align-items: center; gap: 12px;">
-        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--success), #34D399); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">🕊️</div>
+        <div style="width: 40px; height: 40px; background: var(--success); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">🕊️</div>
         <div>
           <div style="font-weight: 700; font-size: 15px; color: var(--text);">RCIA</div>
           <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">2 parishes near you offer RCIA (the path to becoming Catholic)</div>

@@ -19,10 +19,10 @@
       <div style="flex: 1;">
         <div style="font-size: 15px; font-weight: 600; color: var(--text);">Visa ending in 4242</div>
         <div style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">Expires 08/27</div>
-        <span style="display: inline-block; margin-top: 6px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; background: #ECFDF5; color: var(--success); border: 1px solid rgba(5,150,105,0.2);">Default</span>
+        <span style="display: inline-block; margin-top: 6px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--success-light); color: var(--success);">Default</span>
       </div>
       <div style="display: flex; align-items: center; gap: 10px;">
-        <div style="width: 22px; height: 22px; border-radius: 50%; background: #ECFDF5; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--success);">✓</div>
+        <div style="width: 22px; height: 22px; border-radius: 50%; background: var(--success-light); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--success);">✓</div>
         <div style="font-size: 18px; color: var(--text-light);">⋮</div>
       </div>
     </div>
@@ -37,7 +37,7 @@
   </button>
 
   <div style="padding: 4px 16px 0;">
-    <div style="background: #F9FAFB; border-radius: var(--radius-xs); padding: 12px 14px; display: flex; align-items: flex-start; gap: 8px;">
+    <div style="background: var(--surface-sunken); border-radius: var(--radius-xs); padding: 12px 14px; display: flex; align-items: flex-start; gap: 8px;">
       <div style="font-size: 14px; flex-shrink: 0;">🔒</div>
       <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">Your payment information is encrypted and secure. Our Father never stores your full card number.</div>
     </div>
@@ -47,7 +47,7 @@
     <div class="section-title">Billing History</div>
   </div>
   <div class="card">
-    <div class="settings-row" style="border-bottom: 1px solid #F3F4F6;">
+    <div class="settings-row" style="border-bottom: 1px solid var(--border);">
       <span style="font-size: 14px; flex-shrink: 0;">📅</span>
       <div style="flex: 1;">
         <div style="font-size: 14px; font-weight: 500; color: var(--text);">St. Mary's Monthly</div>
@@ -58,7 +58,7 @@
         <div style="font-size: 11px; font-weight: 600; color: var(--success); margin-top: 1px;">Paid ✓</div>
       </div>
     </div>
-    <div class="settings-row" style="border-bottom: 1px solid #F3F4F6;">
+    <div class="settings-row" style="border-bottom: 1px solid var(--border);">
       <span style="font-size: 14px; flex-shrink: 0;">🏗️</span>
       <div style="flex: 1;">
         <div style="font-size: 14px; font-weight: 500; color: var(--text);">St. Mary's Building Fund</div>

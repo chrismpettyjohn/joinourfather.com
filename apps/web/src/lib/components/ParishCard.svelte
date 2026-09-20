@@ -14,7 +14,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <button type="button" class="card card-padded pressable" style="margin-bottom: 8px; cursor: pointer;" onclick={() => showDetail('parish')}>
   <div style="display: flex; align-items: center; gap: 10px;">
-    <div style="width: 44px; height: 44px; background: linear-gradient(135deg, {gradient}); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">{avatar}</div>
+    <div style="width: 44px; height: 44px; background: {gradient}; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0;">{avatar}</div>
     <div style="flex: 1; min-width: 0;">
       <div style="display: flex; align-items: center; gap: 6px;">
         <div style="font-size: 15px; font-weight: 600;">{name}</div>

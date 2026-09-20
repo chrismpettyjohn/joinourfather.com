@@ -211,7 +211,7 @@
           <div class="web-mass-list">
             {#each SCHEDULE_EVENTS.daily as ev}
               <div class="web-mass-row" data-type={ev.type}>
-                <div class="web-mass-icon" style="background: linear-gradient(135deg, {ev.gradient});">{ev.icon}</div>
+                <div class="web-mass-icon" style="background: {ev.gradient};">{ev.icon}</div>
                 <div class="web-mass-info">
                   <div class="web-mass-title">{ev.title}</div>
                   <div class="web-mass-time">
@@ -432,21 +432,21 @@
 
         <div class="web-clergy-grid">
           <article class="web-clergy-card">
-            <div class="web-clergy-photo" style="background: linear-gradient(135deg, var(--secondary), var(--accent-blue));">MR</div>
+            <div class="web-clergy-photo" style="background: var(--secondary);">MR</div>
             <h3 class="web-clergy-name">Fr. Michael Rodriguez</h3>
             <span class="web-clergy-role">Parochial Vicar</span>
             <p class="web-clergy-bio">A fluent Spanish speaker, Fr. Michael leads our Hispanic ministry and young adult group.</p>
           </article>
 
           <article class="web-clergy-card">
-            <div class="web-clergy-photo" style="background: linear-gradient(135deg, #059669, #34D399);">DW</div>
+            <div class="web-clergy-photo" style="background: var(--success);">DW</div>
             <h3 class="web-clergy-name">Deacon William Chen</h3>
             <span class="web-clergy-role">Permanent Deacon</span>
             <p class="web-clergy-bio">Ordained in 2020, Deacon William oversees baptism preparation and marriage ministry.</p>
           </article>
 
           <article class="web-clergy-card">
-            <div class="web-clergy-photo" style="background: linear-gradient(135deg, #7C3AED, #A78BFA);">SK</div>
+            <div class="web-clergy-photo" style="background: var(--stained-amethyst);">SK</div>
             <h3 class="web-clergy-name">Sarah Kowalski</h3>
             <span class="web-clergy-role">Parish Secretary</span>
             <p class="web-clergy-bio">The friendly voice at our office. Sarah handles registrations and scheduling.</p>
@@ -503,10 +503,10 @@
           <div class="web-social">
             <span class="web-section-eyebrow">Follow us</span>
             <div class="web-social-row">
-              <span class="web-social-icon" style="background: linear-gradient(135deg, #E1306C, #F77737);" title="Instagram">📸</span>
+              <span class="web-social-icon" style="background: #E1306C;" title="Instagram">📸</span>
               <span class="web-social-icon" style="background: #1877F2;" title="Facebook">📘</span>
               <span class="web-social-icon" style="background: #FF0000;" title="YouTube">▶️</span>
-              <span class="web-social-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent-gold));" title="Flocknote">✉️</span>
+              <span class="web-social-icon" style="background: var(--primary);" title="Flocknote">✉️</span>
             </div>
           </div>
         </div>
@@ -580,7 +580,8 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: 1px solid var(--border);
+    border: none;
+    box-shadow: var(--shadow);
     background: var(--card);
     cursor: pointer;
     display: flex;
@@ -657,13 +658,13 @@
   .web-nav-action--follow {
     background: var(--card);
     color: var(--text);
-    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
   }
   .web-nav-action--follow:hover {
     background: var(--bg-warm);
   }
   .web-nav-action--give {
-    background: linear-gradient(135deg, var(--accent-gold), #C89530);
+    background: var(--accent-gold);
     color: white;
   }
   .web-nav-action--give:hover {
@@ -946,8 +947,8 @@
   }
   .web-fact {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     padding: 20px;
     text-align: center;
   }
@@ -977,7 +978,7 @@
   }
   .web-tag {
     background: var(--card);
-    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
     border-radius: 20px;
     padding: 8px 16px;
     font-size: 13px;
@@ -998,8 +999,8 @@
   }
   .web-mass-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .web-mass-card--today {
@@ -1042,7 +1043,7 @@
   .web-mass-icon {
     width: 44px;
     height: 44px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1128,16 +1129,16 @@
     font-weight: 500;
   }
   .web-mass-chip[data-type="mass"] {
-    background: #FFF8E7;
-    color: #92400E;
+    background: var(--warning-light);
+    color: var(--gold-deep);
   }
   .web-mass-chip[data-type="confession"] {
-    background: #EEF0FF;
+    background: var(--primary-soft);
     color: var(--primary);
   }
   .web-mass-chip[data-type="adoration"] {
-    background: #F3E8FF;
-    color: #7C3AED;
+    background: var(--secondary-light);
+    color: var(--secondary);
   }
 
   @media (min-width: 1024px) {
@@ -1153,8 +1154,8 @@
   }
   .web-news-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     overflow: hidden;
     transition: all 0.2s;
   }
@@ -1226,10 +1227,10 @@
     margin-bottom: 8px;
   }
   .web-news-eyebrow--video {
-    color: #DC2626;
+    color: var(--error);
   }
   .web-news-eyebrow--photo {
-    color: #059669;
+    color: var(--success);
   }
   .web-news-headline {
     font-family: 'Cinzel', Georgia, serif;
@@ -1311,8 +1312,8 @@
 
   .web-sermons {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     padding: 24px;
   }
   .web-sermons-title {
@@ -1344,7 +1345,7 @@
     height: 36px;
     border-radius: 50%;
     border: none;
-    background: linear-gradient(135deg, var(--primary), var(--accent-gold));
+    background: var(--primary);
     color: white;
     font-size: 14px;
     cursor: pointer;
@@ -1419,8 +1420,8 @@
   }
   .web-clergy-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     padding: 24px;
   }
   .web-clergy-card--pastor {
@@ -1433,7 +1434,7 @@
     width: 88px;
     height: 88px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), var(--accent-gold));
+    background: var(--primary);
     color: white;
     display: flex;
     align-items: center;
@@ -1445,7 +1446,7 @@
   .web-clergy-photo--pastor {
     width: 140px;
     height: 140px;
-    border-radius: 16px;
+    border-radius: var(--radius);
     font-size: 48px;
   }
   .web-clergy-info {
@@ -1479,8 +1480,8 @@
   .web-clergy-action {
     padding: 6px 14px;
     background: var(--bg-warm);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    border: none;
+    border-radius: var(--radius-xs);
     font-size: 12px;
     color: var(--text);
     text-decoration: none;
@@ -1524,9 +1525,9 @@
     gap: 32px;
   }
   .web-map {
-    border-radius: 16px;
+    border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
     aspect-ratio: 16 / 9;
     margin-bottom: 16px;
   }
@@ -1544,8 +1545,8 @@
   }
   .web-contact-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     padding: 16px;
   }
   .web-contact-icon {
@@ -1568,8 +1569,8 @@
   }
 
   .web-give-cta {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    border-radius: 16px;
+    background: var(--primary);
+    border-radius: var(--radius);
     padding: 28px;
     color: white;
     margin-bottom: 24px;
@@ -1623,7 +1624,7 @@
   .web-social-icon {
     width: 48px;
     height: 48px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;

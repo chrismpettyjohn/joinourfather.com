@@ -63,7 +63,7 @@
       <button class="status-close" onclick={closeStatusBanner}>✕</button>
     </div>
   {:else if status === 'onboard_refresh'}
-    <div class="status-banner cancel-banner" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+    <div class="status-banner cancel-banner" style="background: var(--warning);">
       <div class="status-icon">⚠️</div>
       <div style="flex: 1;">
         <div style="font-weight: 700; font-size: 15px; margin-bottom: 2px;">Onboarding Interrupted</div>
@@ -87,8 +87,7 @@
   {/if}
 
   <!-- Giving stats hero -->
-  <div style="background: linear-gradient(180deg, var(--primary) 0%, #2D2378 100%); padding: 20px 20px 28px; text-align: center; position: relative;">
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 40%, rgba(212,160,84,0.12) 0%, transparent 50%);"></div>
+  <div style="background: var(--primary); padding: 20px 20px 28px; text-align: center; position: relative;">
     <div style="position: relative; z-index: 1;">
       <div class="giving-label">Your Giving</div>
       <div class="giving-amount">$1,847</div>
@@ -115,7 +114,7 @@
   <!-- Quick Give card -->
   <div class="card card-padded" style="margin-top: 12px; margin-bottom: 12px;">
     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-      <div style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--accent-gold)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">⛪</div>
+      <div style="width: 36px; height: 36px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white;">⛪</div>
       <div style="flex: 1;">
         <div style="font-weight: 600; font-size: 15px;">{parishNames[$selectedGiveParish] || 'Selected Parish'}</div>
         <div style="font-size: 13px; color: var(--text-secondary);">Direct Stripe Donation · 5% platform fee</div>
@@ -147,16 +146,16 @@
 
   <!-- Giving history rows -->
   <div style="padding: 0 16px;">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #F3F4F6;">
-      <div style="width: 36px; height: 36px; background: #FFF8E7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">✝️</div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border);">
+      <div style="width: 36px; height: 36px; background: var(--warning-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">✝️</div>
       <div style="flex: 1;">
         <div style="font-size: 14px; font-weight: 500;">St. Mary's · Monthly</div>
         <div style="font-size: 13px; color: var(--text-secondary);">Jun 8</div>
       </div>
       <div style="font-size: 15px; font-weight: 600; color: var(--success);">-$50</div>
     </div>
-    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #F3F4F6;">
-      <div style="width: 36px; height: 36px; background: #FFF8E7; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">✝️</div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border);">
+      <div style="width: 36px; height: 36px; background: var(--warning-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">✝️</div>
       <div style="flex: 1;">
         <div style="font-size: 14px; font-weight: 500;">St. Mary's · Building Fund</div>
         <div style="font-size: 13px; color: var(--text-secondary);">Jun 1</div>
@@ -164,7 +163,7 @@
       <div style="font-size: 15px; font-weight: 600; color: var(--success);">-$100</div>
     </div>
     <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0;">
-      <div style="width: 36px; height: 36px; background: #F3E8FF; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">⛪</div>
+      <div style="width: 36px; height: 36px; background: var(--secondary-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">⛪</div>
       <div style="flex: 1;">
         <div style="font-size: 14px; font-weight: 500;">St. Joseph's · One-time</div>
         <div style="font-size: 13px; color: var(--text-secondary);">May 3</div>
@@ -212,19 +211,16 @@
   }
 
   .success-banner {
-    background: linear-gradient(135deg, #10B981, #059669);
-    border: 1px solid rgba(16, 185, 129, 0.2);
+    background: var(--success);
   }
 
   .onboard-banner {
-    background: linear-gradient(135deg, var(--accent-gold), #C89530);
-    border: 1px solid rgba(212, 160, 84, 0.2);
+    background: var(--accent-gold);
     color: var(--primary);
   }
 
   .cancel-banner {
-    background: linear-gradient(135deg, #EF4444, #DC2626);
-    border: 1px solid rgba(239, 68, 68, 0.2);
+    background: var(--error);
   }
 
   .status-icon {

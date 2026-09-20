@@ -334,7 +334,7 @@
 
   .btn-gold {
     background: var(--accent-gold);
-    color: #1A1A2E;
+    color: var(--text);
     transition: all 0.2s ease;
   }
   .btn-gold:hover:not(:disabled) {

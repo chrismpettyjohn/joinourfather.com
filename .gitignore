@@ -69,8 +69,6 @@ web_modules/
 .env
 .env.*
 !.env.example
-!.env.example
-!.env.prod.example
 
 # parcel-bundler cache
 .cache

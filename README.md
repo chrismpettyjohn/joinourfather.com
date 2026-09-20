@@ -68,7 +68,7 @@ bun run prod:down      # stop and remove the containers
 `docker-compose.prod.yml` runs the whole stack in containers: postgres, the API
 running from source under pm2, and the web bundle built with `vite build` and
 served by nginx. The API image applies migrations before pm2 starts. Configuration
-comes from `docker/.env.prod` (copy `docker/.env.prod.example` and fill in
+comes from `apps/api/.env` (copy `apps/api/.env.example` and fill in
 `SESSION_SECRET`). It uses a separate project (`ourfather-prod`) and volume, so it
 never touches the development data; its postgres publishes on **5434**.
 

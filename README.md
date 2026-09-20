@@ -57,6 +57,25 @@ Postgres publishes on **5433**, not 5432, so a second project on this machine ca
 keep the default. Override `DATABASE_PORT` in `apps/api/.env`; compose reads it
 via `--env-file ./apps/api/.env`.
 
+## The production stack
+
+```bash
+bun run prod:up        # build images, then start postgres + api (pm2) + web (nginx)
+bun run prod:restart   # rebuild images and recreate the containers
+bun run prod:down      # stop and remove the containers
+```
+
+`docker-compose.prod.yml` runs the whole stack in containers: postgres, the API
+running from source under pm2, and the web bundle built with `vite build` and
+served by nginx. The API image applies migrations before pm2 starts. Configuration
+comes from `docker/.env.prod` (copy `docker/.env.prod.example` and fill in
+`SESSION_SECRET`). It uses a separate project (`ourfather-prod`) and volume, so it
+never touches the development data; its postgres publishes on **5434**.
+
+- web: http://localhost:5201
+- api: http://localhost:5200/api
+- postgres: `127.0.0.1:5434`
+
 ## Everything else
 
 ```bash

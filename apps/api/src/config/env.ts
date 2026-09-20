@@ -29,16 +29,16 @@ export const isProduction = env.NODE_ENV === 'production';
 export const sessionSecret = requiredSecret('SESSION_SECRET', 'our-father-dev-session-secret');
 
 export const googleOAuth = {
-  clientID: process.env.GOOGLE_CLIENT_ID ?? 'dummy-google-client-id',
-  clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? 'dummy-google-client-secret',
+  clientID: process.env.GOOGLE_CLIENT_ID || 'dummy-google-client-id',
+  clientSecret: process.env.GOOGLE_CLIENT_SECRET || 'dummy-google-client-secret',
   callbackURL:
-    process.env.GOOGLE_CALLBACK_URL ?? `${env.BACKEND_URL}/${GLOBAL_PREFIX}/auth/google/callback`,
+    process.env.GOOGLE_CALLBACK_URL || `${env.BACKEND_URL}/${GLOBAL_PREFIX}/auth/google/callback`,
 } as const;
 
 export const stripe = {
   /** The literal placeholder is the signal to run Stripe in simulation. */
-  secretKey: process.env.STRIPE_SECRET_KEY ?? 'sk_test_dummy_key',
-  platformFeePercent: Number.parseInt(process.env.PLATFORM_FEE_PERCENT ?? '5', 10),
+  secretKey: process.env.STRIPE_SECRET_KEY || 'sk_test_dummy_key',
+  platformFeePercent: Number.parseInt(process.env.PLATFORM_FEE_PERCENT || '5', 10),
 } as const;
 
 export const stripeIsSimulated = stripe.secretKey === 'sk_test_dummy_key';

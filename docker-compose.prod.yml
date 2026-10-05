@@ -1,4 +1,4 @@
-# The production stack: postgres, the api running under pm2, and the built web
+# The production stack: postgres, the api running under bun, and the built web
 # bundle served by nginx - all in containers. `bun run prod:up` builds the images
 # and brings this up; `bun run prod:down` tears it down.
 #

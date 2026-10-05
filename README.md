@@ -18,7 +18,6 @@ libs/sdk          typed client for the API
 - [Bun](https://bun.sh) 1.3+ - the only supported package manager; the install
   refuses to run under npm, pnpm or yarn
 - Docker, for Postgres
-- Node 24 (`.nvmrc`), used by the install guard and by vite
 
 ## First run
 
@@ -60,15 +59,16 @@ via `--env-file ./apps/api/.env`.
 ## The production stack
 
 ```bash
-bun run prod:up        # build images, then start postgres + api (pm2) + web (nginx)
+bun run prod:up        # build images, then start postgres + api (bun) + web (nginx)
 bun run prod:restart   # rebuild images and recreate the containers
 bun run prod:down      # stop and remove the containers
 bun run prod:config    # re-render the nginx config and print what it derived
 ```
 
 `docker-compose.prod.yml` runs the whole stack in containers: postgres, the API
-running from source under pm2, and the web bundle built with `vite build` and
-served by nginx. The API image applies migrations before pm2 starts. It uses a
+running from source under Bun, and the web bundle built with `vite build` and
+served by nginx. The API image applies migrations before the API starts; compose
+restarts it if it exits, and its logs are `docker compose logs api`. It uses a
 separate project (`ourfather-prod`) and volume, so it never touches the
 development data.
 
@@ -138,7 +138,7 @@ will trust.
 ## Everything else
 
 ```bash
-bun run typecheck     # tsc --noEmit, every package, dependency order
+bun run typecheck     # tsc --noEmit, every package in dependency order, then scripts/
 bun run test          # bun test --isolate, every package, dependency order
 bun run build         # every package that has a build
 bun run lint          # eslint over every TypeScript package

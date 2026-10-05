@@ -2,7 +2,7 @@ import { Global, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { ENTITIES, REPOSITORIES } from './entities.const';
-import { DATABASE_CONFIG, DatabaseConfig, DatabaseConfigModule } from './database.config';
+import { DATABASE_CONFIG, type DatabaseConfig, DatabaseConfigModule } from './database.config';
 
 @Global()
 @Module({

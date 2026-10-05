@@ -1,6 +1,5 @@
 import 'reflect-metadata';
-import * as fs from 'fs';
-import * as path from 'path';
+import { resolve } from 'node:path';
 import { Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DatabaseModule, SaintRepository } from '@ourfather/database';
@@ -16,9 +15,10 @@ async function bootstrap() {
 
   const saintRepository = app.get(SaintRepository);
 
-  const saintsJsonPath = path.resolve(import.meta.dirname, '..', 'saints.json');
+  const saintsJsonPath = resolve(import.meta.dirname, '..', 'saints.json');
+  const saintsFile = Bun.file(saintsJsonPath);
 
-  if (!fs.existsSync(saintsJsonPath)) {
+  if (!(await saintsFile.exists())) {
     console.error(`saints.json not found at ${saintsJsonPath}`);
     await app.close();
     process.exit(1);
@@ -26,7 +26,7 @@ async function bootstrap() {
 
   console.log(`Reading saints list from: ${saintsJsonPath}`);
 
-  const saintsData = JSON.parse(fs.readFileSync(saintsJsonPath, 'utf8'));
+  const saintsData = await saintsFile.json();
   console.log(`Found ${saintsData.length} saints in JSON file. Seeding database...`);
 
   for (const data of saintsData) {

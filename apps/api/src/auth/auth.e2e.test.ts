@@ -35,7 +35,7 @@ describe('AuthController & GoogleStrategy (e2e)', () => {
       expect(res.body.user.name).toBe(credentials.name);
       expect(res.headers['set-cookie']).toBeDefined();
 
-      sessionCookie = res.headers['set-cookie'][0];
+      sessionCookie = res.headers['set-cookie']![0]!;
     });
 
     it('POST /api/auth/register - rejects a malformed email', async () => {
@@ -85,6 +85,28 @@ describe('AuthController & GoogleStrategy (e2e)', () => {
         .send({ email: credentials.email, password: 'WrongPassword' })
         .expect(401);
     });
+
+    it('POST /api/auth/login - upgrades a legacy bcrypt hash to argon2id', async () => {
+      // What the `bcrypt` package stored for 'Password123' before Bun.password.
+      const legacy = '$2b$04$zCMVJw3z/8kLgoReQBZppeZEwgCFTr9A9sxS9AocjMo.TD/AYbJve';
+      const stored = async () =>
+        (await users.findOne({ where: { email: credentials.email }, select: { password: true } }))
+          ?.password;
+
+      await users.update({ email: credentials.email }, { password: legacy });
+
+      await request(harness.http)
+        .post('/api/auth/login')
+        .send({ email: credentials.email, password: credentials.password })
+        .expect(200);
+
+      expect(await stored()).toStartWith('$argon2id$');
+
+      await request(harness.http)
+        .post('/api/auth/login')
+        .send({ email: credentials.email, password: credentials.password })
+        .expect(200);
+    });
   });
 
   describe('google', () => {
@@ -117,9 +139,9 @@ describe('AuthController & GoogleStrategy (e2e)', () => {
       expect(error).toBeNull();
       expect(user).not.toBeNull();
       expect(user!.googleId).toBe(profile.id);
-      expect(user!.email).toBe(profile.emails[0].value);
+      expect(user!.email).toBe(profile.emails[0]!.value);
       expect(user!.name).toBe(profile.displayName);
-      expect(user!.avatar).toBe(profile.photos[0].value);
+      expect(user!.avatar).toBe(profile.photos[0]!.value);
 
       const stored = await users.findOne({ where: { googleId: profile.id } });
 

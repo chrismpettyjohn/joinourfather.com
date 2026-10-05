@@ -1,4 +1,4 @@
 {
   "extends": "../../libs/config-typescript/tsconfig.json",
-  "include": ["capacitor.config.ts"]
+  "include": ["capacitor.config.ts", "scripts/**/*.ts"]
 }

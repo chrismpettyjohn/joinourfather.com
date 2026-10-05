@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { UserEntity } from '@ourfather/database';
 import { PassportStrategy } from '@nestjs/passport';
-import { Strategy, Profile } from 'passport-google-oauth20';
+import { Strategy, type Profile } from 'passport-google-oauth20';
 
 import { googleOAuth } from '../config/env';
 import { AuthService } from './auth.service';

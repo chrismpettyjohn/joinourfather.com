@@ -13,7 +13,7 @@ export class LikeRepository extends BaseRepository<LikeEntity> {
   async findByPostId(postId: string): Promise<LikeEntity[]> {
     return this.find({
       where: { postId },
-      relations: ['user'],
+      relations: { user: true },
       order: { createdAt: 'DESC' },
     });
   }

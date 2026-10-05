@@ -148,7 +148,7 @@ export class PostController {
 
     const full = await this.commentRepository.findOne({
       where: { id: saved.id },
-      relations: ['user'],
+      relations: { user: true },
     });
 
     return CommentWireDTO.fromEntity(full!);

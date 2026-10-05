@@ -8,19 +8,19 @@
     "seed": "bun --env-file=../../apps/api/.env src/seed.ts"
   },
   "dependencies": {
-    "@nestjs/common": "^11.0.1",
-    "@nestjs/core": "^11.0.1",
-    "@nestjs/typeorm": "^11.0.0",
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
+    "@nestjs/typeorm": "catalog:",
     "@ourfather/database": "workspace:*",
     "@ourfather/types": "workspace:*",
-    "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1",
-    "typeorm": "^0.3.20"
+    "reflect-metadata": "catalog:",
+    "rxjs": "catalog:",
+    "typeorm": "catalog:"
   },
   "devDependencies": {
     "@ourfather/config-typescript": "workspace:*",
-    "@types/bun": "^1.2.0",
-    "@types/node": "^24.0.0",
-    "typescript": "^5.9.3"
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
   }
 }

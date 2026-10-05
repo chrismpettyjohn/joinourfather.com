@@ -1,6 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
+
 import { Injectable } from '@nestjs/common';
-import { FeatureFlagName, getFeatureFlag, getAllFeatureFlags } from '@ourfather/types';
+import { type FeatureFlagName, getFeatureFlag, getAllFeatureFlags } from '@ourfather/types';
 
 @Injectable()
 export class FeatureFlagsService {

@@ -1,7 +1,9 @@
-import 'dotenv/config';
 import { z } from 'zod';
 
 /**
+ * Bun loads `.env` from the working directory before the first module runs, so
+ * nothing here imports a loader.
+ *
  * Environment is parsed once, at startup, through a schema - never read ad hoc
  * from `process.env` at the point of use. A missing or malformed value fails the
  * process immediately with every problem listed, instead of surfacing as

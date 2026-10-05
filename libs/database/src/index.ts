@@ -2,6 +2,7 @@
 export * from './database.module';
 export * from './database.config';
 export * from './entities.const';
+export * from './password';
 
 // Base & custom repositories
 export * from './repositories/base.repository';

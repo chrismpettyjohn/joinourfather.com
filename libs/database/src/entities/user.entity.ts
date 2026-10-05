@@ -1,4 +1,3 @@
-import * as bcrypt from 'bcrypt';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -7,6 +6,8 @@ import {
   UpdateDateColumn,
   BeforeInsert,
 } from 'typeorm';
+
+import { hashPassword, verifyPassword } from '../password';
 
 @Entity('users')
 export class UserEntity {
@@ -46,12 +47,12 @@ export class UserEntity {
   @BeforeInsert()
   async hashPassword() {
     if (this.password) {
-      this.password = await bcrypt.hash(this.password, 12);
+      this.password = await hashPassword(this.password);
     }
   }
 
   async validatePassword(password: string): Promise<boolean> {
     if (!this.password) return false;
-    return bcrypt.compare(password, this.password);
+    return verifyPassword(password, this.password);
   }
 }

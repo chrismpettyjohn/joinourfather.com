@@ -36,7 +36,7 @@ describe('CheckInController (e2e)', () => {
       })
       .expect(201);
 
-    sessionCookie = registered.headers['set-cookie'][0];
+    sessionCookie = registered.headers['set-cookie']![0]!;
   });
 
   it('/api/check-in (POST) - 401s without a session', async () => {

@@ -1,5 +1,6 @@
+import type { AuthRegisterInput, AuthWire, MessageResponseWire } from '@ourfather/types';
+
 import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
-import { AuthRegisterInput, AuthWire, MessageResponseWire } from '@ourfather/types';
 
 export class AuthRegisterInputDTO implements AuthRegisterInput {
   @IsEmail()

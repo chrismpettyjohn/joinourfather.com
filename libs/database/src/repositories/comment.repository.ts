@@ -13,7 +13,7 @@ export class CommentRepository extends BaseRepository<CommentEntity> {
   async findByPostId(postId: string): Promise<CommentEntity[]> {
     return this.find({
       where: { postId },
-      relations: ['user'],
+      relations: { user: true },
       order: { createdAt: 'ASC' },
     });
   }

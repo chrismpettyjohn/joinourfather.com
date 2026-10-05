@@ -3,13 +3,39 @@
   "private": true,
   "description": "Full-stack TypeScript monorepo",
   "packageManager": "bun@1.3.14",
-  "workspaces": [
-    "apps/*",
-    "libs/*",
-    "scripts/*"
-  ],
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "libs/*",
+      "scripts/*"
+    ],
+    "catalog": {
+      "@nestjs/common": "^12.1.2",
+      "@nestjs/core": "^12.1.2",
+      "@nestjs/platform-express": "^12.1.2",
+      "@nestjs/testing": "^12.1.2",
+      "@nestjs/typeorm": "^12.0.2",
+      "@types/bun": "^1.4.2",
+      "@types/express-session": "^1.19.0",
+      "@types/node": "^26.6.4",
+      "@types/passport": "^1.0.17",
+      "@types/supertest": "^7.2.1",
+      "class-transformer": "^0.5.1",
+      "class-validator": "^0.15.1",
+      "eslint": "^10.12.0",
+      "express-session": "^1.19.0",
+      "passport": "^0.7.0",
+      "pg": "^8.23.1",
+      "prettier": "^3.9.6",
+      "reflect-metadata": "^0.2.2",
+      "rxjs": "^7.8.2",
+      "supertest": "^7.3.1",
+      "typeorm": "^1.1.1",
+      "typescript": "^7.0.2"
+    }
+  },
   "scripts": {
-    "preinstall": "node ./scripts/only-bun.mjs",
+    "preinstall": "bun ./scripts/only-bun.mjs",
     "app:api": "bun run --cwd apps/api",
     "app:web": "bun run --cwd apps/web",
     "app:mobile": "bun run --cwd apps/mobile",
@@ -37,7 +63,7 @@
     "seed:prayers": "bun run --cwd scripts/seed-prayers seed",
     "seed:saints": "bun run --cwd scripts/seed-saints seed",
     "build": "bun scripts/run-chain.ts build",
-    "typecheck": "bun scripts/run-chain.ts typecheck",
+    "typecheck": "bun scripts/run-chain.ts typecheck && tsc -p tsconfig.json --noEmit",
     "test": "bun scripts/run-chain.ts test",
     "lint": "eslint \"apps/*/src/**/*.ts\" \"apps/mobile/*.ts\" \"apps/mobile/scripts/**/*.ts\" \"libs/*/src/**/*.ts\" \"libs/*/test-support/**/*.ts\" \"scripts/**/*.ts\"",
     "format": "prettier --write .",
@@ -47,33 +73,29 @@
   },
   "engines": {
     "bun": ">=1.3.0",
-    "node": ">=24",
     "npm": "use-bun-instead",
     "yarn": "use-bun-instead",
     "pnpm": "use-bun-instead"
   },
   "overrides": {
-    "prettier": "3.9.6"
+    "prettier": "3.9.9"
   },
   "trustedDependencies": [
-    "bcrypt",
     "esbuild",
     "@nestjs/core",
     "unrs-resolver"
   ],
   "devDependencies": {
     "@ourfather/config-eslint": "workspace:*",
-    "@types/bun": "^1.2.0",
-    "@types/node": "^24.0.0",
-    "@types/pg": "^8.11.10",
-    "eslint": "8.57.1",
-    "gts": "5.3.1",
-    "pm2": "^7.0.3",
-    "prettier": "^3.8.3",
-    "typescript": "^5.9.3"
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "pm2": "^7.0.4",
+    "prettier": "catalog:",
+    "reflect-metadata": "catalog:",
+    "typescript": "catalog:"
   },
   "dependencies": {
-    "@ourfather/database": "workspace:*",
-    "pg": "^8.13.3"
+    "@ourfather/database": "workspace:*"
   }
 }

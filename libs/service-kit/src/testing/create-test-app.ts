@@ -1,9 +1,8 @@
-import type { ModuleMetadata } from '@nestjs/common/interfaces';
+import type { INestApplication, ModuleMetadata } from '@nestjs/common';
 
-import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule, TestingModuleBuilder } from '@nestjs/testing';
 
-import { HttpAppOptions, configureHttpApp } from '../http-app';
+import { type HttpAppOptions, configureHttpApp } from '../http-app';
 
 /**
  * Boots an application for an e2e suite through the same `configureHttpApp` the

@@ -1,6 +1,12 @@
-import type { FindOptionsWhere, QueryDeepPartialEntity } from 'typeorm';
+import type {
+  DeepPartial,
+  EntityTarget,
+  ObjectLiteral,
+  FindOptionsWhere,
+  QueryDeepPartialEntity,
+} from 'typeorm';
 
-import { Repository, EntityTarget, DataSource, ObjectLiteral, DeepPartial } from 'typeorm';
+import { Repository, DataSource } from 'typeorm';
 
 /**
  * The shared CRUD surface every repository inherits.

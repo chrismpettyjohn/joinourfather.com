@@ -50,8 +50,10 @@ export function getFeatureFlag(flag: FeatureFlagName, cookieString?: string | nu
   const cookies = parseCookies(cookieString);
   const cookieKey = `ff_${flag}`;
 
-  if (cookieKey in cookies) {
-    const value = cookies[cookieKey].toLowerCase();
+  const cookie = cookies[cookieKey];
+
+  if (cookie !== undefined) {
+    const value = cookie.toLowerCase();
     if (value === 'true' || value === '1') return true;
     if (value === 'false' || value === '0') return false;
   }

@@ -4,16 +4,14 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "Preserve",
-    "moduleResolution": "Bundler",
     "lib": ["ESNext"],
 
     "strict": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
-    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true,
 
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
+    "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
 
@@ -21,6 +19,6 @@
     "emitDecoratorMetadata": true,
 
     "noEmit": true,
-    "types": ["bun", "node"]
+    "types": ["bun"]
   }
 }

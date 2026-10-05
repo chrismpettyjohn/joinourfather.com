@@ -16,26 +16,25 @@
     "test": "bun test --isolate"
   },
   "dependencies": {
-    "@nestjs/common": "^11.0.1",
-    "@nestjs/core": "^11.0.1",
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
     "@ourfather/types": "workspace:*",
-    "dotenv": "^17.4.2",
-    "express-session": "^1.19.0",
-    "passport": "^0.7.0",
-    "zod": "^4.1.12"
+    "express-session": "catalog:",
+    "passport": "catalog:",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@nestjs/platform-express": "^11.0.1",
-    "@nestjs/testing": "^11.0.1",
+    "@nestjs/platform-express": "catalog:",
+    "@nestjs/testing": "catalog:",
     "@ourfather/config-typescript": "workspace:*",
-    "@types/bun": "^1.2.0",
-    "@types/express-session": "^1.19.0",
-    "@types/node": "^24.0.0",
-    "@types/passport": "^1.0.17",
-    "@types/supertest": "^6.0.0",
-    "class-transformer": "^0.5.1",
-    "class-validator": "^0.14.1",
-    "supertest": "^7.0.0",
-    "typescript": "^5.9.3"
+    "@types/bun": "catalog:",
+    "@types/express-session": "catalog:",
+    "@types/node": "catalog:",
+    "@types/passport": "catalog:",
+    "@types/supertest": "catalog:",
+    "class-transformer": "catalog:",
+    "class-validator": "catalog:",
+    "supertest": "catalog:",
+    "typescript": "catalog:"
   }
 }

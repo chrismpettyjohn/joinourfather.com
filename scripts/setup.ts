@@ -1,5 +1,4 @@
 import { resolve } from 'node:path';
-import { createInterface } from 'node:readline';
 /**
  * First-run setup: writes the two .env files, starts the backing services, applies
  * the migrations and seeds the shipped content.
@@ -7,48 +6,41 @@ import { createInterface } from 'node:readline';
  * Safe to re-run. It never overwrites an .env that already exists, and both the
  * migrations and the seeds are idempotent.
  */
-import { execFileSync } from 'node:child_process';
-import { existsSync, writeFileSync } from 'node:fs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
-function ask(question: string, fallback: string): Promise<string> {
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
+function ask(question: string, fallback: string): string {
+  const answer = prompt(`> ${question} (${fallback}):`)?.trim() ?? '';
 
-  return new Promise((done) =>
-    rl.question(`> ${question} (${fallback}): `, (answer) => {
-      rl.close();
-      done(answer.trim().length > 0 ? answer.trim() : fallback);
-    }),
-  );
+  return answer.length > 0 ? answer : fallback;
 }
 
 function run(command: string, args: readonly string[]): void {
-  execFileSync(command, [...args], { stdio: 'inherit', cwd: ROOT });
-}
+  const { exitCode } = Bun.spawnSync([command, ...args], {
+    cwd: ROOT,
+    stdio: ['inherit', 'inherit', 'inherit'],
+  });
 
-function has(command: string): boolean {
-  try {
-    return execFileSync('which', [command], { encoding: 'utf8' }).trim().length > 0;
-  } catch {
-    return false;
+  if (exitCode !== 0) {
+    console.error(`\n${command} ${args.join(' ')} exited with code ${exitCode}`);
+    process.exit(exitCode);
   }
 }
 
-function writeIfAbsent(path: string, contents: string): boolean {
-  if (existsSync(path)) {
+async function writeIfAbsent(path: string, contents: string): Promise<boolean> {
+  if (await Bun.file(path).exists()) {
     console.log(`  = ${path.slice(ROOT.length + 1)} already exists, left alone`);
 
     return false;
   }
 
-  writeFileSync(path, contents);
+  await Bun.write(path, contents);
   console.log(`  + ${path.slice(ROOT.length + 1)}`);
 
   return true;
 }
 
-if (!has('docker')) {
+if (Bun.which('docker') === null) {
   console.error('\nThe docker CLI was not found on your PATH.');
   console.error('Postgres runs from docker-compose.yml, so install Docker Desktop first:');
   console.error('  https://docs.docker.com/desktop/\n');
@@ -57,16 +49,16 @@ if (!has('docker')) {
 
 console.log('\nOur Father - development setup\n');
 
-const apiPort = await ask('API port', '5200');
-const webPort = await ask('Web port', '5201');
-const dbPort = await ask('Postgres host port', '5433');
-const dbName = await ask('Database name', 'parish_haven');
-const dbUser = await ask('Database user', 'root');
-const dbPassword = await ask('Database password', 'password');
+const apiPort = ask('API port', '5200');
+const webPort = ask('Web port', '5201');
+const dbPort = ask('Postgres host port', '5433');
+const dbName = ask('Database name', 'parish_haven');
+const dbUser = ask('Database user', 'root');
+const dbPassword = ask('Database password', 'password');
 
 console.log('\nwriting env files:');
 
-writeIfAbsent(
+await writeIfAbsent(
   resolve(ROOT, 'apps/api/.env'),
   [
     `PORT=${apiPort}`,
@@ -97,7 +89,7 @@ writeIfAbsent(
   ].join('\n'),
 );
 
-writeIfAbsent(
+await writeIfAbsent(
   resolve(ROOT, 'apps/web/.env'),
   [
     '# Base URL of the API, including the /api global prefix.',

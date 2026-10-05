@@ -1,6 +1,5 @@
 import { resolve } from 'node:path';
-import { existsSync, mkdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
 
 /**
  * Makes sure certs/cert.pem and certs/key.pem exist, are valid, and match before
@@ -26,9 +25,7 @@ const KEY = resolve(CERTS_DIR, 'key.pem');
 mkdirSync(CERTS_DIR, { recursive: true });
 
 function requireOpenssl(): void {
-  try {
-    execFileSync('openssl', ['version'], { stdio: 'ignore' });
-  } catch {
+  if (Bun.which('openssl') === null) {
     console.error(
       'openssl was not found on your PATH; certs/cert.pem and certs/key.pem are missing.',
     );
@@ -37,11 +34,14 @@ function requireOpenssl(): void {
 }
 
 function readPem(args: readonly string[]): string {
-  return execFileSync('openssl', [...args], {
-    encoding: 'utf8',
+  const result = Bun.spawnSync(['openssl', ...args], {
     cwd: ROOT,
     stdio: ['ignore', 'pipe', 'ignore'],
   });
+
+  if (result.exitCode !== 0) throw new Error(`openssl ${args[0]} exited with ${result.exitCode}`);
+
+  return result.stdout.toString();
 }
 
 function validatePair(): void {
@@ -80,11 +80,14 @@ function validatePair(): void {
   }
 }
 
-if (existsSync(CERT) && existsSync(KEY)) {
+const hasCert = await Bun.file(CERT).exists();
+const hasKey = await Bun.file(KEY).exists();
+
+if (hasCert && hasKey) {
   requireOpenssl();
   validatePair();
   console.log('certs/cert.pem and certs/key.pem present and matching; nothing to do');
-} else if (existsSync(CERT) || existsSync(KEY)) {
+} else if (hasCert || hasKey) {
   console.error('certs/ has cert.pem or key.pem but not both.');
   console.error(
     'Drop in the missing half of the Cloudflare origin certificate (see certs/README.md).',
@@ -96,9 +99,9 @@ if (existsSync(CERT) && existsSync(KEY)) {
   console.log('certs/ has no certificate; minting a self-signed stand-in.');
   console.log('  Replace it with the Cloudflare origin certificate before pointing a domain here.');
 
-  execFileSync(
-    'openssl',
+  const minted = Bun.spawnSync(
     [
+      'openssl',
       'req',
       '-x509',
       '-nodes',
@@ -115,8 +118,13 @@ if (existsSync(CERT) && existsSync(KEY)) {
       '-addext',
       'subjectAltName=DNS:localhost',
     ],
-    { stdio: 'inherit', cwd: ROOT },
+    { stdio: ['inherit', 'inherit', 'inherit'], cwd: ROOT },
   );
+
+  if (minted.exitCode !== 0) {
+    console.error('openssl could not mint the stand-in certificate.');
+    process.exit(1);
+  }
 
   console.log('  + certs/cert.pem');
   console.log('  + certs/key.pem');

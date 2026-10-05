@@ -49,9 +49,8 @@ export class PostEntity {
   @OneToMany(() => CommentEntity, (comment) => comment.post)
   comments!: Relation<CommentEntity>[];
 
-  // Not columns. `PostRepository.getFeed` fills these with
-  // loadRelationCountAndMap, so they are present on a feed row and absent on a
-  // plain find(). Declared here so reading them does not need a cast.
+  // Not columns. `PostRepository.getFeed` fills these from grouped count
+  // queries, so they are present on a feed row and absent on a plain find(). Declared here so reading them does not need a cast.
   likeCount?: number;
 
   commentCount?: number;

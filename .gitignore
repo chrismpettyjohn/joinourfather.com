@@ -159,3 +159,6 @@ certs/*
 # Derived artifacts, not sources: apps/api/.env is the thing you edit.
 docker/web/conf.d/
 .env.prod.generated
+
+# svelte-check --tsgo cache
+.svelte-check/

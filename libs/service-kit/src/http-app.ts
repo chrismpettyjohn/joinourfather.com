@@ -1,6 +1,6 @@
 import passport from 'passport';
 import session from 'express-session';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { type INestApplication, ValidationPipe } from '@nestjs/common';
 
 /**
  * The one definition of the HTTP request pipeline.

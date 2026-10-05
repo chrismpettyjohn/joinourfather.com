@@ -41,7 +41,7 @@ export class CheckInController {
 
     const fullCheckIn = await this.checkInRepository.findOne({
       where: { id: saved.id },
-      relations: ['parish'],
+      relations: { parish: true },
     });
 
     if (!fullCheckIn) {

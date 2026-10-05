@@ -1,5 +1,5 @@
 import { describe, expect, it, mock, spyOn } from 'bun:test';
-import { DataSource, EntityTarget, ObjectLiteral } from 'typeorm';
+import { DataSource, type EntityTarget, type ObjectLiteral } from 'typeorm';
 
 import { BaseRepository } from './base.repository';
 

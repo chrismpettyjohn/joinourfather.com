@@ -181,7 +181,9 @@ export function hideDetail(id: string) {
     // detail was opened in the same tick (detail-to-detail navigation).
     setTimeout(() => {
       if (!get(activeDetail)) {
-        document.getElementById('page-scroll')?.scrollTo({ top: detailReturnScroll, behavior: 'instant' });
+        document
+          .getElementById('page-scroll')
+          ?.scrollTo({ top: detailReturnScroll, behavior: 'instant' });
       }
     }, 0);
   }
@@ -496,7 +498,7 @@ export async function checkAuthState() {
       authSDK.me().then((res) => {
         if (res && res.user) {
           currentUser.set(res.user);
-          loadCheckIns();
+          void loadCheckIns();
         } else {
           currentUser.set(null);
         }
@@ -518,9 +520,9 @@ export async function loginUser(input: LoginInput) {
   const res = await authSDK.login(input);
   if (res && res.user) {
     currentUser.set(res.user);
-    loadCheckIns();
+    void loadCheckIns();
     // Re-fetch so a global admin picks up drafts straight after signing in.
-    loadPrayers();
+    void loadPrayers();
   }
   return res;
 }
@@ -529,8 +531,8 @@ export async function registerUser(input: RegisterInput) {
   const res = await authSDK.register(input);
   if (res && res.user) {
     currentUser.set(res.user);
-    loadCheckIns();
-    loadPrayers();
+    void loadCheckIns();
+    void loadPrayers();
   }
   return res;
 }
@@ -544,7 +546,7 @@ export async function logoutUser() {
     currentUser.set(null);
     checkIns.set([]);
     // Drops any drafts the previous admin session had loaded.
-    loadPrayers();
+    void loadPrayers();
     navigate('home');
   }
 }

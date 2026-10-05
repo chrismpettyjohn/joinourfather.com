@@ -13,7 +13,7 @@ export class CheckInRepository extends BaseRepository<CheckInEntity> {
   async findForUser(userId: string): Promise<CheckInEntity[]> {
     return this.find({
       where: { userId },
-      relations: ['parish'],
+      relations: { parish: true },
       order: { visitedAt: 'DESC' },
     });
   }

@@ -22,6 +22,24 @@ these guidelines.
   `extends`, so it silently falls back to TC39 decorators and every Nest and
   TypeORM decorator breaks at runtime. `tsc` resolves both, which is what makes
   the failure so confusing.
+- **Reach for the Bun built-in before a dependency.** Passwords go through
+  `Bun.password` (`libs/database/src/password.ts`), `.env` is loaded by the
+  runtime, one-off Postgres work in scripts and test support uses `Bun.SQL`, and
+  scripts use `Bun.file`, `Bun.write`, `Bun.Glob`, `Bun.spawnSync` and
+  `Bun.which`. Do not add `bcrypt`, `dotenv` or a `child_process` wrapper back.
+  `pg` stays only because TypeORM's postgres driver requires it.
+- **`[run] bun = true` in `bunfig.toml`** runs every package script under Bun,
+  including CLIs with a node shebang. Nothing here needs Node installed.
+- **Shared dependency versions live in the root `workspaces.catalog`.** A package
+  that needs one of them declares `"catalog:"`, not a range of its own.
+- **TypeScript 7 (`tsc`, the native compiler) typechecks everything.** TypeScript
+  6 is installed only where a tool still needs the JavaScript compiler API:
+  `libs/config-eslint` for typescript-eslint and `apps/web` for svelte-check
+  (`--tsgo`, with TypeScript 7 aliased as `@typescript/native`).
+- **`verbatimModuleSyntax` is on.** A type-only import is written `import type`
+  or `import { type X }`. A class injected through a constructor is a value -
+  never mark it `type`, or `emitDecoratorMetadata` has nothing to emit and Nest
+  cannot resolve it.
 
 ## 1. Workspace Layout
 
@@ -186,7 +204,8 @@ scripts/*         one-off jobs (seeds, setup, db reset, run-chain)
 
 - **One root `eslint` invocation covers every TypeScript package.** Do not add a
   per-package `lint` script: a package that does not depend on `eslint` itself
-  resolves whatever `bunx` downloads, and the repo is pinned to 8.57.1.
+  resolves whatever `bunx` downloads. The config is flat (`eslint.config.js` at
+  the root, the rules in `libs/config-eslint`).
 - **`.prettierrc` is the only formatting config, and one prettier version serves
   the whole workspace** (pinned by `overrides` in the root package.json). Two
   separate things made `bun run format` and `bun run lint --fix` undo each other:

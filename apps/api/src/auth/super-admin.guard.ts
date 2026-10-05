@@ -1,7 +1,7 @@
 import { UserEntity } from '@ourfather/database';
 import {
-  CanActivate,
-  ExecutionContext,
+  type CanActivate,
+  type ExecutionContext,
   Injectable,
   ForbiddenException,
   UnauthorizedException,

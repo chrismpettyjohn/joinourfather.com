@@ -10,7 +10,7 @@
  * Destructive by design, and refuses to touch anything but a development
  * database. Re-seed afterwards with `bun run seed:prayers` and `bun run seed:saints`.
  */
-import { Client } from 'pg';
+import { SQL } from 'bun';
 
 const MAINTENANCE_DATABASE = 'postgres';
 
@@ -19,9 +19,9 @@ function required(name: string, fallback: string): string {
 }
 
 const config = {
-  host: required('DATABASE_HOST', 'localhost'),
+  hostname: required('DATABASE_HOST', 'localhost'),
   port: Number.parseInt(required('DATABASE_PORT', '5432'), 10),
-  user: required('DATABASE_USER', 'root'),
+  username: required('DATABASE_USER', 'root'),
   password: required('DATABASE_PASSWORD', 'password'),
   database: required('DATABASE_NAME', 'parish_haven'),
 };
@@ -33,29 +33,27 @@ if (process.env.NODE_ENV === 'production') {
 
 if (!process.argv.includes('--yes')) {
   console.error(
-    `This drops and recreates "${config.database}" on ${config.host}:${config.port}.\n` +
+    `This drops and recreates "${config.database}" on ${config.hostname}:${config.port}.\n` +
       'Every row in it is lost. Re-run with --yes to proceed.',
   );
   process.exit(1);
 }
 
-const client = new Client({ ...config, database: MAINTENANCE_DATABASE });
-
-await client.connect();
+// One connection: DROP and CREATE DATABASE cannot run inside a transaction.
+const sql = new SQL({ ...config, adapter: 'postgres', database: MAINTENANCE_DATABASE, max: 1 });
 
 console.log(`dropping ${config.database} ...`);
 
-await client.query(
-  'SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()',
-  [config.database],
-);
-await client.query(`DROP DATABASE IF EXISTS "${config.database}"`);
-await client.query(`CREATE DATABASE "${config.database}"`);
-await client.end();
+await sql`
+  SELECT pg_terminate_backend(pid) FROM pg_stat_activity
+   WHERE datname = ${config.database} AND pid <> pg_backend_pid()`;
+await sql.unsafe(`DROP DATABASE IF EXISTS "${config.database}"`);
+await sql.unsafe(`CREATE DATABASE "${config.database}"`);
+await sql.close();
 
 console.log(`recreated ${config.database}, applying migrations ...`);
 
-const { AppDataSource } = await import('../libs/database/src/data-source');
+const { AppDataSource } = await import('@ourfather/database/data-source');
 
 await AppDataSource.initialize();
 

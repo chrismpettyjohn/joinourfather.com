@@ -20,6 +20,10 @@ async function bootstrap(): Promise<void> {
     trustProxy: isProduction,
   });
 
+  // In the production image Bun is PID 1, which gets no default signal handling:
+  // without these hooks `docker stop` would wait out its timeout and SIGKILL.
+  app.enableShutdownHooks();
+
   await app.listen(env.PORT, '0.0.0.0');
 
   console.log(`api listening on http://0.0.0.0:${env.PORT}/api`);

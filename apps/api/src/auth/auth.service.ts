@@ -1,5 +1,5 @@
-import { UserRepository, UserEntity } from '@ourfather/database';
 import { Injectable, ConflictException, UnauthorizedException } from '@nestjs/common';
+import { UserEntity, hashPassword, UserRepository, passwordNeedsRehash } from '@ourfather/database';
 
 @Injectable()
 export class AuthService {
@@ -17,17 +17,17 @@ export class AuthService {
   async validateUser(email: string, password: string): Promise<UserEntity> {
     const user = await this.userRepository.findOne({
       where: { email },
-      select: [
-        'id',
-        'email',
-        'name',
-        'avatar',
-        'parishId',
-        'password',
-        'memberSince',
-        'createdAt',
-        'updatedAt',
-      ],
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        avatar: true,
+        parishId: true,
+        password: true,
+        memberSince: true,
+        createdAt: true,
+        updatedAt: true,
+      },
     });
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
@@ -35,6 +35,11 @@ export class AuthService {
     const valid = await user.validatePassword(password);
     if (!valid) {
       throw new UnauthorizedException('Invalid credentials');
+    }
+    // The one moment the plaintext is in hand: move a pre-argon2id hash forward.
+    if (user.password && passwordNeedsRehash(user.password)) {
+      user.password = await hashPassword(password);
+      await this.userRepository.update(user.id, { password: user.password });
     }
     return user;
   }

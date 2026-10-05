@@ -1,7 +1,6 @@
 import 'reflect-metadata';
-import * as fs from 'fs';
-import * as path from 'path';
 import { Module } from '@nestjs/common';
+import { join, resolve } from 'node:path';
 import { NestFactory } from '@nestjs/core';
 import { DatabaseModule, PrayerRepository } from '@ourfather/database';
 
@@ -32,7 +31,7 @@ function parsePrayerMarkdown(source: string, filename: string): ParsedPrayer {
     throw new Error(`${filename}: missing frontmatter block`);
   }
 
-  const [, frontmatter, body] = match;
+  const [, frontmatter = '', body = ''] = match;
   const fields: Record<string, string> = {};
 
   for (const rawLine of frontmatter.split(/\r?\n/)) {
@@ -50,15 +49,17 @@ function parsePrayerMarkdown(source: string, filename: string): ParsedPrayer {
     fields[key] = value;
   }
 
-  for (const required of ['slug', 'name']) {
-    if (!fields[required]) {
-      throw new Error(`${filename}: frontmatter is missing required field "${required}"`);
-    }
+  const { slug, name } = fields;
+
+  if (!slug || !name) {
+    throw new Error(
+      `${filename}: frontmatter is missing required field "${slug ? 'name' : 'slug'}"`,
+    );
   }
 
   return {
-    slug: fields.slug,
-    name: fields.name,
+    slug,
+    name,
     subtitle: fields.subtitle || '',
     icon: fields.icon || '🙏',
     category: fields.category || 'traditional',
@@ -75,27 +76,31 @@ async function bootstrap() {
 
   const prayerRepository = app.get(PrayerRepository);
 
-  const prayersDir = path.resolve(import.meta.dirname, '..', 'prayers');
+  const prayersDir = resolve(import.meta.dirname, '..', 'prayers');
+  let files: string[] = [];
 
-  if (!fs.existsSync(prayersDir)) {
-    console.error(`prayers/ directory not found at ${prayersDir}`);
+  try {
+    files = [...new Bun.Glob('*.md').scanSync({ cwd: prayersDir, onlyFiles: true })].sort();
+  } catch {
+    // The scan throws on a missing directory; that and an empty one both mean
+    // there is nothing to seed from.
+  }
+
+  if (files.length === 0) {
+    console.error(`no prayer markdown found in ${prayersDir}`);
     await app.close();
     process.exit(1);
   }
 
   console.log(`Reading prayer markdown from: ${prayersDir}`);
 
-  const files = fs
-    .readdirSync(prayersDir)
-    .filter((f) => f.endsWith('.md'))
-    .sort();
   console.log(`Found ${files.length} markdown files. Seeding database...`);
 
   let created = 0;
   let updated = 0;
 
   for (const file of files) {
-    const data = parsePrayerMarkdown(fs.readFileSync(path.join(prayersDir, file), 'utf8'), file);
+    const data = parsePrayerMarkdown(await Bun.file(join(prayersDir, file)).text(), file);
 
     const existing = await prayerRepository.findBySlug(data.slug);
     if (existing) {

@@ -1,4 +1,3 @@
-import { join, resolve } from 'node:path';
 /**
  * Refuses to package a browser bundle that points at a loopback address.
  *
@@ -14,7 +13,8 @@ import { join, resolve } from 'node:path';
  * Set ALLOW_LOOPBACK_API=1 to package a loopback build deliberately - the iOS
  * simulator does share the host's localhost.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const WEB_DIST = resolve(ROOT, '..', 'web', 'dist');
@@ -27,9 +27,7 @@ function bundleFiles(): string[] {
 
   if (!existsSync(assets)) return [];
 
-  return readdirSync(assets)
-    .filter((name) => name.endsWith('.js'))
-    .map((name) => join(assets, name));
+  return [...new Bun.Glob('*.js').scanSync({ cwd: assets, absolute: true, onlyFiles: true })];
 }
 
 const installedPlatforms = PLATFORMS.filter((name) => existsSync(join(ROOT, name)));
@@ -43,7 +41,7 @@ if (files.length === 0) {
 const found = new Set<string>();
 
 for (const file of files) {
-  for (const match of readFileSync(file, 'utf8').matchAll(LOOPBACK)) {
+  for (const match of (await Bun.file(file).text()).matchAll(LOOPBACK)) {
     found.add(match[0]);
   }
 }

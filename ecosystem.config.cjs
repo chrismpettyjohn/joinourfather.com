@@ -74,9 +74,14 @@ const services = [
   {
     name: 'ourfather-web',
     cwd: join(root, 'apps', 'web'),
-    script: join(root, 'apps', 'web', 'node_modules', '.bin', 'vite'),
-    args: ['--host', '127.0.0.1'],
-    interpreter: 'node',
+    script: bun,
+    args: [
+      '--bun',
+      join(root, 'apps', 'web', 'node_modules', '.bin', 'vite'),
+      '--host',
+      '127.0.0.1',
+    ],
+    interpreter: 'none',
   },
 ];
 

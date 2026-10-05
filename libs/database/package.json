@@ -23,22 +23,19 @@
     "migrate:generate": "bun ./scripts/generate-migration.ts"
   },
   "dependencies": {
-    "@nestjs/common": "^11.0.1",
-    "@nestjs/core": "^11.0.1",
-    "@nestjs/typeorm": "^11.0.0",
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
+    "@nestjs/typeorm": "catalog:",
     "@ourfather/service-kit": "workspace:*",
     "@ourfather/types": "workspace:*",
-    "bcrypt": "^5.1.1",
-    "pg": "^8.13.3",
-    "reflect-metadata": "^0.2.2",
-    "typeorm": "^0.3.20"
+    "pg": "catalog:",
+    "reflect-metadata": "catalog:",
+    "typeorm": "catalog:"
   },
   "devDependencies": {
     "@ourfather/config-typescript": "workspace:*",
-    "@types/bcrypt": "^5.0.2",
-    "@types/bun": "^1.2.0",
-    "@types/node": "^24.0.0",
-    "@types/pg": "^8.11.10",
-    "typescript": "^5.9.3"
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
   }
 }

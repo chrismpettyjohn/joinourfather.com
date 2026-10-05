@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dir, '..');
@@ -28,9 +27,9 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-function readPackageJson(path: string): PackageJson {
+async function readPackageJson(path: string): Promise<PackageJson> {
   try {
-    return JSON.parse(readFileSync(path, 'utf8')) as PackageJson;
+    return (await Bun.file(path).json()) as PackageJson;
   } catch (error) {
     return fail(`could not read ${path}: ${(error as Error).message}`);
   }
@@ -73,7 +72,7 @@ function workspaceDeps(pkg: PackageJson): readonly string[] {
   ].sort();
 }
 
-function discoverPackages(globs: readonly string[]): readonly WorkspacePackage[] {
+async function discoverPackages(globs: readonly string[]): Promise<readonly WorkspacePackage[]> {
   const byName = new Map<string, WorkspacePackage>();
   const dirs = new Set<string>();
 
@@ -86,7 +85,7 @@ function discoverPackages(globs: readonly string[]): readonly WorkspacePackage[]
   }
 
   for (const dir of [...dirs].sort()) {
-    const pkg = readPackageJson(resolve(ROOT, dir, 'package.json'));
+    const pkg = await readPackageJson(resolve(ROOT, dir, 'package.json'));
     const name = pkg.name;
 
     if (!name) {
@@ -265,8 +264,8 @@ async function runChain(script: string, runnable: readonly WorkspacePackage[]): 
 
 async function main(): Promise<void> {
   const { script, listOnly } = parseArgs(process.argv.slice(2));
-  const root = readPackageJson(resolve(ROOT, 'package.json'));
-  const packages = discoverPackages(workspaceGlobs(root));
+  const root = await readPackageJson(resolve(ROOT, 'package.json'));
+  const packages = await discoverPackages(workspaceGlobs(root));
   const ordered = topoSort(packages);
   const runnable = ordered.filter((pkg) => script in pkg.scripts);
 

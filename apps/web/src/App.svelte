@@ -114,7 +114,7 @@
         <PagePray />
       {:else if $currentPage === 'give' && $featureFlags['enable-give']}
         <PageGive />
-      {:else if $currentPage === 'settings'}
+      {:else if $currentPage === 'settings' && !$isGuest}
         <PageYou />
       {:else if $isGuest}
         <PageExplore />

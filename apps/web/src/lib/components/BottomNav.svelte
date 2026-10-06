@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { currentPage, navigate, featureFlags, isGuest } from '../stores';
+  import { currentPage, navigate, featureFlags, isGuest, showDetail } from '../stores';
   import type { PageId } from '../types';
-  import { House, Compass, BookHeart, HandHeart, User } from 'lucide-svelte';
+  import { House, Compass, BookHeart, HandHeart, User, KeyRound } from 'lucide-svelte';
   import type { FeatureFlagName } from '@ourfather/types';
 
   // `guestHidden` tabs are removed from the nav for unauthenticated visitors.
@@ -9,8 +9,8 @@
     { id: 'home', label: 'Home', icon: House, guestHidden: true },
     { id: 'explore', label: 'Explore', icon: Compass, flag: 'enable-explore' },
     { id: 'pray', label: 'Pray', icon: BookHeart, flag: 'enable-pray' },
-    { id: 'give', label: 'Give', icon: HandHeart, flag: 'enable-give' },
-    { id: 'settings', label: 'You', icon: User },
+    { id: 'give', label: 'Give', icon: HandHeart, flag: 'enable-give', guestHidden: true },
+    { id: 'settings', label: 'You', icon: User, guestHidden: true },
   ];
 
   function go(page: PageId) {
@@ -27,6 +27,13 @@
       </button>
     {/if}
   {/each}
+  <!-- Guests get a Sign In entry in place of the You tab. -->
+  {#if $isGuest}
+    <button class="nav-item" onclick={() => showDetail('auth')}>
+      <span class="nav-icon"><KeyRound size={22} /></span>
+      <span class="nav-label">Sign In</span>
+    </button>
+  {/if}
 </nav>
 
 <style>

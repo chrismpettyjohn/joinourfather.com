@@ -202,8 +202,8 @@ export function hideModal(id: string) {
 }
 
 export function navigate(page: PageId) {
-  // Home is hidden for guests; redirect any attempt there to Explore.
-  if (page === 'home' && get(isGuest)) {
+  // Home, Give and You are hidden for guests; redirect to Explore.
+  if ((page === 'home' || page === 'give' || page === 'settings') && get(isGuest)) {
     page = 'explore';
   }
   const cur = get(currentPage);
@@ -318,8 +318,11 @@ export function parseHash(path?: string) {
   const pages: PageId[] = ['home', 'explore', 'pray', 'give', 'settings'];
 
   if (pages.includes(h as PageId)) {
-    // Guests never see Home — send them to Explore instead.
-    const page = guest && h === 'home' ? ('explore' as PageId) : (h as PageId);
+    // Guests never see Home, Give or You — send them to Explore instead.
+    const page =
+      guest && (h === 'home' || h === 'give' || h === 'settings')
+        ? ('explore' as PageId)
+        : (h as PageId);
     currentPage.set(page);
     activeDetail.set(null);
     activeModal.set(null);
@@ -332,6 +335,13 @@ export function parseHash(path?: string) {
   // /settings/{sub} — settings sub-pages (notifications, theme, language, about)
   const settingsMatch = h.match(/^settings\/([^/]+)$/);
   if (settingsMatch) {
+    // You is hidden for guests; settings sub-pages are off-limits too.
+    if (guest) {
+      currentPage.set('explore');
+      activeDetail.set(null);
+      activeModal.set(null);
+      return;
+    }
     currentPage.set('settings');
     activeDetail.set('settings-' + settingsMatch[1]);
     activeModal.set(null);

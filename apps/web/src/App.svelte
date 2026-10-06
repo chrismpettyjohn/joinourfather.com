@@ -30,7 +30,7 @@
   import ParishPicker from './lib/modals/ParishPicker.svelte';
   import GiveConfirm from './lib/modals/GiveConfirm.svelte';
   import LoginGuard from './lib/components/LoginGuard.svelte';
-  import { activeDetail, activeModal, selectedParish, parishWebsiteId, navigate, parseHash, currentPage, currentUser, authInitialized, checkAuthState, featureFlags } from './lib/stores';
+  import { activeDetail, activeModal, selectedParish, parishWebsiteId, navigate, parseHash, currentPage, authInitialized, checkAuthState, featureFlags } from './lib/stores';
   import { onMount } from 'svelte';
 
   function updateAppMode() {
@@ -75,8 +75,6 @@
     <div class="app-loading-title">Our Father</div>
     <div class="loading-spinner"></div>
   </div>
-{:else if !$currentUser}
-  <LoginGuard />
 {:else}
   <div class="page-scroll" id="page-scroll">
     {#if $parishWebsiteId}
@@ -127,6 +125,9 @@
   {#if !$parishWebsiteId}
     <BottomNav />
   {/if}
+
+  <!-- Optional sign-in overlay (guests can open it from the You page) -->
+  <LoginGuard />
 
   <!-- Modals -->
   <ParishPicker />

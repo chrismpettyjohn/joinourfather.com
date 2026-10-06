@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { loginUser, registerUser } from '../stores';
+  import { loginUser, registerUser, activeDetail, hideDetail } from '../stores';
   import { API_URL } from '../config';
 
   let mode: 'login' | 'register' = 'login';
@@ -30,6 +30,8 @@
       } else {
         await registerUser({ email, password, name });
       }
+      // Signed in successfully — dismiss the overlay back to the app.
+      continueAsGuest();
     } catch (err: any) {
       console.error(err);
       error = err.message || 'An unexpected error occurred. Please try again.';
@@ -43,10 +45,16 @@
     error = '';
   }
 
+  function continueAsGuest() {
+    hideDetail('auth');
+  }
+
   const googleAuthUrl = API_URL + '/auth/google';
 </script>
 
+{#if $activeDetail === 'auth'}
 <div class="auth-container">
+  <button type="button" class="auth-close" aria-label="Close" onclick={continueAsGuest}>←</button>
   <div class="auth-card">
     <div class="auth-header">
       <div class="auth-logo">⛪</div>
@@ -144,12 +152,20 @@
         </svg>
         {mode === 'login' ? 'Sign In with Google' : 'Sign Up with Google'}
       </a>
+
+      <button type="button" class="auth-guest-link" onclick={continueAsGuest} disabled={loading}>
+        Continue as guest
+      </button>
     </form>
   </div>
 </div>
+{/if}
 
 <style>
   .auth-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 600;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -158,6 +174,44 @@
     background: var(--bg-warm);
     transition: background 0.3s;
     width: 100%;
+    overflow-y: auto;
+  }
+
+  .auth-close {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: none;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  .auth-guest-link {
+    margin-top: 4px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .auth-guest-link:hover:not(:disabled) {
+    color: var(--text);
+  }
+  .auth-guest-link:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   .auth-card {

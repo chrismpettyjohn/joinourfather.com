@@ -15,8 +15,8 @@
     <div style="width: 56px; height: 56px; background: rgba(255,255,255,0.2); border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 2px solid rgba(255,255,255,0.3); font-weight: 600; color: white;">
       {$currentUser?.name ? $currentUser.name.charAt(0).toUpperCase() : '👤'}
     </div>
-    <div style="font-weight: 700; font-size: 20px; color: white;">{$currentUser?.name || 'Sarah Martinez'}</div>
-    <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px;">{$currentUser?.email || 'Guest user'}</div>
+    <div style="font-weight: 700; font-size: 20px; color: white;">{$currentUser?.name || 'Guest'}</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px;">{$currentUser?.email || 'Sign in to save your progress'}</div>
   </div>
 </div>
 
@@ -104,11 +104,19 @@
       <div class="settings-row-label">About</div>
       <span class="settings-row-arrow">›</span>
     </button>
-    <button type="button" class="settings-row pressable" onclick={logoutUser}>
-      <span class="settings-row-icon">🚪</span>
-      <div class="settings-row-label" style="font-weight: 600; color: var(--error);">Sign Out</div>
-      <span class="settings-row-arrow" style="color: var(--error);">›</span>
-    </button>
+    {#if $currentUser}
+      <button type="button" class="settings-row pressable" onclick={logoutUser}>
+        <span class="settings-row-icon">🚪</span>
+        <div class="settings-row-label" style="font-weight: 600; color: var(--error);">Sign Out</div>
+        <span class="settings-row-arrow" style="color: var(--error);">›</span>
+      </button>
+    {:else}
+      <button type="button" class="settings-row pressable" onclick={() => showDetail('auth')}>
+        <span class="settings-row-icon">🔑</span>
+        <div class="settings-row-label" style="font-weight: 600; color: var(--primary);">Sign In / Create Account</div>
+        <span class="settings-row-arrow">›</span>
+      </button>
+    {/if}
   </div>
 </div>
 

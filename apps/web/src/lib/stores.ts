@@ -65,6 +65,40 @@ const getInitialFlags = () => {
 
 export const featureFlags = writable<Record<FeatureFlagName, boolean>>(getInitialFlags());
 
+/**
+ * The visitor's last known location, shared across the map views so we ask the
+ * browser for permission once and reuse the answer. `null` means we haven't
+ * resolved a position yet (either not asked, denied, or still pending).
+ */
+export const userLocation = writable<{ lat: number; lng: number; accuracy: number } | null>(null);
+
+let locationRequested = false;
+
+/**
+ * Ask the browser for the visitor's location and publish it to `userLocation`.
+ * Safe to call repeatedly — the actual geolocation prompt only fires once per
+ * session. Pass `force` to re-query (e.g. a "locate me" button tap).
+ */
+export function requestLocation(force = false): void {
+  if (!('geolocation' in navigator)) return;
+  if (locationRequested && !force) return;
+  locationRequested = true;
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      userLocation.set({
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+        accuracy: pos.coords.accuracy,
+      });
+    },
+    () => {
+      // Denied or unavailable — leave `userLocation` as-is so the map falls
+      // back to centering on the nearby parishes.
+    },
+    { timeout: 8000, enableHighAccuracy: true, maximumAge: 60000 },
+  );
+}
+
 export const currentPage = writable<PageId>('home');
 export const pageHistory = writable<PageId[]>([]);
 export const selectedParish = writable<string>('st-marys');

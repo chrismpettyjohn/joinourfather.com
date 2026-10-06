@@ -13,6 +13,9 @@ export const PARISHES: Record<string, Parish> = {
     served: '3.4K',
     about:
       'A welcoming parish in the heart of downtown, serving the community since 1852. Known for beautiful liturgy and active social justice ministry.',
+    latitude: 41.6764,
+    longitude: -86.252,
+    address: '123 N Main St, South Bend, IN',
     tags: [
       '♿ Accessible',
       "🧒 Children's Liturgy",
@@ -34,6 +37,9 @@ export const PARISHES: Record<string, Parish> = {
     served: '1.8K',
     about:
       'A peaceful chapel on the east side with a strong community focus and vibrant youth ministry.',
+    latitude: 41.688,
+    longitude: -86.23,
+    address: '456 E Jefferson Blvd, South Bend, IN',
     tags: ['🧒 Youth Group', '🕊️ Confession', '🍽️ Food Pantry'],
   },
   cathedral: {
@@ -48,6 +54,9 @@ export const PARISHES: Record<string, Parish> = {
     served: '6.2K',
     about:
       'The mother church of the diocese, known for magnificent architecture, weekly organ recitals, and a thriving RCIA program.',
+    latitude: 41.67,
+    longitude: -86.269,
+    address: '789 W Washington St, South Bend, IN',
     tags: ['♿ Accessible', '🎵 Choir', '🕊️ Confession', '🛐 Adoration', '🎶 Organ'],
   },
 };

@@ -30,7 +30,7 @@
   import ParishPicker from './lib/modals/ParishPicker.svelte';
   import GiveConfirm from './lib/modals/GiveConfirm.svelte';
   import LoginGuard from './lib/components/LoginGuard.svelte';
-  import { activeDetail, activeModal, selectedParish, parishWebsiteId, navigate, parseHash, currentPage, authInitialized, checkAuthState, featureFlags, isGuest } from './lib/stores';
+  import { activeDetail, activeModal, selectedParish, parishWebsiteId, navigate, parseHash, currentPage, authInitialized, checkAuthState, featureFlags, isGuest, requestLocation } from './lib/stores';
   import { onMount } from 'svelte';
 
   function updateAppMode() {
@@ -53,19 +53,9 @@
     parseHash();
     window.addEventListener('popstate', () => parseHash());
     updateAppMode();
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition((pos) => {
-        const lat = pos.coords.latitude;
-        const lon = pos.coords.longitude;
-        const maxDistMi = 2.1;
-        const zoom = maxDistMi / 69;
-        const src = `https://www.openstreetmap.org/export/embed.html?bbox=${lon-zoom},${lat-zoom},${lon+zoom},${lat+zoom}&layer=mapnik`;
-        const frame = document.getElementById('map-frame') as HTMLIFrameElement | null;
-        if (frame) frame.src = src;
-        const frame2 = document.getElementById('map-frame-explore') as HTMLIFrameElement | null;
-        if (frame2) frame2.src = src;
-      }, () => {}, { timeout: 5000, enableHighAccuracy: false });
-    }
+    // Resolve the visitor's location up front so the map views can center on
+    // them the moment they open. The prompt only fires once per session.
+    requestLocation();
   });
 </script>
 

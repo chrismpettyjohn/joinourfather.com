@@ -10,6 +10,24 @@ export interface Parish {
   served: string;
   about: string;
   tags: string[];
+  latitude?: number;
+  longitude?: number;
+  address?: string;
+}
+
+/** The minimal parish shape the map component needs to plot a marker. */
+export interface MapParish {
+  id: string;
+  name: string;
+  avatar?: string;
+  gradient?: string;
+  latitude?: number;
+  longitude?: number;
+  distance?: string;
+  about?: string;
+  label?: string;
+  tags?: string[];
+  address?: string;
 }
 
 export interface Post {

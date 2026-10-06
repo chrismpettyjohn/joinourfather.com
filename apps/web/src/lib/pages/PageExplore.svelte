@@ -1,9 +1,28 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { showDetail, selectParish, parishSDK } from '../stores';
+  import { showDetail, selectParish, parishSDK, requestLocation } from '../stores';
   import { dragScroll } from '../actions';
   import { PARISHES } from '../data';
+  import ParishMap from '../components/ParishMap.svelte';
+  import ServiceIcon from '../components/ServiceIcon.svelte';
+  import type { MapParish } from '../types';
   import type { ParishWire } from '@ourfather/types';
+
+  // Parishes plotted on the Explore preview map. Falls back to the local demo
+  // data when the API has nothing with coordinates yet.
+  $: mapParishes = (parishes.length ? parishes : (Object.values(PARISHES) as unknown as ParishWire[]))
+    .filter((p) => p.latitude != null && p.longitude != null)
+    .map(
+      (p): MapParish => ({
+        id: p.id,
+        name: p.name,
+        avatar: p.avatar,
+        gradient: p.gradient,
+        latitude: p.latitude,
+        longitude: p.longitude,
+        distance: p.distance,
+      }),
+    );
 
   let selectedTags: string[] = [];
   let parishes: ParishWire[] = [];
@@ -46,6 +65,9 @@
 
   onMount(() => {
     loadParishes();
+    // Ask once for location so both the preview and full map can center on the
+    // visitor as soon as Explore opens.
+    requestLocation();
   });
 </script>
 
@@ -58,20 +80,27 @@
 
 <!-- Filter chips -->
 <div class="filter-chips" use:dragScroll>
-  <button type="button" class="chip {selectedTags.includes('Mass') ? 'chip-gold' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Mass')}>✝️ Mass</button>
-  <button type="button" class="chip {selectedTags.includes('Confession') ? 'chip-purple' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Confession')}>🕊️ Confession</button>
-  <button type="button" class="chip {selectedTags.includes('Adoration') ? 'chip-primary' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Adoration')}>🛐 Adoration</button>
+  <button type="button" class="chip {selectedTags.includes('Mass') ? 'chip-gold' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Mass')}><ServiceIcon name="Mass" size={14} />Mass</button>
+  <button type="button" class="chip {selectedTags.includes('Confession') ? 'chip-purple' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Confession')}><ServiceIcon name="Confession" size={14} />Confession</button>
+  <button type="button" class="chip {selectedTags.includes('Adoration') ? 'chip-primary' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Adoration')}><ServiceIcon name="Adoration" size={14} />Adoration</button>
   <button type="button" class="chip {selectedTags.includes('Accessible') ? 'chip-gold' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Accessible')}>♿ Accessible</button>
   <button type="button" class="chip {selectedTags.includes('Children\'s Liturgy') ? 'chip-purple' : 'chip-gray'} pressable-inline" onclick={() => toggleTag('Children\'s Liturgy')}>🧒 Cry Room</button>
   <button type="button" class="chip chip-gray pressable-inline" onclick={() => { showDetail('curious'); }}>❓ Curious?</button>
 </div>
 
-<button type="button" class="map-area pressable" aria-label="Open the map" onclick={() => showDetail('map')} style="position: relative; overflow: hidden; cursor: pointer;">
-  <iframe id="map-frame-explore" src="https://www.openstreetmap.org/export/embed.html?bbox=-86.28,41.66,-86.22,41.70&amp;layer=mapnik" style="width:100%; height:100%; border:0; position:absolute; top:0; left:0; pointer-events: none;" loading="lazy" title="Map"></iframe>
-  <div class="map-user" style="top: 42%; left: 45%; transform: translate(-50%, -50%);"></div>
-  <span class="map-locate" style="z-index: 2;">🔍</span>
-  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 65%, rgba(0,0,0,0.06)); pointer-events: none;"></div>
-</button>
+<div class="map-preview">
+  <div class="map-preview-map">
+    <ParishMap parishes={mapParishes} interactive={false} autoLocate={true} showLocateButton={false} />
+  </div>
+  <button type="button" class="map-preview-hit pressable" aria-label="Open the full map" onclick={() => showDetail('map')}>
+    <span class="map-preview-pill">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="margin-right:6px;">
+        <path d="M9 20l-5.5 2V6L9 4m0 16l6-2m-6 2V4m6 14l5.5 2V4l-5.5-2m0 16V2m0 0L9 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Open map
+    </span>
+  </button>
+</div>
 
 <!-- Nearby section -->
 <div style="padding: 0 16px;">

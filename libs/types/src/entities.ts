@@ -81,15 +81,6 @@ export interface Session {
 export type PageId = 'home' | 'explore' | 'pray' | 'give' | 'you';
 export type ScheduleView = 'daily' | 'weekly' | 'monthly';
 
-export interface CheckIn {
-  id: string;
-  userId: string;
-  parishId: string;
-  visitedAt: string;
-  notes: string;
-  createdAt: string;
-}
-
 export interface Saint {
   id: string;
   name: string;

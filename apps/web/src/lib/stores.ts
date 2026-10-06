@@ -4,14 +4,12 @@ import {
   DonationSDK,
   FeatureFlagsSDK,
   ParishSDK,
-  CheckInSDK,
   SaintSDK,
   PrayerSDK,
 } from '@ourfather/sdk';
 import {
   type FeatureFlagName,
   getAllFeatureFlags,
-  type CheckInWire,
   type SaintWire,
   type PrayerWire,
   type CreatePrayerInput,
@@ -34,7 +32,6 @@ export const authSDK = new AuthSDK(API_URL);
 export const donationSDK = new DonationSDK(API_URL);
 export const featureFlagsSDK = new FeatureFlagsSDK(API_URL);
 export const parishSDK = new ParishSDK(API_URL);
-export const checkInSDK = new CheckInSDK(API_URL);
 export const saintSDK = new SaintSDK(API_URL);
 export const prayerSDK = new PrayerSDK(API_URL);
 /** Exactly what `/auth/me` returns - see AuthWire in @ourfather/types. */
@@ -42,7 +39,6 @@ export type CurrentUser = AuthWire['user'];
 
 export const currentUser = writable<CurrentUser>(null);
 export const authInitialized = writable<boolean>(false);
-export const checkIns = writable<CheckInWire[]>([]);
 export const todaySaint = writable<SaintWire | null>(null);
 export const selectedSaint = writable<SaintWire | null>(null);
 export const prayers = writable<PrayerWire[]>([]);
@@ -418,27 +414,6 @@ export function setFeatureFlagOverride(flag: FeatureFlagName, val: boolean | nul
   featureFlags.set(getAllFeatureFlags(document.cookie));
 }
 
-export async function loadCheckIns() {
-  try {
-    const data = await checkInSDK.listMyCheckIns();
-    checkIns.set(data || []);
-  } catch (err) {
-    console.error('Failed to load check-ins', err);
-  }
-}
-
-export async function checkInParish(parishId: string, notes: string) {
-  try {
-    const newCheckIn = await checkInSDK.checkIn({ parishId, notes });
-    checkIns.update((list) => [newCheckIn, ...list]);
-    return newCheckIn;
-  } catch (err) {
-    console.error('Failed to record check-in', err);
-    alert('Failed to record check-in: ' + describe(err));
-    throw err;
-  }
-}
-
 export async function loadPrayers() {
   prayersLoading.set(true);
   try {
@@ -498,7 +473,6 @@ export async function checkAuthState() {
       authSDK.me().then((res) => {
         if (res && res.user) {
           currentUser.set(res.user);
-          void loadCheckIns();
         } else {
           currentUser.set(null);
         }
@@ -520,7 +494,6 @@ export async function loginUser(input: LoginInput) {
   const res = await authSDK.login(input);
   if (res && res.user) {
     currentUser.set(res.user);
-    void loadCheckIns();
     // Re-fetch so a global admin picks up drafts straight after signing in.
     void loadPrayers();
   }
@@ -531,7 +504,6 @@ export async function registerUser(input: RegisterInput) {
   const res = await authSDK.register(input);
   if (res && res.user) {
     currentUser.set(res.user);
-    void loadCheckIns();
     void loadPrayers();
   }
   return res;
@@ -544,7 +516,6 @@ export async function logoutUser() {
     console.error('Logout error:', err);
   } finally {
     currentUser.set(null);
-    checkIns.set([]);
     // Drops any drafts the previous admin session had loaded.
     void loadPrayers();
     navigate('home');

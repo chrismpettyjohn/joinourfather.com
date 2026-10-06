@@ -5,7 +5,6 @@ import { SaintEntity } from './entities/saint.entity';
 import { ParishEntity } from './entities/parish.entity';
 import { PrayerEntity } from './entities/prayer.entity';
 import { CommentEntity } from './entities/comment.entity';
-import { CheckInEntity } from './entities/check-in.entity';
 import { DonationEntity } from './entities/donation.entity';
 import { LikeRepository } from './repositories/like.repository';
 import { PostRepository } from './repositories/post.repository';
@@ -14,7 +13,6 @@ import { SaintRepository } from './repositories/saint.repository';
 import { ParishRepository } from './repositories/parish.repository';
 import { PrayerRepository } from './repositories/prayer.repository';
 import { CommentRepository } from './repositories/comment.repository';
-import { CheckInRepository } from './repositories/check-in.repository';
 import { DonationRepository } from './repositories/donation.repository';
 
 /**
@@ -32,7 +30,6 @@ export const ENTITIES = [
   CommentEntity,
   LikeEntity,
   DonationEntity,
-  CheckInEntity,
   SaintEntity,
   PrayerEntity,
 ] as const;
@@ -44,7 +41,6 @@ export const REPOSITORIES = [
   CommentRepository,
   LikeRepository,
   DonationRepository,
-  CheckInRepository,
   SaintRepository,
   PrayerRepository,
 ] as const;

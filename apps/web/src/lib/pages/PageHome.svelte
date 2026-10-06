@@ -267,20 +267,6 @@
     </div>
   </button>
 
-  <!-- Pilgrimage Passport progress summary -->
-  <div style="padding: 8px 16px 4px;">
-    <div class="section-title" style="margin-bottom: 0; padding: 0;">My Pilgrimage Progress</div>
-  </div>
-  <button type="button" class="card card-padded pressable" style="margin: 0 16px 24px; cursor: pointer; background: var(--bg-warm);" onclick={() => navigate('settings')}>
-    <div style="display: flex; align-items: center; gap: 14px;">
-      <div style="width: 44px; height: 44px; background: var(--bg-warm); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">🗺️</div>
-      <div style="flex: 1;">
-        <div style="font-size: 14px; font-weight: 700; color: var(--text);">Collect stamp badges</div>
-        <div style="font-size: 12px; color: var(--text-secondary);">Check in at parishes to build your personal passport.</div>
-      </div>
-      <span style="font-size: 16px; color: var(--text-light);">›</span>
-    </div>
-  </button>
   <div style="height: 24px;"></div>
 {/if}
 </div>

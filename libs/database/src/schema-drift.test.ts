@@ -7,7 +7,7 @@ import { createThrowawayDatabase, type ThrowawayDatabase } from '../test-support
 /**
  * The migrations and the entities have to describe the same schema.
  *
- * They did not: `saints` and `check_ins` were entities with no migration, and the
+ * They did not: `saints` was an entity with no migration, and the
  * initial migration called uuid_generate_v4() without installing uuid-ossp. Both
  * were invisible because the suites ran on sqlite with `synchronize: true`, which
  * builds the schema from the entities and never touches a migration.

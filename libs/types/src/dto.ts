@@ -179,24 +179,6 @@ export class StripeOnboardResponseWire {
   url!: string;
 }
 
-// ===== Check Ins =====
-export class CreateCheckInInput {
-  parishId!: string;
-  notes!: string;
-}
-
-export class CheckInWire {
-  id!: string;
-  userId!: string;
-  parishId!: string;
-  notes!: string;
-  visitedAt!: string;
-  createdAt!: string;
-  parishName?: string;
-  parishGradient?: string;
-  parishAvatar?: string;
-}
-
 // ===== Prayers =====
 export class CreatePrayerInput {
   slug!: string;

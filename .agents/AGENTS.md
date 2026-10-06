@@ -86,7 +86,7 @@ scripts/*         one-off jobs (seeds, setup, db reset, run-chain)
   divergence is only found in production.
 - **The entity list lives once**, in `libs/database/src/entities.const.ts`.
   `DatabaseModule`, `AppDataSource` and the tests all read it. Three hand-kept
-  copies is how `saints` and `check_ins` ended up as entities with no migration.
+  copies is how `saints` ended up as an entity with no migration.
 - **`libs/database/src/schema-drift.test.ts` must stay green.** It builds a
   database from the migrations alone and asserts TypeORM has no DDL left to run.
   An entity change without a migration fails there.

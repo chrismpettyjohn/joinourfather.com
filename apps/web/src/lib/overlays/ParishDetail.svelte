@@ -1,29 +1,7 @@
 <script lang="ts">
-  import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, setParishTab, parishTab, selectedParish, openParishWebsite, checkIns, checkInParish } from '../stores';
+  import { activeDetail, hideDetail, showDetail, navigate, showModal, hideModal, showPostDetail, showLikedBy, showProfile, sharePost, openParishPicker, setParishTab, parishTab, selectedParish, openParishWebsite } from '../stores';
 
   let expandedClergy: string | null = 'james';
-  let checkInNotes = '';
-  let checkingIn = false;
-  let checkInSuccess = false;
-
-  async function handleCheckIn() {
-    if (checkingIn) return;
-    checkingIn = true;
-    try {
-      await checkInParish($selectedParish, checkInNotes);
-      checkInNotes = '';
-      checkInSuccess = true;
-      setTimeout(() => {
-        checkInSuccess = false;
-      }, 3000);
-    } catch (err) {
-      // handled in store
-    } finally {
-      checkingIn = false;
-    }
-  }
-
-  $: parishCheckIns = $checkIns.filter(c => c.parishId === $selectedParish);
 
   function toggleClergy(name: string) {
     expandedClergy = expandedClergy === name ? null : name;
@@ -33,7 +11,7 @@
     const tabs = document.querySelectorAll('#detail-parish .parish-tab-fb');
     tabs.forEach(function(t) { t.classList.remove('active'); (t as HTMLElement).style.color = 'var(--text-light)'; (t as HTMLElement).style.borderBottomColor = 'transparent'; });
     document.querySelectorAll('.parish-tab-content').forEach(function(c) { (c as HTMLElement).classList.remove('active'); });
-    const tabIndex = tabName === 'schedule' ? 0 : tabName === 'passport' ? 1 : tabName === 'media' ? 2 : 3;
+    const tabIndex = tabName === 'schedule' ? 0 : tabName === 'media' ? 1 : 2;
     if (tabs[tabIndex]) { tabs[tabIndex].classList.add('active'); (tabs[tabIndex] as HTMLElement).style.color = 'var(--primary)'; (tabs[tabIndex] as HTMLElement).style.borderBottomColor = 'var(--primary)'; }
     const contentEl = document.getElementById('parish-tab-' + tabName);
     if (contentEl) contentEl.classList.add('active');
@@ -151,7 +129,6 @@
 <!-- Tabs -->
 <div style="display: flex; border-bottom: 2px solid var(--border); margin: 0;">
   <button type="button" class="parish-tab-fb active pressable-tight" onclick={() => showParishTab('schedule')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Schedule</button>
-  <button type="button" class="parish-tab-fb pressable-tight" onclick={() => showParishTab('passport')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Passport</button>
   <button type="button" class="parish-tab-fb pressable-tight" onclick={() => showParishTab('media')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>Media</button>
   <button type="button" class="parish-tab-fb pressable-tight" onclick={() => showParishTab('about')} style="flex: 1; text-align: center; padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s;" onmouseenter={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text)' }} onmouseleave={(e) => { if(!(e.target as HTMLElement).classList.contains('active'))(e.target as HTMLElement).style.color='var(--text-light)' }}>About</button>
 </div>
@@ -333,71 +310,6 @@
       <button class="btn btn-outline btn-block" onclick={() => navigate('give')} style="border-color: var(--accent-gold); color: var(--accent-gold); font-size: 13px; padding: 10px; min-height: 44px;">✦ Give to St. Mary's</button>
     </div>
 
-  </div>
-</div>
-
-<!-- Passport tab -->
-<div class="parish-tab-content" id="parish-tab-passport">
-  <div style="padding: 16px;">
-    <!-- Record Visit card -->
-    <div class="card card-padded" style="margin-bottom: 16px; background: var(--warning-light);">
-      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-        <span style="font-size: 24px;">📍</span>
-        <div>
-          <div style="font-size: 15px; font-weight: 700; color: var(--primary);">Pilgrimage Check-In</div>
-          <div style="font-size: 12px; color: var(--text-secondary);">Record your visit and save a private prayer reflection.</div>
-        </div>
-      </div>
-
-      {#if checkInSuccess}
-        <div style="background: rgba(5,150,105,0.1); border: 1px solid var(--success); color: var(--success); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600; margin-bottom: 12px; animation: bounce 0.3s;">
-          ✓ Visit successfully recorded in your passport!
-        </div>
-      {/if}
-
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <textarea
-          bind:value={checkInNotes}
-          placeholder="Write your private journal notes here (e.g., homily thoughts, prayer intentions)..."
-          rows="3"
-          style="width: 100%; border: 1px solid var(--border); border-radius: var(--radius-xs); padding: 10px; font-family: inherit; font-size: 13px; resize: none; outline: none; background: var(--bg); color: var(--text);"
-        ></textarea>
-        <button
-          class="btn btn-gold btn-block"
-          style="min-height: 40px; font-size: 13px;"
-          onclick={handleCheckIn}
-          disabled={checkingIn}
-        >
-          {checkingIn ? 'Recording...' : '✦ Record Visit'}
-        </button>
-      </div>
-    </div>
-
-    <!-- Timeline of previous check-ins -->
-    <div style="font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 12px;">My Visit History ({parishCheckIns.length})</div>
-    {#if parishCheckIns.length === 0}
-      <div class="card card-padded" style="text-align: center; color: var(--text-light); font-size: 13px; padding: 30px 10px;">
-        No previous visits logged for this parish yet. Your spiritual logs are private to you.
-      </div>
-    {:else}
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        {#each parishCheckIns as checkIn}
-          <div class="card card-padded" style="border-left: 4px solid var(--accent-gold); margin-bottom: 4px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <span style="font-size: 12px; font-weight: 700; color: var(--primary);">Checked In</span>
-              <span style="font-size: 11px; color: var(--text-light);">{new Date(checkIn.visitedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-            </div>
-            {#if checkIn.notes}
-              <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; font-style: italic; white-space: pre-wrap; margin: 0;">
-                "{checkIn.notes}"
-              </p>
-            {:else}
-              <span style="font-size: 12px; color: var(--text-light); font-style: italic;">No reflection notes saved.</span>
-            {/if}
-          </div>
-        {/each}
-      </div>
-    {/if}
   </div>
 </div>
 

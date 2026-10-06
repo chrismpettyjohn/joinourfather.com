@@ -8,7 +8,6 @@ import { PostModule } from './post/post.module';
 import { SaintModule } from './saint/saint.module';
 import { ParishModule } from './parish/parish.module';
 import { PrayerModule } from './prayer/prayer.module';
-import { CheckInModule } from './check-in/check-in.module';
 import { DonationModule } from './donation/donation.module';
 import { FeatureFlagsModule } from './feature-flags/feature-flags.module';
 
@@ -22,7 +21,6 @@ import { FeatureFlagsModule } from './feature-flags/feature-flags.module';
     PostModule,
     DonationModule,
     FeatureFlagsModule,
-    CheckInModule,
     SaintModule,
     PrayerModule,
   ],

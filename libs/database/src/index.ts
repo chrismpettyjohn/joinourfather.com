@@ -12,7 +12,6 @@ export * from './repositories/post.repository';
 export * from './repositories/comment.repository';
 export * from './repositories/like.repository';
 export * from './repositories/donation.repository';
-export * from './repositories/check-in.repository';
 export * from './repositories/saint.repository';
 export * from './repositories/prayer.repository';
 
@@ -23,6 +22,5 @@ export * from './entities/post.entity';
 export * from './entities/comment.entity';
 export * from './entities/like.entity';
 export * from './entities/donation.entity';
-export * from './entities/check-in.entity';
 export * from './entities/saint.entity';
 export * from './entities/prayer.entity';

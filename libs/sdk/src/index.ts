@@ -6,6 +6,5 @@ export * from './parish.sdk';
 export * from './user.sdk';
 export * from './donation.sdk';
 export * from './feature-flags.sdk';
-export * from './check-in.sdk';
 export * from './saint.sdk';
 export * from './prayer.sdk';

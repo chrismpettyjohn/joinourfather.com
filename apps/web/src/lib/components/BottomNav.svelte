@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { currentPage, navigate, featureFlags } from '../stores';
+  import { currentPage, navigate, featureFlags, isGuest } from '../stores';
   import type { PageId } from '../types';
   import { House, Compass, BookHeart, HandHeart, User } from 'lucide-svelte';
   import type { FeatureFlagName } from '@ourfather/types';
 
-  const tabs: { id: PageId; label: string; icon: typeof House; flag?: FeatureFlagName }[] = [
-    { id: 'home', label: 'Home', icon: House },
+  // `guestHidden` tabs are removed from the nav for unauthenticated visitors.
+  const tabs: { id: PageId; label: string; icon: typeof House; flag?: FeatureFlagName; guestHidden?: boolean }[] = [
+    { id: 'home', label: 'Home', icon: House, guestHidden: true },
     { id: 'explore', label: 'Explore', icon: Compass, flag: 'enable-explore' },
     { id: 'pray', label: 'Pray', icon: BookHeart, flag: 'enable-pray' },
     { id: 'give', label: 'Give', icon: HandHeart, flag: 'enable-give' },
@@ -19,7 +20,7 @@
 
 <nav class="bottom-nav">
   {#each tabs as tab}
-    {#if !tab.flag || $featureFlags[tab.flag]}
+    {#if (!tab.flag || $featureFlags[tab.flag]) && !(tab.guestHidden && $isGuest)}
       <button class="nav-item" class:active={$currentPage === tab.id} onclick={() => go(tab.id)}>
         <span class="nav-icon"><svelte:component this={tab.icon} size={22} /></span>
         <span class="nav-label">{tab.label}</span>

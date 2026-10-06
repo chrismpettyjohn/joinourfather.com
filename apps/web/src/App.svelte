@@ -30,7 +30,7 @@
   import ParishPicker from './lib/modals/ParishPicker.svelte';
   import GiveConfirm from './lib/modals/GiveConfirm.svelte';
   import LoginGuard from './lib/components/LoginGuard.svelte';
-  import { activeDetail, activeModal, selectedParish, parishWebsiteId, navigate, parseHash, currentPage, authInitialized, checkAuthState, featureFlags } from './lib/stores';
+  import { activeDetail, activeModal, selectedParish, parishWebsiteId, navigate, parseHash, currentPage, authInitialized, checkAuthState, featureFlags, isGuest } from './lib/stores';
   import { onMount } from 'svelte';
 
   function updateAppMode() {
@@ -105,8 +105,8 @@
         <LikedBy />
       {/if}
     {:else}
-      <!-- Normal pages -->
-      {#if $currentPage === 'home'}
+      <!-- Normal pages. Home is hidden for guests, who default to Explore. -->
+      {#if $currentPage === 'home' && !$isGuest}
         <PageHome />
       {:else if $currentPage === 'explore' && $featureFlags['enable-explore']}
         <PageExplore />
@@ -116,6 +116,8 @@
         <PageGive />
       {:else if $currentPage === 'settings'}
         <PageYou />
+      {:else if $isGuest}
+        <PageExplore />
       {:else}
         <PageHome />
       {/if}

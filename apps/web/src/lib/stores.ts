@@ -48,6 +48,9 @@ export const prayersLoading = writable<boolean>(false);
 /** True when the signed-in user is a global admin (`is_super_admin`). */
 export const isGlobalAdmin = derived(currentUser, ($user) => !!$user?.isSuperAdmin);
 
+/** True when nobody is signed in — i.e. the visitor is browsing as a guest. */
+export const isGuest = derived(currentUser, ($user) => !$user);
+
 export const selectedPrayer = derived(
   [prayers, selectedPrayerSlug],
   ([$prayers, $slug]) => $prayers.find((p) => p.slug === $slug) || null,
@@ -199,6 +202,10 @@ export function hideModal(id: string) {
 }
 
 export function navigate(page: PageId) {
+  // Home is hidden for guests; redirect any attempt there to Explore.
+  if (page === 'home' && get(isGuest)) {
+    page = 'explore';
+  }
   const cur = get(currentPage);
   if (cur !== page) {
     pageHistory.update((h) => [...h, cur]);
@@ -300,14 +307,20 @@ export function setParishTab(tab: string) {
 }
 
 export function parseHash(path?: string) {
-  const p = (path || window.location.pathname).replace(/\/$/, '') || '/home';
+  // Home is hidden for guests, so an unauthenticated visitor's default
+  // landing page (bare `/`) is Explore rather than Home.
+  const guest = get(isGuest);
+  const defaultPath = guest ? '/explore' : '/home';
+  const p = (path || window.location.pathname).replace(/\/$/, '') || defaultPath;
   const h = p.startsWith('/') ? p.slice(1) : p;
   if (!h) return;
 
   const pages: PageId[] = ['home', 'explore', 'pray', 'give', 'settings'];
 
   if (pages.includes(h as PageId)) {
-    currentPage.set(h as PageId);
+    // Guests never see Home — send them to Explore instead.
+    const page = guest && h === 'home' ? ('explore' as PageId) : (h as PageId);
+    currentPage.set(page);
     activeDetail.set(null);
     activeModal.set(null);
     if (h === 'give') {

@@ -1,5 +1,5 @@
 # The development stack: the backing services the apps talk to, nothing else.
-# The apps themselves run on the host under pm2 with hot reload - `bun run dev:up`
+# The apps themselves run on the host under pm2 with hot reload - `bun run dev:start`
 # brings this up, applies migrations, then starts them.
 #
 # The project name and volume are pinned so the data directory survives a rename

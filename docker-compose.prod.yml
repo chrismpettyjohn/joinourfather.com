@@ -9,7 +9,7 @@
 # the domains nginx routes by, PORT is the port the api listens on, and the
 # DATABASE_* values are the credentials postgres is created with. `prod:up` runs
 # `scripts/prod-config.ts` first, which renders docker/web/conf.d/default.conf
-# from those and writes VITE_API_URL to .env.prod.generated (a build arg, so it
+# from those and writes VITE_API_URL to apps/web/.env.prod.generated (a build arg, so it
 # has to be known before the image is built).
 #
 # nginx is the only ingress: it binds host 80 and 443, and neither the api nor
@@ -72,7 +72,6 @@ services:
         condition: service_healthy
     env_file:
       - apps/api/.env
-      - .env.prod.generated
     environment:
       NODE_ENV: production
       # Compose-network facts, not user config: these deliberately override the
@@ -87,7 +86,7 @@ services:
       dockerfile: docker/web/Dockerfile
       args:
         # Derived from FRONTEND_URL and BACKEND_URL by scripts/prod-config.ts and
-        # read from .env.prod.generated: `/api` when one origin serves both, the
+        # read from apps/web/.env.prod.generated: `/api` when one origin serves both, the
         # absolute backend origin when the API has its own domain. Baked into the
         # bundle by `vite build`, which is why it cannot be worked out at runtime.
         # The fallback only keeps `prod:down` and `ps` - which do not pass the

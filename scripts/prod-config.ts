@@ -10,7 +10,7 @@ import { resolve } from 'node:path';
  * generated here, on the host, and bind-mounted into the container the way ./certs
  * already is.
  *
- * `VITE_API_URL` is derived here too and written to `.env.prod.generated`, which
+ * `VITE_API_URL` is derived here too and written to `apps/web/.env.prod.generated`, which
  * `prod:up` passes as a second `--env-file`. It cannot be computed in the container:
  * it is a build arg baked into the SPA bundle by `vite build`.
  *
@@ -21,7 +21,7 @@ import { resolve } from 'node:path';
 const ROOT = resolve(import.meta.dirname, '..');
 const CONF_DIR = resolve(ROOT, 'docker', 'web', 'conf.d');
 const CONF = resolve(CONF_DIR, 'default.conf');
-const GENERATED_ENV = resolve(ROOT, '.env.prod.generated');
+const GENERATED_ENV = resolve(ROOT, 'apps', 'web', '.env.prod.generated');
 const CERT = resolve(ROOT, 'certs', 'cert.pem');
 
 /** Mirrors DEFAULT_HTTP_PORT in libs/service-kit/src/env.ts. */
@@ -321,7 +321,7 @@ async function main(): Promise<void> {
     `  routing        ${cfg.sameOrigin ? 'one origin, API under /api/' : 'split hosts, routed by Host'}`,
   );
   console.log(`  VITE_API_URL   ${cfg.viteApiUrl}`);
-  console.log('  wrote          docker/web/conf.d/default.conf, .env.prod.generated');
+  console.log('  wrote          docker/web/conf.d/default.conf, apps/web/.env.prod.generated');
 
   for (const message of warnings) console.warn(`prod-config: warning: ${message}`);
 }

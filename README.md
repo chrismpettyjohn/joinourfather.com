@@ -32,14 +32,14 @@ prayers and saints.
 ## The development loop
 
 ```bash
-bun run dev:up        # postgres + migrations + api and web under pm2
+bun run dev:start     # postgres + migrations + api and web under pm2
 bun run dev:logs      # tail both
 bun run dev:status    # what is running
 bun run dev:restart   # restart both with the current env
 bun run dev:down      # stop the apps; postgres keeps running
 ```
 
-`dev:up` is `docker compose up -d --wait`, then `bun run migrate`, then pm2. A
+`dev:start` is `docker compose up -d --wait`, then `bun run migrate`, then pm2. A
 failed migration stops it there rather than starting the API against a schema that
 does not match.
 
@@ -83,7 +83,7 @@ deployment:
 
 `prod:up` runs `scripts/prod-config.ts` before compose. It reads those three,
 renders `docker/web/conf.d/default.conf` (bind-mounted into nginx, gitignored),
-and writes the derived `VITE_API_URL` to `.env.prod.generated`. Name two different
+and writes the derived `VITE_API_URL` to `apps/web/.env.prod.generated`. Name two different
 hostnames and you get split domains routed by `Host`; name the same hostname twice
 and the API is served under `/api/` on it. Either way the SPA is built against the
 right API base, because `VITE_API_URL` is baked into the bundle at build time.

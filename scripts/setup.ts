@@ -112,7 +112,7 @@ run('bun', ['run', 'seed:prayers']);
 run('bun', ['run', 'seed:saints']);
 
 console.log('\nSetup complete.\n');
-console.log('  bun run dev:up      # postgres + migrations + api and web under pm2');
+console.log('  bun run dev:start   # postgres + migrations + api and web under pm2');
 console.log('  bun run dev:logs    # tail both');
 console.log('  bun run dev:down    # stop the apps (postgres keeps running)');
 console.log(`\n  api  http://localhost:${apiPort}/api`);

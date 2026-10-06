@@ -158,7 +158,7 @@ certs/*
 # Rendered from apps/api/.env by scripts/prod-config.ts on every `prod:up`.
 # Derived artifacts, not sources: apps/api/.env is the thing you edit.
 docker/web/conf.d/
-.env.prod.generated
+apps/web/.env.prod.generated
 
 # svelte-check --tsgo cache
 .svelte-check/

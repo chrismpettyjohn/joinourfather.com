@@ -6,5 +6,5 @@ preload = ["./scripts/test-preload.ts"]
 
 [run]
 # Every package script runs under Bun, including CLIs whose shebang asks for node
-# (eslint, vite, svelte-check, pm2, cap). Nothing in this repository needs Node.
+# (eslint, vite, pm2, cap). Nothing in this repository needs Node.
 bun = true

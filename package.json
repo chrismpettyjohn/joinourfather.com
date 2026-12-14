@@ -65,7 +65,7 @@
     "build": "bun scripts/run-chain.ts build",
     "typecheck": "bun scripts/run-chain.ts typecheck && tsc -p tsconfig.json --noEmit",
     "test": "bun scripts/run-chain.ts test",
-    "lint": "eslint \"apps/*/src/**/*.ts\" \"apps/mobile/*.ts\" \"apps/mobile/scripts/**/*.ts\" \"libs/*/src/**/*.ts\" \"libs/*/test-support/**/*.ts\" \"scripts/**/*.ts\"",
+    "lint": "eslint \"apps/*/src/**/*.{ts,tsx}\" \"apps/mobile/*.ts\" \"apps/mobile/scripts/**/*.ts\" \"libs/*/src/**/*.ts\" \"libs/*/test-support/**/*.ts\" \"scripts/**/*.ts\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "purge": "find . -name 'node_modules' -type d -prune -exec rm -rf {} + && rm -rf bun.lock",

@@ -1,11 +1,11 @@
 # Our Father
 
-A Bun monorepo: a Nest HTTP API, a Svelte browser app, a Capacitor mobile shell,
+A Bun monorepo: a Nest HTTP API, a SolidJS browser app, a Capacitor mobile shell,
 and the libraries they share.
 
 ```
 apps/api          Nest HTTP API, runs on bun from source
-apps/web          Svelte + vite browser app
+apps/web          SolidJS 2 + vite browser app, built on design-kit
 apps/mobile       Capacitor shell around the built web app
 libs/database     entities, repositories, DatabaseModule, migrations
 libs/service-kit  env parsing, the HTTP pipeline, health, the e2e harness
@@ -186,27 +186,19 @@ entity changed without a migration fails there rather than in production.
 
 ## The web app
 
-`bun run typecheck` covers it: `svelte-check --threshold error` gates on errors and
-they are at zero. The 363 a11y and unused-export **warnings** are a separate
-cleanup, visible with `bun run app:web lint:a11y`.
+`apps/web` is SolidJS 2 on `@ex-operato/design-kit`. The kit
+supplies the components and their styling; `src/app.css` adds the Our Father
+palette (`--of-*` tokens, light, dark and royal) and the few layouts the kit has
+no component for - the feed post, the Leaflet maps and the parish website.
 
-`svelte-check` reports **0 errors and 0 warnings**, down from 48 and 363. Keep it
-there: `bun run typecheck` gates on errors and `bun run app:web lint:a11y` shows
-warnings.
+`bun run typecheck` checks it with `tsc` and `bun run lint` lints its `.tsx` with
+everything else. `bun run app:web dev` serves it on port 5201.
 
-Clickable things are `<button>`s. They began as `<div onclick>`, which meant not
-one control in the app could be reached with the keyboard; 180 were converted, and
-`app.css` carries `.pressable` / `.pressable-tight` / `.pressable-inline` to strip
-the user-agent button styling so the layout is unchanged. Which class depends on
-whether the parent lays out in block flow or as flex/grid - see `.agents/AGENTS.md`
-section 8.
-
-Interactive overlays hold their state in `$state`, not in the DOM. Several were
-still carrying their HTML-mockup handlers - `selectOnboardingParish(this)`,
-`(event.target as HTMLElement).textContent = ...`, `e.currentTarget.querySelector('div').style.left` -
-which threw a `ReferenceError` or `TypeError` on the first click and were invisible
-because nothing type-checked the app. If you are adding an interaction, put the
-state in `$state` and let the template read it; do not reach into the DOM.
+State lives in signals in `src/lib/state.ts`, with the actions that change it
+beside them; routing is a small `history` router in the same file (`parseUrl` /
+`setUrl`). Clickable things are `<button>`s - or design-kit components that render
+one - and dialogs are design-kit `Sheet`s. The conventions are in
+`.agents/AGENTS.md` section 8.
 
 ## The mobile shell
 

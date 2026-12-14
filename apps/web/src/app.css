@@ -1,1558 +1,854 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@400;600;700&display=swap');
-
-:root {
-  --primary: #7b2231;
-  --primary-light: #96333f;
-  --secondary: #8a5a33;
-  --accent-gold: #b8862e;
-  --accent-gold-light: #d9b25e;
-  --gold-deep: #92400e;
-  --accent-blue: #40608a;
-  --accent-blue-light: #6f8fb3;
-  --stained-ruby: #c62828;
-  --stained-sapphire: #1565c0;
-  --stained-emerald: #2e7d32;
-  --stained-gold: #b8862e;
-  --stained-amethyst: #7b1fa2;
-  --bg: #faf7f1;
-  --bg-warm: #f2ede2;
-  --card: #ffffff;
-  --text: #2b2320;
-  --text-secondary: #7a6f66;
-  --text-light: #a89d91;
-  --success: #059669;
-  --warning: #d97706;
-  --error: #dc2626;
-  --border: #e9e2d6;
-  --shadow: 0 2px 10px rgba(61, 45, 35, 0.08);
-  --shadow-lg: 0 6px 28px rgba(61, 45, 35, 0.1);
-  --surface-active: #f3ede2;
-  --surface-sunken: #f5f0e8;
-  --bg-muted: #f3ede2;
-  --warning-light: #faf3e3;
-  --secondary-light: #f4e9da;
-  --success-light: #ecfdf5;
-  --error-light: #fef2f2;
-  --primary-soft: #f7e9eb;
-  --radius: 10px;
-  --radius-sm: 8px;
-  --radius-xs: 6px;
-  --nav-height: 64px;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-[data-theme='dark'] {
-  --primary: #c86b7a;
-  --primary-light: #dd8f9c;
-  --secondary: #c9a06a;
-  --accent-gold: #e3c078;
-  --accent-gold-light: #f0d9a0;
-  --gold-deep: #e3c078;
-  --accent-blue: #8aa6c4;
-  --accent-blue-light: #aec4da;
-  --bg: #1f1b18;
-  --bg-warm: #272119;
-  --card: #2c2620;
-  --text: #f5efe7;
-  --text-secondary: #b3a89b;
-  --text-light: #8d8277;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --error: #f87171;
-  --border: #40382e;
-  --shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --surface-active: #3a332a;
-  --surface-sunken: #262019;
-  --bg-muted: #262019;
-  --warning-light: #33291a;
-  --secondary-light: #352a1c;
-  --success-light: #1c2a20;
-  --error-light: #33201f;
-  --primary-soft: #3a252b;
-}
-
-[data-theme='royal'] {
-  --primary: #d48a97;
-  --primary-light: #e6a8b2;
-  --secondary: #d4a86e;
-  --accent-gold: #e8c47f;
-  --accent-gold-light: #f3dda6;
-  --gold-deep: #e8c47f;
-  --accent-blue: #93aecb;
-  --accent-blue-light: #b8cadd;
-  --bg: #2b1119;
-  --bg-warm: #33151e;
-  --card: #3d1a24;
-  --text: #f8f1ec;
-  --text-secondary: #c9b3ac;
-  --text-light: #a08a83;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --error: #fb7185;
-  --border: #522834;
-  --shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.5);
-  --surface-active: #4c2230;
-  --surface-sunken: #31141d;
-  --bg-muted: #31141d;
-  --warning-light: #3d2f16;
-  --secondary-light: #3e2a1a;
-  --success-light: #17332a;
-  --error-light: #3d1d22;
-  --primary-soft: #4a2029;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html {
-  height: 100%;
-}
-
-body {
-  height: 100%;
-  font-family:
-    'Inter',
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  overflow: hidden;
-}
-
-/* ===== APP SHELL — Full-width on mobile/tablet, constrained on desktop ===== */
-#app {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  margin: 0 auto;
-  position: relative;
-  background: var(--bg);
-}
-
-/* Desktop: sidebar left, content centered in remaining space */
-@media (min-width: 1024px) {
-  #app {
-    flex-direction: row;
-    height: 100vh;
-  }
-  .page-scroll {
-    flex: 1;
-    order: 1;
-  }
-  /* Normal pages stay constrained; details (parish) can go full-width */
-  .app-page {
-    max-width: 700px;
-    margin: 0 auto;
-  }
-}
-
-/* ===== STATUS BAR ===== */
-.status-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 20px 4px;
-  font-size: 14px;
-  font-weight: 600;
-  background: var(--bg);
-  flex-shrink: 0;
-  z-index: 100;
-}
-
-/* ===== PAGE CONTENT ===== */
-.page-scroll {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-}
-
-.page-scroll::-webkit-scrollbar {
-  width: 0;
-}
-
-.app-page {
-  display: none;
-  min-height: 100%;
-}
-.app-page.active {
-  display: block;
-  animation: pageIn 0.18s ease-out;
-}
-
-@keyframes pageIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ===== BOTTOM NAV — Bottom bar on mobile/tablet, sidebar on desktop ===== */
-.bottom-nav {
-  display: flex;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  padding: 4px 0 calc(4px + var(--safe-bottom));
-  flex-shrink: 0;
-  z-index: 100;
-}
-
-.bottom-nav .nav-item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  cursor: pointer;
-  padding: 6px 0;
-  transition: all 0.15s;
-  color: var(--text-light);
-  border: none;
-  background: none;
-  font-family: inherit;
-  min-height: 44px;
-}
-
-.bottom-nav .nav-item:active {
-  transform: scale(0.9);
-}
-
-.bottom-nav .nav-icon {
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  transition: all 0.15s;
-  line-height: 1;
-}
-
-.bottom-nav .nav-label {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-light);
-  transition: all 0.15s;
-}
-
-.bottom-nav .nav-item.active .nav-label {
-  color: var(--primary);
-  font-weight: 700;
-}
-.bottom-nav .nav-item.active {
-  color: var(--primary);
-}
-
-/* Tablet: wider bottom nav */
-@media (min-width: 640px) {
-  .bottom-nav {
-    padding: 6px 0 calc(6px + var(--safe-bottom));
-  }
-  .bottom-nav .nav-item {
-    gap: 3px;
-    padding: 8px 0;
-  }
-  .bottom-nav .nav-icon {
-    width: 30px;
-    height: 30px;
-    font-size: 24px;
-  }
-  .bottom-nav .nav-label {
-    font-size: 12px;
-  }
-}
-
-/* Desktop: icon-only sidebar */
-@media (min-width: 1024px) {
-  .bottom-nav {
-    flex-direction: column;
-    width: 72px;
-    border-top: none;
-    border-right: 1px solid var(--border);
-    padding: 16px 0;
-    flex-shrink: 0;
-    order: 0;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-  }
-  .bottom-nav .nav-item {
-    flex: 0 0 auto;
-    width: 100%;
-    padding: 16px 0;
-    gap: 2px;
-    min-height: 56px;
-    border-radius: 0;
-  }
-  .bottom-nav .nav-item:hover {
-    background: var(--bg-warm);
-  }
-  .bottom-nav .nav-icon {
-    width: 28px;
-    height: 28px;
-    font-size: 22px;
-  }
-  .bottom-nav .nav-label {
-    font-size: 10px;
-    font-weight: 600;
-  }
-}
-
-/* ===== DETAIL PAGE (renders inside page-scroll, replaces page) ===== */
-.detail-overlay {
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-}
-
-.detail-overlay.active {
-  display: flex;
-}
-
-.detail-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.back-btn {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: none;
-  background: var(--bg);
-  font-size: 18px;
-  color: var(--text);
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.back-btn:active {
-  transform: scale(0.9);
-  background: var(--border);
-}
-
-.detail-title {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text);
-  flex: 1;
-}
-
-.detail-body {
-  flex: 1;
-}
-
-/* Desktop: wider */
-@media (min-width: 1024px) {
-  .detail-header {
-    padding: 12px 20px;
-  }
-}
-
-/* ===== MODAL ===== */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 600;
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.modal-overlay.active {
-  display: flex;
-}
-
-.modal-content {
-  background: var(--card);
-  border-radius: 14px 14px 0 0;
-  width: 100%;
-  max-height: 80%;
-  overflow-y: auto;
-  animation: slideUp 0.25s ease-out;
-  padding: 24px 20px calc(24px + var(--safe-bottom));
-  margin: 0 auto;
-}
-
-@media (min-width: 1024px) {
-  .modal-overlay {
-    align-items: center;
-  }
-  .modal-content {
-    max-width: 600px;
-    max-height: 70vh;
-    border-radius: var(--radius);
-    padding: 32px 28px;
-    box-shadow: 0 8px 48px rgba(0, 0, 0, 0.15);
-  }
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.modal-handle {
-  width: 36px;
-  height: 4px;
-  background: var(--border);
-  border-radius: 2px;
-  margin: 0 auto 16px;
-}
-
-/* ===== SHARED COMPONENTS ===== */
-.page-hero {
-  background: var(--primary);
-  padding: 16px 20px 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-.page-hero > * {
-  position: relative;
-  z-index: 1;
-}
-
-.section-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 12px;
-  padding: 0 16px;
-}
-
-.section-header {
-  padding: 16px 20px 12px;
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.section-header::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 20px;
-  right: 20px;
-  height: 1px;
-  background: var(--border);
-}
-
-.section-header h2 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.section-header .see-all {
-  position: absolute;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 13px;
-  color: var(--primary);
-  text-decoration: none;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* ---------------------------------------------------------------- pressable
- * A control that must not look like a button.
+/*
+ * Our Father on design-kit.
  *
- * Nearly every clickable thing in this app began life as a <div> or <span> with
- * a click handler, which meant none of them could be reached with the keyboard
- * or announced by a screen reader. The fix is a real <button>; these classes
- * strip the user-agent styling so the element lays out exactly as the element it
- * replaced did.
- *
- * An inline `style` on the element still wins over these, which is what keeps the
- * many `display: flex` cards laying out unchanged.
+ * design-kit owns the type, surfaces and components. This sheet adds the brand
+ * palette (as --of-* tokens, so they can't collide with the kit's --dk-*), the
+ * app shell (tab bar, detail-page bar) and the few layouts the kit has no
+ * component for: the feed post, the maps and the parish website.
  */
-.pressable,
-.pressable-tight,
-.pressable-inline {
-  appearance: none;
-  -webkit-appearance: none;
-  background: none;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  text-align: inherit;
-  text-transform: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  cursor: pointer;
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap');
+
+/* ---- Brand palette -------------------------------------------------------
+ * light-dark() follows the scheme applyTheme() puts on <html>; the royal theme
+ * is the dark scheme plus data-theme="royal", which swaps in its own surfaces. */
+:root {
+  --of-primary: light-dark(#7b2231, #c86b7a);
+  --of-secondary: light-dark(#8a5a33, #c9a06a);
+  --of-accent-gold: light-dark(#b8862e, #e3c078);
+  --of-accent-blue: light-dark(#40608a, #8aa6c4);
+  --of-success: light-dark(#059669, #34d399);
+  --of-error: light-dark(#dc2626, #f87171);
+  --of-stained-ruby: #c62828;
+  --of-stained-sapphire: #1565c0;
+  --of-stained-amethyst: #7b1fa2;
+  --of-font-display: 'Cinzel', Georgia, serif;
+  --of-tab-bar: 64px;
+  --of-safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --dk-tint: var(--of-primary);
+  --dk-button-bg: var(--of-primary);
+  --dk-button-text: #fff;
+  --dk-link: var(--of-primary);
 }
 
-/* A <div> sizes differently depending on its parent, and a <button> does not, so
- * the two cases need separate classes.
- *
- * In normal block flow a div fills its container. `display: block` alone will not
- * do that for a button - form controls size to their content even when blocked -
- * and `width: 100%` overflows by the element's own horizontal margins. `stretch`
- * is the keyword that means what `width: auto` means for a div. */
-.pressable {
-  display: block;
-  width: -webkit-fill-available;
-  width: stretch;
+:root[data-theme='royal'] {
+  --of-primary: #d48a97;
+  --of-secondary: #d4a86e;
+  --of-accent-gold: #e8c47f;
+  --of-accent-blue: #93aecb;
+  --of-error: #fb7185;
+
+  --dk-bg-page: #2b1119;
+  --dk-bg-grouped: #2b1119;
+  --dk-bg-subtle: #33151e;
+  --dk-surface: #3d1a24;
+  --dk-surface-2: #4c2230;
+  --dk-bar: rgba(43, 17, 25, 0.8);
+  --dk-text: #f8f1ec;
+  --dk-text-2: #c9b3ac;
+  --dk-text-3: #a08a83;
+  --dk-hairline: rgba(122, 60, 78, 0.6);
+  --dk-border: #522834;
+  --dk-segment-on: #6a3040;
 }
 
-/* As a flex or grid item a div sizes to its content instead, and stretching it
- * would swallow the whole row - which is exactly what happened to the "See all"
- * link next to a section heading. */
-.pressable-tight {
-  display: block;
+/* ---- Shared bits --------------------------------------------------------- */
+.of-emoji {
+  line-height: 1;
 }
-
-/* <span> is inline. */
-.pressable-inline {
-  display: inline;
+.of-display,
+.dk-brand > :last-child {
+  font-family: var(--of-font-display);
+  letter-spacing: 0.02em;
 }
-
-.card {
-  background: var(--card);
-  border-radius: var(--radius-sm);
-  margin: 0 16px 14px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-
-.card-padded {
-  padding: 14px 16px;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 14px;
-  border: none;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 0.15s;
-  min-height: 36px;
-}
-
-.chip:active {
-  transform: scale(0.95);
-}
-.chip-gold {
-  background: var(--warning-light);
-  color: var(--gold-deep);
-}
-.chip-purple {
-  background: var(--secondary-light);
-  color: var(--secondary);
-}
-.chip-primary {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-.chip-green {
-  background: var(--success-light);
-  color: var(--success);
-}
-.chip-gray {
-  background: var(--bg-muted);
-  color: var(--text-secondary);
-}
-.chip.active-chip {
-  background: var(--primary);
-  color: white;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 24px;
-  border-radius: var(--radius-xs);
-  font-size: 14px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.15s;
-  font-family: 'Inter', sans-serif;
-}
-
-.btn:active {
-  transform: scale(0.96);
-}
-.btn-primary {
-  background: var(--primary);
-  color: white;
-}
-.btn-gold {
-  background: var(--accent-gold);
-  color: white;
-}
-.btn-outline {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-.btn-sm {
-  padding: 8px 14px;
-  font-size: 12px;
-}
-.btn-block {
-  width: 100%;
-  text-align: center;
-}
-
-.amount-btn {
-  flex: 1;
-  text-align: center;
-  padding: 14px 8px;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-weight: 700;
-  font-size: 18px;
-  cursor: pointer;
-  transition: all 0.15s;
-  background: var(--card);
-  box-shadow: var(--shadow);
-  color: var(--text);
-  min-height: 48px;
-}
-
-.amount-btn:active {
-  transform: scale(0.95);
-}
-.amount-btn.selected {
-  background: var(--warning-light);
-  box-shadow: 0 0 0 2px var(--accent-gold);
-  color: var(--primary);
-}
-
-.parish-selector {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 8px 16px 0;
-  -webkit-overflow-scrolling: touch;
-}
-
-.parish-selector::-webkit-scrollbar {
-  display: none;
-}
-
-.parish-tab {
-  flex-shrink: 0;
-  padding: 10px 14px;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all 0.15s;
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.parish-tab:active {
-  transform: scale(0.95);
-}
-.parish-tab.active {
-  background: var(--primary);
-  color: white;
-}
-.parish-tab .tab-name {
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.parish-tab .tab-detail {
-  font-size: 12px;
-  opacity: 0.7;
-  margin-top: 2px;
-  white-space: nowrap;
-}
-.parish-tab.active .tab-detail {
-  opacity: 0.85;
-}
-
-.parish-chip-bar {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 4px 16px 10px;
-  -webkit-overflow-scrolling: touch;
-}
-
-.parish-chip-bar::-webkit-scrollbar {
-  display: none;
-}
-
-.parish-chip {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border: none;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-  min-height: 36px;
-}
-
-.parish-chip:active {
-  transform: scale(0.95);
-}
-.parish-chip.active {
-  background: var(--primary);
-  color: white;
-}
-.parish-chip:not(.active) {
-  background: var(--card);
-  box-shadow: var(--shadow);
-  color: var(--text);
-}
-
-.schedule-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  transition: background 0.12s;
-}
-
-.schedule-item:last-child {
-  border-bottom: none;
-}
-.schedule-item:active {
-  background: var(--surface-active);
-}
-
-.schedule-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  color: white;
-  flex-shrink: 0;
-}
-
-.schedule-item-title {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
-}
-.schedule-item-detail {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-.schedule-item-time {
-  font-size: 13px;
-  color: var(--text-light);
-  white-space: nowrap;
-}
-
-.starting-soon-card {
-  background: var(--warning-light);
-  box-shadow: var(--shadow);
-  border-radius: var(--radius);
-  padding: 12px;
-  margin: 0 16px 14px;
-  position: relative;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.starting-soon-card:active {
-  transform: scale(0.98);
-}
-
-.starting-soon-badge {
-  position: absolute;
-  top: -8px;
-  left: 12px;
-  background: var(--primary);
-  color: white;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.quick-actions-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  padding: 16px 16px 24px;
-}
-
-.quick-action {
-  text-align: center;
-  padding: 10px 4px;
-  cursor: pointer;
-  transition: all 0.15s;
-  border-radius: var(--radius-sm);
-}
-
-.quick-action:active {
-  background: var(--surface-active);
-  transform: scale(0.95);
-}
-
-.quick-action-icon {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 6px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.of-brand-mark {
   font-size: 22px;
 }
-
-.quick-action-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.3;
-}
-
-.settings-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  transition: background 0.12s;
-}
-
-.settings-row:last-child {
-  border-bottom: none;
-}
-.settings-row:active {
-  background: var(--surface-active);
-}
-.settings-row-icon {
-  font-size: 18px;
-}
-.settings-row-label {
-  flex: 1;
-  font-size: 14px;
-}
-.settings-row-value {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-.settings-row-arrow {
-  font-size: 14px;
-  color: var(--text-light);
-}
-
-.search-bar {
-  display: flex;
-  align-items: center;
-  background: var(--bg-muted);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  margin: 12px 16px 8px;
-  cursor: text;
-}
-
-.search-bar-icon {
-  margin-right: 8px;
-  color: var(--text-secondary);
-}
-.search-bar-text {
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.filter-chips {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 0 16px 8px;
-  -webkit-overflow-scrolling: touch;
-}
-
-.filter-chips::-webkit-scrollbar {
-  display: none;
-}
-
-/* Explore preview map — a live, non-interactive ParishMap you tap to expand. */
-.map-preview {
-  position: relative;
-  height: 200px;
-  margin: 0 16px 14px;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-.map-preview-map {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.map-preview-hit {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  border: none;
-  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.08));
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 14px;
-  cursor: pointer;
-}
-.map-preview-hit:active {
-  opacity: 0.9;
-}
-.map-preview-pill {
-  display: inline-flex;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--primary);
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  padding: 8px 16px;
-  border-radius: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
-}
-[data-theme='dark'] .map-preview-pill,
-[data-theme='royal'] .map-preview-pill {
-  color: var(--accent-gold);
-  background: rgba(44, 38, 32, 0.82);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
-}
-
-
-.giving-stat {
-  text-align: center;
-  padding: 12px 0;
-}
-.giving-amount {
-  font-size: 34px;
-  font-weight: 800;
-  color: white;
-  letter-spacing: -0.02em;
-}
-.giving-label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 4px;
-}
-.giving-sub {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
-  margin-top: 2px;
-}
-
-.gothic-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 16px 0;
-}
-
-.prayer-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 16px;
-  box-shadow: var(--shadow);
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.prayer-card:active {
-  transform: scale(0.96);
-  box-shadow: none;
-}
-.prayer-card-icon {
-  font-size: 24px;
-  margin-bottom: 4px;
-}
-.prayer-card-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-}
-.prayer-card-time {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.notification-item {
-  cursor: pointer;
-}
-.notification-item:active {
-  opacity: 0.7;
-}
-
-.parish-radio {
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.parish-pick-item {
-  display: flex;
-  align-items: center;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  transition: background 0.12s;
-  cursor: pointer;
-  margin-bottom: 8px;
-}
-
-.parish-pick-item:active {
-  background: var(--surface-active);
-}
-
-.parish-pick-item.active-pick {
-  background: var(--primary-soft);
-  box-shadow: 0 0 0 2px var(--primary);
-}
-
-.parish-tabs {
-  display: flex;
-  background: var(--surface-sunken);
-  border-radius: var(--radius-sm);
-  margin: 12px 16px;
-  padding: 3px;
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-
-.parish-tabs .parish-tab {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px 0;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s;
-  border-radius: var(--radius-xs);
-  box-shadow: none;
-}
-
-.parish-tabs .parish-tab:active {
-  opacity: 0.7;
-}
-
-.parish-tabs .parish-tab.active {
-  color: var(--text);
-  font-weight: 600;
-  background: var(--card);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.parish-tab-content {
-  display: none;
-  padding-top: 12px;
-}
-
-.parish-tab-content.active {
-  display: block;
-  animation: fadeIn 0.15s ease-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes bounceIn {
-  0% {
-    transform: scale(0.3);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  70% {
-    transform: scale(0.95);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes slideUpFade {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Stained-glass accent colors for interactive elements */
-.btn-ruby {
-  background: var(--stained-ruby);
-  color: white;
-}
-.btn-sapphire {
-  background: var(--stained-sapphire);
-  color: white;
-}
-.btn-emerald {
-  background: var(--stained-emerald);
-  color: white;
-}
-
-.tag-ruby {
-  background: #ffebee;
-  color: var(--stained-ruby);
-}
-.tag-sapphire {
-  background: #e3f2fd;
-  color: var(--stained-sapphire);
-}
-.tag-emerald {
-  background: #e8f5e9;
-  color: var(--stained-emerald);
-}
-.tag-gold {
-  background: var(--warning-light);
-  color: var(--gold-deep);
-}
-
-/* App icon style replacing emoji look */
-.icon-stained {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  color: white;
-}
-
-/* Smooth card lift */
-.card {
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-}
-.card:active {
-  transform: scale(0.97);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-}
-
-/* Svelte-specific overrides — visibility is handled by Svelte {#if} */
-.app-page {
-  display: block;
-  width: 100%;
-}
-.modal-overlay {
-  display: flex;
-}
-
-/* ===== RESPONSIVE LAYOUT — shared across pages ===== */
-
-/* Tablet scaling */
-@media (min-width: 640px) {
-  .page-hero {
-    padding: 20px 24px 24px;
-  }
-  .section-title {
-    font-size: 17px;
-    padding: 0 20px;
-  }
-  .section-header {
-    padding: 16px 24px 12px;
-  }
-  .section-header::after {
-    left: 24px;
-    right: 24px;
-  }
-  .card {
-    margin: 0 20px 14px;
-  }
-  .starting-soon-card {
-    margin: 0 20px 14px;
-  }
-  .search-bar {
-    margin: 16px 20px 12px;
-  }
-  .filter-chips {
-    padding: 0 20px 12px;
-  }
-  .map-preview {
-    height: 240px;
-    margin: 8px 20px 14px;
-  }
-  .quick-actions-grid {
-    padding: 20px 20px 28px;
-    gap: 16px;
-  }
-  .quick-action-icon {
-    width: 52px;
-    height: 52px;
-    font-size: 24px;
-    border-radius: var(--radius);
-  }
-  .parish-selector {
-    padding: 12px 20px 0;
-  }
-  .parish-chip-bar {
-    padding: 4px 20px 12px;
-  }
-  .parish-tabs {
-    margin: 12px 20px;
-  }
-  .giving-amount {
-    font-size: 40px;
-  }
-}
-
-/* Desktop scaling */
-@media (min-width: 1024px) {
-  .app-page {
-    padding-bottom: 0;
-  }
-
-  .page-hero {
-    padding: 24px 32px 28px;
-    border-radius: 0;
-  }
-  .page-hero > div:first-child {
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    font-size: 18px;
-    padding: 0 24px;
-  }
-  .section-header {
-    padding: 20px 24px 12px;
-  }
-  .section-header h2 {
-    font-size: 20px;
-  }
-
-  .card {
-    margin: 0 24px 16px;
-    border-radius: var(--radius);
-  }
-
-  .starting-soon-card {
-    margin: 0 24px 16px;
-  }
-
-  .search-bar {
-    margin: 20px 24px 16px;
-  }
-  .filter-chips {
-    padding: 0 24px 12px;
-  }
-  .map-preview {
-    height: 280px;
-    margin: 12px 24px 16px;
-  }
-
-  .quick-actions-grid {
-    padding: 24px 24px 32px;
-    gap: 20px;
-  }
-  .quick-action-icon {
-    width: 56px;
-    height: 56px;
-    font-size: 26px;
-    border-radius: var(--radius);
-  }
-
-  .parish-selector {
-    padding: 16px 24px 0;
-  }
-  .parish-chip-bar {
-    padding: 4px 24px 16px;
-  }
-  .parish-tabs {
-    margin: 16px 24px;
-  }
-  .parish-tab-content {
-    padding-top: 16px;
-  }
-
-  .giving-amount {
-    font-size: 48px;
-  }
-
-  .settings-row {
-    padding: 16px 20px;
-  }
-}
-
-/* ===== SETTINGS SUB-PAGES — Apple Settings.app style =====
- * Back caret + centered title header, grouped lists with uppercase gray
- * section labels, iOS-style switches, checkmarks for the selected option. */
-
-.settings-subpage-header {
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 60px;
-}
-
-.settings-back-btn {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 44px;
-  padding: 0 8px 0 2px;
-  border: none;
-  background: none;
-  color: var(--primary);
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  border-radius: var(--radius-xs);
-  transition: opacity 0.15s;
-  z-index: 1;
-}
-
-.settings-back-btn:active {
-  opacity: 0.4;
-}
-
-.settings-back-caret {
-  font-size: 30px;
-  font-weight: 300;
+.of-hero-emoji {
+  font-size: 56px;
   line-height: 1;
-  margin-top: -2px;
 }
-
-.settings-subpage-title {
-  position: absolute;
-  left: 80px;
-  right: 80px;
-  text-align: center;
-  font-size: 17px;
+.of-empty-emoji {
+  font-size: 40px;
+}
+.of-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--of-accent-gold);
+  font-size: var(--dk-text-xs);
   font-weight: 600;
-  color: var(--text);
-  pointer-events: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.of-lede {
+  margin: 12px 0 20px;
+  color: var(--dk-text-2);
+  text-align: center;
+}
+.of-footnote,
+.of-empty-line {
+  margin: 20px 0;
+  color: var(--dk-text-3);
+  font-size: var(--dk-text-sm);
+  text-align: center;
+}
+.of-text-cell {
+  display: block;
+  padding-block: 12px;
+  line-height: 1.55;
+}
+.of-quote {
+  font-style: italic;
+}
+.of-clamp {
+  display: -webkit-box;
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.of-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.of-ellipsis {
+  overflow: hidden;
+  min-width: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-/* iOS grouped-list section label + footer */
-.settings-group {
-  padding: 18px 0 0;
+.of-grow {
+  width: 100%;
+}
+.of-section {
+  margin-block: 24px;
+}
+.of-chips {
+  margin-block: 12px;
+}
+.of-stats {
+  margin-block: 16px;
+}
+.of-stats .dk-stat-value {
+  font-size: var(--dk-text-lg);
+}
+/* The kit caps a search field for a nav bar; in the app it spans its column. */
+.of-page .dk-search,
+.of-map-field .dk-search {
+  width: 100%;
+}
+.of-actions {
+  margin-block: 16px;
+}
+.of-row-actions {
+  display: flex;
+  gap: 6px;
+}
+.of-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 600;
+}
+.of-amount .dk-tone-ok {
+  font-size: var(--dk-text-xs);
+  font-weight: 400;
+}
+.of-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dk-text-3);
+  font-size: var(--dk-text-sm);
+}
+.of-divider::before,
+.of-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 0.5px solid var(--dk-hairline);
+}
+.of-pin {
+  font-size: 16px;
 }
 
-.settings-group-label {
-  font-size: 13px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-  padding: 0 20px;
-  margin-bottom: 8px;
+/* ---- Splash -------------------------------------------------------------- */
+.of-splash {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  min-height: 100dvh;
+  background: var(--dk-bg);
 }
-
-.settings-group-footer {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  padding: 8px 20px 0;
+.of-splash-logo {
+  font-size: 64px;
 }
-
-/* Rows inside sub-page groups sit flush in their card */
-.settings-group .card {
-  margin-top: 0;
+.of-splash-title {
+  color: var(--of-primary);
+  font-family: var(--of-font-display);
+  font-size: var(--dk-text-2xl);
+  font-weight: 700;
 }
-
-/* Secondary line under a row's label */
-.settings-row-sub {
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-top: 1px;
-}
-
-/* iOS-style switch */
-.settings-toggle {
-  width: 50px;
-  height: 30px;
-  border-radius: 15px;
-  border: none;
-  padding: 0;
-  background: var(--border);
-  position: relative;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: background 0.25s ease;
-}
-
-.settings-toggle.on {
-  background: var(--success);
-}
-
-.settings-toggle-knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
+.of-spinner {
   width: 26px;
   height: 26px;
+  border: 3px solid var(--dk-fill-2);
+  border-top-color: var(--of-primary);
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.25),
-    0 0 1px rgba(0, 0, 0, 0.15);
-  transition: transform 0.25s cubic-bezier(0.25, 0.9, 0.35, 1.2);
+  animation: of-spin 0.8s linear infinite;
 }
-
-.settings-toggle.on .settings-toggle-knob {
-  transform: translateX(20px);
-}
-
-/* Checkmark for the selected option in a list */
-.settings-check {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--accent-gold);
-  flex-shrink: 0;
-}
-
-/* Small pill badge shown on the right of a row (e.g. Premium) */
-.settings-badge {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--primary);
-  background: var(--warning-light);
-  padding: 3px 8px;
-  border-radius: var(--radius-xs);
-  flex-shrink: 0;
-}
-
-@media (min-width: 640px) {
-  .settings-group-label,
-  .settings-group-footer {
-    padding-left: 24px;
-    padding-right: 24px;
+@keyframes of-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-/* ===========================================================================
-   Parish map (Leaflet)
-   Apple-Maps-inspired styling. Marker and overlay HTML is injected by Leaflet
-   at runtime (outside Svelte's scoped-style hashing), so these rules live in
-   the global sheet.
-   =========================================================================== */
-.parish-map {
+/* ---- App shell: tabs -----------------------------------------------------
+ * One tab list, rendered twice: links in the nav bar on a wide screen, a
+ * fixed bar at the bottom on a phone. */
+.of-tabs {
+  display: flex;
+}
+.of-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--dk-radius-pill);
+  background: none;
+  color: var(--dk-text-2);
+  font: inherit;
+  font-size: var(--dk-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.of-tab svg {
+  width: 20px;
+  height: 20px;
+}
+.of-tab[aria-current='page'] {
+  color: var(--of-primary);
+}
+.of-tabs-top {
+  gap: 4px;
+}
+.of-tabs-top .of-tab[aria-current='page'] {
+  background: var(--dk-tint-soft);
+}
+.of-tabs-bottom {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  justify-content: space-around;
+  height: calc(var(--of-tab-bar) + var(--of-safe-bottom));
+  padding-bottom: var(--of-safe-bottom);
+  border-top: 0.5px solid var(--dk-hairline);
+  background: var(--dk-bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.of-tabs-bottom .of-tab {
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 0;
+  font-size: var(--dk-text-2xs);
+}
+.of-tabs-bottom .of-tab svg {
+  width: 24px;
+  height: 24px;
+}
+.of-tab-page {
+  padding-bottom: calc(var(--of-tab-bar) + var(--of-safe-bottom) + 24px);
+}
+
+@media (hover: hover) {
+  .of-tab:hover {
+    color: var(--dk-text);
+  }
+  .of-tab[aria-current='page']:hover {
+    color: var(--of-primary);
+  }
+}
+
+@media (max-width: 1023px) {
+  .of-tabs-top {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .of-tabs-bottom {
+    display: none;
+  }
+  .of-tab-page {
+    padding-bottom: var(--dk-container-end);
+  }
+}
+
+/* ---- Detail pages: back + title bar -------------------------------------- */
+.of-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.of-nav-back {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: -6px;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--of-primary);
+  font: inherit;
+  font-size: var(--dk-text-base);
+  cursor: pointer;
+}
+.of-nav-back svg {
+  width: 22px;
+  height: 22px;
+}
+.of-nav-title {
+  overflow: hidden;
+  margin: 0;
+  font-size: var(--dk-text-base);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.of-page {
+  padding-top: 16px;
+}
+
+/* ---- Home feed ----------------------------------------------------------- */
+.of-feed {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+.of-post-text {
+  display: block;
+  width: 100%;
+  padding: 0 var(--dk-cell-inset, 16px) 12px;
+  border: 0;
+  background: none;
+  color: var(--dk-text);
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+.of-post-photos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  height: 200px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.of-post-photos span {
+  background: linear-gradient(135deg, var(--of-accent-gold), var(--of-secondary));
+}
+.of-post-photos span:first-child {
+  grid-row: span 2;
+  background: linear-gradient(135deg, var(--of-primary), var(--of-stained-amethyst));
+}
+.of-post-photos span:last-child {
+  background: linear-gradient(135deg, var(--of-accent-blue), var(--of-success));
+}
+.of-post-actions {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  border-top: 0.5px solid var(--dk-hairline);
+}
+.of-post-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--dk-radius-sm);
+  background: none;
+  color: var(--dk-text-2);
+  font: inherit;
+  font-size: var(--dk-text-sm);
+  cursor: pointer;
+}
+.of-post-actions button[aria-pressed='true'] {
+  color: var(--of-primary);
+}
+@media (hover: hover) {
+  .of-post-actions button:hover {
+    background: var(--dk-fill);
+  }
+}
+.of-comment-form {
+  margin-top: 8px;
+}
+
+/* ---- Explore ------------------------------------------------------------- */
+.of-search-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  color: var(--dk-text-3);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.of-map-preview {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  margin-block: 8px 20px;
+  border-radius: var(--dk-radius-lg);
+  box-shadow: var(--dk-shadow);
+}
+.of-map-preview-hit {
+  position: absolute;
+  z-index: 500;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 12px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.of-map-pill {
+  gap: 6px;
+  box-shadow: var(--dk-shadow-pop);
+}
+.of-map-pill svg {
+  width: 16px;
+  height: 16px;
+}
+
+.of-search-btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---- Pray & Give ---------------------------------------------------------- */
+.of-prayer-grid {
+  margin-top: 8px;
+}
+.of-prayer {
+  padding: 20px;
+}
+.of-prayer .dk-prose,
+.of-prayer.dk-prose {
+  font-family: Georgia, serif;
+  font-size: var(--dk-text-lg);
+  line-height: 1.7;
+}
+.of-reading {
+  padding-block: 14px;
+}
+.of-reading p {
+  white-space: pre-line;
+}
+.of-editor {
+  display: block;
+}
+.of-markdown {
+  width: 100%;
+  min-height: 320px;
+  font-family: var(--dk-font-mono);
+  font-size: var(--dk-text-sm);
+  resize: vertical;
+}
+.of-status {
+  position: relative;
+  margin-bottom: 16px;
+  padding-right: 44px;
+}
+.of-status-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.of-give-hero {
+  margin-block: 8px 16px;
+}
+
+/* ---- Parish profile ------------------------------------------------------ */
+.of-cover {
+  overflow: hidden;
+  height: 180px;
+  margin: -16px calc(var(--dk-gutter) * -1) -44px;
+}
+.of-cover img {
   width: 100%;
   height: 100%;
-  background: var(--bg-warm);
+  object-fit: cover;
+}
+.of-tabs-segment {
+  width: 100%;
+  margin-block: 8px 4px;
+}
+.of-today {
+  background: var(--dk-tint-soft);
+}
+.of-week-events {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.of-week-events .dk-chip {
+  font-size: var(--dk-text-xs);
+}
+.of-calendar {
+  display: block;
+}
+.of-media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-block: 20px;
+  overflow: hidden;
+  border-radius: var(--dk-radius-lg);
+}
+.of-media-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 0;
+  cursor: pointer;
+}
+.of-media-tile .of-emoji {
+  font-size: 32px;
+}
+.of-media-duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: var(--dk-radius-xs);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: var(--dk-text-2xs);
+}
+
+/* ---- Full-screen map ----------------------------------------------------- */
+.of-map {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--dk-bg);
+}
+.of-map-canvas {
+  position: relative;
+  min-height: 0;
+}
+.of-map-controls {
+  position: absolute;
+  z-index: 600;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: 12px;
+  left: 12px;
+}
+.of-map-search {
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+}
+.of-map-field {
+  flex: 1;
+  border-radius: var(--dk-radius-pill);
+}
+.of-map-field .dk-search {
+  border-color: transparent;
+  background: none;
+}
+.of-map-controls .dk-chip {
+  background: var(--dk-bar);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--dk-shadow-pop);
+}
+.of-glass {
+  background: var(--dk-bar);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+  box-shadow: var(--dk-shadow-pop);
+}
+.of-map-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 45dvh;
+  padding: 12px var(--dk-gutter) var(--of-safe-bottom);
+  border-radius: var(--dk-radius-xl) var(--dk-radius-xl) 0 0;
+  background: var(--dk-bg-grouped);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
+}
+.of-map-locate {
+  position: absolute;
+  z-index: 600;
+  top: -60px;
+  right: 12px;
+  color: var(--dk-text-2);
+}
+.of-map-locate.located {
+  color: #1a73e8;
+}
+.of-map-list {
+  overflow-y: auto;
+  padding-bottom: 12px;
+}
+.of-map-row {
+  gap: 10px;
+}
+.of-map-row.selected {
+  background: var(--dk-tint-soft);
+}
+.of-map-row-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.of-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.of-services .dk-chip {
+  font-size: var(--dk-text-2xs);
+}
+.svc-ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+@media (min-width: 1024px) {
+  .of-map {
+    grid-template-columns: 1fr 420px;
+    grid-template-rows: 1fr;
+  }
+  .of-map-panel {
+    grid-column: 2;
+    grid-row: 1;
+    max-height: none;
+    padding-top: 84px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .of-map-locate {
+    top: auto;
+    right: auto;
+    bottom: 24px;
+    left: -60px;
+  }
+}
+
+/* ---- Parish website ------------------------------------------------------ */
+.of-site-links {
+  display: flex;
+  gap: 18px;
+}
+.of-site-links a {
+  color: var(--dk-text-2);
+  font-size: var(--dk-text-sm);
+  text-decoration: none;
+}
+.of-site-links a[aria-current='true'] {
+  color: var(--of-primary);
+}
+@media (hover: hover) {
+  .of-site-links a:hover {
+    color: var(--dk-text);
+  }
+}
+.of-site-chips {
+  padding-inline: var(--dk-gutter);
+}
+@media (max-width: 1023px) {
+  .of-site-links {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .of-site-chips {
+    display: none;
+  }
+}
+.of-site-cover {
+  overflow: hidden;
+  height: clamp(200px, 36vw, 420px);
+}
+.of-site-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.of-site section {
+  scroll-margin-top: 72px;
+}
+.of-site-columns {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 800px) {
+  .of-site-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.of-news {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 800px) {
+  .of-news {
+    grid-template-columns: 1fr 1fr;
+  }
+  .of-news-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+}
+.of-news-card {
+  overflow: hidden;
+}
+.of-news-image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.of-news-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.of-news-body {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 18px;
+}
+.of-news-body h3 {
+  margin: 0;
+  font-size: var(--dk-text-xl);
+}
+.of-news-body p {
+  margin: 0;
+  color: var(--dk-text-2);
+}
+.of-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 120px;
+  gap: 6px;
+}
+.of-photos img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--dk-radius-sm);
+  object-fit: cover;
+}
+.of-photos img.feature {
+  grid-row: span 2;
+  grid-column: span 2;
+}
+.of-photos img.wide {
+  grid-column: span 2;
+}
+.of-site-map {
+  overflow: hidden;
+  height: 240px;
+  margin-bottom: 16px;
+}
+.of-site-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.of-give-cta {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-bottom: 20px;
+  padding: 24px;
+}
+.of-give-cta h3,
+.of-give-cta p {
+  margin: 0;
+}
+.of-social {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- Leaflet maps --------------------------------------------------------
+ * Marker and overlay HTML is injected by Leaflet at runtime, so these rules
+ * live in the global sheet. */
+.parish-map,
+.parish-map-canvas {
+  position: relative;
   z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dk-bg-subtle);
 }
 .parish-map .leaflet-container {
   width: 100%;
   height: 100%;
-  background: var(--bg-warm);
-  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  background: var(--dk-bg-subtle);
+  font-family: var(--dk-font);
   outline: none;
 }
-/* Key-free OSM tiles, dressed to feel like a clean Apple-Maps surface:
-   softly desaturated and lightened by day, and inverted (the well-worn
-   invert + hue-rotate trick) into a muted dark map for the dark/royal themes.
-   The filter only touches the tile pane, so pins and labels stay true. */
+/* Key-free OSM tiles: softened by day, inverted (invert + hue-rotate) into a
+ * muted dark map for the dark and royal themes. Only the tile pane is
+ * filtered, so pins stay true. */
 .parish-map .leaflet-tile-pane {
   filter: saturate(0.72) brightness(1.05) contrast(0.96);
   transition: filter 0.3s ease;
 }
-[data-theme='dark'] .parish-map .leaflet-tile-pane,
-[data-theme='royal'] .parish-map .leaflet-tile-pane {
+:root[data-dk-scheme='dark'] .parish-map .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.7);
 }
-
-/* Trim Leaflet's default chrome for a cleaner, Apple-like surface. */
 .parish-map .leaflet-control-attribution {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border-radius: 8px 0 0 0;
   padding: 2px 8px;
+  border-radius: 8px 0 0 0;
+  background: var(--dk-bar);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--dk-text-3);
   font-size: 9px;
-  color: var(--text-light);
 }
 .parish-map .leaflet-control-attribution a {
-  color: var(--text-secondary);
-}
-[data-theme='dark'] .parish-map .leaflet-control-attribution,
-[data-theme='royal'] .parish-map .leaflet-control-attribution {
-  background: rgba(0, 0, 0, 0.4);
+  color: var(--dk-text-2);
 }
 
-/* ---- Parish marker (church-icon balloon pin) ----
-   A round, high-contrast badge carrying a white church glyph, with a pointed
-   tip that lands exactly on the parish's address, plus a soft ground shadow so
-   it reads as physically standing on the map. */
+/* A round badge on a pointed tip that lands on the parish's address, with a
+ * soft ground shadow. */
 .parish-pin {
   position: relative;
   width: 48px;
@@ -1563,30 +859,28 @@ body {
 }
 .parish-pin-head {
   position: absolute;
+  z-index: 2;
   top: 0;
   left: 3px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--pin, var(--primary));
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.32),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--pin, var(--of-primary));
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.5);
 }
-/* A white disc inside the colored ring so the church emoji pops in full
-   colour on any parish brand colour. */
 .parish-pin-disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 32px;
   height: 32px;
   border-radius: 50%;
   background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
 }
 .parish-pin-emoji {
@@ -1594,90 +888,96 @@ body {
   line-height: 1;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
 }
-/* The pointed tip beneath the head. */
 .parish-pin-tip {
   position: absolute;
+  z-index: 1;
   top: 36px;
   left: 50%;
   width: 16px;
   height: 16px;
-  background: var(--pin, var(--primary));
-  transform: translateX(-50%) rotate(45deg);
   border-radius: 0 0 4px 0;
+  background: var(--pin, var(--of-primary));
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
-  z-index: 1;
+  transform: translateX(-50%) rotate(45deg);
 }
-/* Soft elliptical shadow on the ground at the anchor point. */
 .parish-pin-ground {
   position: absolute;
+  z-index: 0;
   bottom: 1px;
   left: 50%;
   width: 20px;
   height: 7px;
-  background: rgba(0, 0, 0, 0.26);
   border-radius: 50%;
-  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.26);
   filter: blur(2.5px);
-  z-index: 0;
+  transform: translateX(-50%);
 }
 .parish-pin.selected {
-  transform: translateY(-4px) scale(1.16);
   z-index: 1000 !important;
+  transform: translateY(-4px) scale(1.16);
 }
 .parish-pin.selected .parish-pin-head {
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.4),
-    inset 0 0 0 2.5px rgba(255, 255, 255, 1),
+    inset 0 0 0 2.5px #fff,
     0 0 0 4px rgba(255, 255, 255, 0.45);
 }
 .parish-pin:active {
   transform: translateY(-2px) scale(1.1);
 }
 
-/* ---- Current-location dot (iOS style) ---- */
 .parish-user-dot {
   width: 18px;
   height: 18px;
+  border: 3px solid #fff;
   border-radius: 50%;
   background: #1a73e8;
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 1px rgba(26, 115, 232, 0.4), 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(26, 115, 232, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.35);
 }
 .parish-user-dot::after {
   content: '';
   position: absolute;
-  left: 50%;
   top: 50%;
+  left: 50%;
   width: 18px;
   height: 18px;
   border-radius: 50%;
   background: rgba(26, 115, 232, 0.4);
   transform: translate(-50%, -50%);
-  animation: parishUserPulse 2.4s ease-out infinite;
+  animation: of-user-pulse 2.4s ease-out infinite;
 }
-@keyframes parishUserPulse {
-  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
-  100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
+@keyframes of-user-pulse {
+  from {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.5);
+  }
 }
 
-/* ---- Floating pill controls ---- */
 .parish-map-btn {
   position: absolute;
   z-index: 500;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+  right: 12px;
+  bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--dk-bar);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: var(--dk-shadow-pop);
+  color: var(--of-primary);
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.2s ease;
+  transition: transform 0.12s ease;
 }
 .parish-map-btn:active {
   transform: scale(0.92);
@@ -1685,9 +985,14 @@ body {
 .parish-map-btn.locating {
   color: #1a73e8;
 }
-[data-theme='dark'] .parish-map-btn,
-[data-theme='royal'] .parish-map-btn {
-  background: rgba(44, 38, 32, 0.8);
-  color: var(--accent-gold);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+
+@media (prefers-reduced-motion: reduce) {
+  .of-spinner,
+  .parish-user-dot::after {
+    animation-duration: 0s;
+  }
+  .parish-pin,
+  .parish-map-btn {
+    transition: none;
+  }
 }

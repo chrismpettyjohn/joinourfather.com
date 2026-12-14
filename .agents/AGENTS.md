@@ -32,10 +32,9 @@ these guidelines.
   including CLIs with a node shebang. Nothing here needs Node installed.
 - **Shared dependency versions live in the root `workspaces.catalog`.** A package
   that needs one of them declares `"catalog:"`, not a range of its own.
-- **TypeScript 7 (`tsc`, the native compiler) typechecks everything.** TypeScript
-  6 is installed only where a tool still needs the JavaScript compiler API:
-  `libs/config-eslint` for typescript-eslint and `apps/web` for svelte-check
-  (`--tsgo`, with TypeScript 7 aliased as `@typescript/native`).
+- **TypeScript 7 (`tsc`, the native compiler) typechecks everything**, the web
+  app's `.tsx` included. TypeScript 6 is installed only where a tool still needs
+  the JavaScript compiler API: `libs/config-eslint`, for typescript-eslint.
 - **`verbatimModuleSyntax` is on.** A type-only import is written `import type`
   or `import { type X }`. A class injected through a constructor is a value -
   never mark it `type`, or `emitDecoratorMetadata` has nothing to emit and Nest
@@ -45,7 +44,7 @@ these guidelines.
 
 ```
 apps/api          Nest HTTP API, runs on bun
-apps/web          Svelte + vite browser app
+apps/web          SolidJS 2 + vite browser app, built on design-kit
 apps/mobile       Capacitor shell around the built web app
 libs/database     entities, repositories, DatabaseModule, migrations
 libs/service-kit  env parsing, the HTTP pipeline, health, the e2e harness
@@ -153,52 +152,46 @@ scripts/*         one-off jobs (seeds, setup, db reset, run-chain)
 
 ## 8. The browser app
 
-- **Interaction state lives in `$state`, never in the DOM.** The overlays were
-  converted from HTML-mockup handlers that reached for `this`, the global `event`,
-  or `e.currentTarget.querySelector(...).style`. Every one of those threw on first
-  click - `this` is not the element inside an arrow function, `event` is not in
-  scope in a module, and `querySelector` returns `Element | null`. Read the state
-  in the template and let Svelte do the updating.
-- **Repeated markup is an `{#each}` over data.** The five Q&A rows, the four
-  notification toggles and the three parish cards were each copy-pasted blocks with
-  their own copy of the same handler.
-- **A control that is clicked is a `<button>`.** A `<div onclick>` is invisible to
-  the keyboard and to a screen reader, and svelte-check says so. 172 of them were
-  converted in one pass; the app went from no keyboard-reachable controls to 43 on
-  the home screen alone.
-- **Use `.pressable` / `.pressable-tight` / `.pressable-inline`** (in `app.css`) to
-  strip the user-agent button styling so the markup lays out exactly as the
-  `<div>`/`<span>` it replaced. Which one depends on the _parent_:
-  - `.pressable` - the parent lays out in normal block flow. It sets
-    `width: stretch`, because a button sizes to its content even at
-    `display: block`, and `width: 100%` would overflow by the element's own
-    horizontal margins.
-  - `.pressable-tight` - the parent is `display: flex` or `grid`, where a div
-    sizes to its content. Stretching one of these swallows the whole row.
-  - `.pressable-inline` - replaces a `<span>`.
-    The reset block must stay **above** `.card`, `.card-padded` and the other
-    component classes in `app.css`: it is a reset, and those classes have to win the
-    way they would against a plain `<div>`.
+`apps/web` is SolidJS 2 on `@ex-operato/design-kit`. The kit owns type, surfaces
+and components (`ListSection`/`Cell`, `Sheet`, `Segmented`, `Navbar`, ...);
+`src/app.css` holds only the brand palette (`--of-*`, which also sets `--dk-tint`),
+the app shell and the layouts the kit has no component for.
+
+- **State is signals in `src/lib/state.ts`; actions are plain functions there.**
+  Solid 2 refuses a signal write inside an owned scope (a component body or a
+  memo): write from an event handler, async code, `onSettled`, or the second
+  (apply) function of a split `createEffect(compute, apply)`.
+- **Writes are batched.** A signal read straight after its own write still returns
+  the old value until the batch flushes. Call `flush()` before reading back state
+  you have just set - `setUrl()` does, before it builds the path.
+- **Interaction state lives in a signal, never in the DOM.** Read it in JSX and let
+  Solid do the updating; do not reach for `querySelector(...).style`.
+- **Repeated markup is a `<For>` over data**, not copy-pasted blocks.
+- **Use design-kit before writing CSS.** A settings row is a `Cell`, a group of
+  them a `ListSection`, a modal a `Sheet`, a toggle group `Segmented`. Brand
+  colours are `var(--of-primary)` and friends; never hard-code the palette.
+- **A control that is clicked is a `<button>`** (or a kit component that renders
+  one: `Cell` with `onClick`, `Chip`, `Button`). A `<div onClick>` is invisible to
+  the keyboard and to a screen reader.
 - **A `<button>` may not contain another `<button>`.** Where the inner control
-  does the _same thing_ as the outer (the map area and its magnifier, the premium
-  card and its Upgrade pill), the inner one is an affordance: make it a `<span>`
-  and let the outer button own the click. Where it does something _different_ -
-  the clergy rows, whose panels carry Email and Call - the container is not the
-  control: only the header row becomes a `<button>` and the panel sits outside it,
-  which is the ordinary accordion shape.
-- **A backdrop that closes a dialog is not a button.** Compare `e.target` to
-  `e.currentTarget` instead of adding a `stopPropagation` handler to the panel
-  inside it, and give the dialog `aria-modal`, a label, `tabindex="-1"` and an
-  Escape key handler.
-- **Hover effects belong in CSS, not in `onmouseenter`.** A handler that writes
-  inline styles can never fire for a keyboard user; `:hover, :focus-visible` can.
+  does the _same thing_ as the outer (the map preview and its "Open map" pill),
+  the inner one is an affordance: a `<span>` (`<span class="dk-btn sm">` looks
+  like a button) and the outer button owns the click. Where it does something
+  _different_, the container is not the control - see the map overlay's rows,
+  where the row body and its View button are sibling buttons.
+- **Dialogs are design-kit `Sheet`s**, which are native `<dialog>`s: focus, Escape
+  and the backdrop are handled. Do not hand-roll a backdrop.
+- **Hover effects belong in CSS, inside `@media (hover: hover)`**, not in
+  `onMouseEnter`. A handler that writes inline styles never fires for a keyboard
+  user.
 - **An `<a href="...">` that goes somewhere is already accessible.** Do not convert
-  it. Only an `<a href="#">` standing in for a button needs changing.
-- **An `<a>` needs somewhere to go.** `href="#"` is not a destination - it scrolls
-  to the top and dirties the URL. A placeholder that does not navigate yet is a
-  `<span>`; it becomes an `<a href>` when the destination exists.
-- `bun run typecheck` gates `apps/web` on **errors**. `bun run app:web lint:a11y`
-  shows warnings, and both are now at **zero** - keep them there.
+  it. A placeholder that does not navigate yet is a `<button>` or a `<span>`, never
+  `<a href="#">`.
+- **Leaflet is a global** (loaded from a CDN in `index.html`) and its marker HTML
+  is injected at runtime, so the pin styles live in the global `app.css` and any
+  text put into marker HTML is escaped first.
+- `bun run typecheck` gates `apps/web` on errors with `tsc`; `bun run lint` covers
+  its `.tsx` with the rest of the repository.
 
 ## 9. Lint and formatting
 

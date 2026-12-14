@@ -21,10 +21,7 @@ const prettierOptions = JSON.parse(
 
 module.exports = defineConfig([
   {
-    // gts cannot parse Svelte's template syntax. `bun run typecheck` gates .svelte
-    // files through svelte-check instead; the plain .ts under apps/web is linted
-    // normally.
-    ignores: ['**/node_modules/', '**/dist/', '**/coverage/', '**/*.tsbuildinfo', '**/*.svelte'],
+    ignores: ['**/node_modules/', '**/dist/', '**/coverage/', '**/*.tsbuildinfo'],
   },
   ...gts,
   {

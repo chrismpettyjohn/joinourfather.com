@@ -110,17 +110,16 @@ export default function MapOverlay() {
 
   // If the selection falls out of the filtered set, move it to what's still on
   // the map so the list reflects what the visitor can see.
-  useEffect(() => {
-    if (selectedId && !filtered.some((p) => p.id === selectedId))
-      setSelectedId(filtered[0]?.id ?? null);
-  }, [filtered, selectedId]);
+  const selected = filtered.some((p) => p.id === selectedId)
+    ? selectedId
+    : (filtered[0]?.id ?? null);
 
   return (
     <div className="of-map">
       <div className="of-map-canvas">
         <ParishMap
           parishes={filtered}
-          selectedId={selectedId}
+          selectedId={selected}
           interactive
           autoLocate
           showLocateButton={false}
@@ -171,7 +170,7 @@ export default function MapOverlay() {
                     if (el) rows.set(p.id, el);
                     else rows.delete(p.id);
                   }}
-                  className={cx('dk-cell of-map-row', p.id === selectedId && 'selected')}
+                  className={cx('dk-cell of-map-row', p.id === selected && 'selected')}
                 >
                   <button type="button" className="of-map-row-main" onClick={() => pick(p.id)}>
                     <EmojiTile

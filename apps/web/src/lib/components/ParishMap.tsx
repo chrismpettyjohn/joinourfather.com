@@ -1,5 +1,5 @@
 import { cx } from '@ex-operato/design-kit';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useLayoutEffect } from 'react';
 
 import type { MapParish } from '../types';
 
@@ -95,7 +95,9 @@ export function ParishMap(props: {
     // Fit once there are parishes to fit: they may arrive after the map opens.
     fitted: false,
   }).current;
-  m.props = props;
+  useLayoutEffect(() => {
+    m.props = props;
+  });
   const userLocation = useApp((s) => s.userLocation);
 
   const interactive = props.interactive ?? true;
@@ -259,6 +261,9 @@ export function ParishMap(props: {
       m.markers.clear();
       m.fitted = false;
     };
+    // Mount-only: the helpers read live props through `m`, so re-running this
+    // would tear the Leaflet map down and rebuild it on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Redraw markers when the list or the selection changes, and the visitor's
@@ -269,7 +274,10 @@ export function ParishMap(props: {
       (p) => typeof p.latitude === 'number' && typeof p.longitude === 'number',
     );
     if (!m.fitted && placed) fitToParishes();
+    // The helpers only touch `m`, which is stable; the data is what matters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.parishes, props.selectedId]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => renderUser(userLocation), [userLocation]);
 
   return (

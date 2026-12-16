@@ -1,11 +1,11 @@
 # Our Father
 
-A Bun monorepo: a Nest HTTP API, a SolidJS browser app, a Capacitor mobile shell,
+A Bun monorepo: a Nest HTTP API, a React browser app, a Capacitor mobile shell,
 and the libraries they share.
 
 ```
 apps/api          Nest HTTP API, runs on bun from source
-apps/web          SolidJS 2 + vite browser app, built on design-kit
+apps/web          React 19 + vite browser app, built on design-kit
 apps/mobile       Capacitor shell around the built web app
 libs/database     entities, repositories, DatabaseModule, migrations
 libs/service-kit  env parsing, the HTTP pipeline, health, the e2e harness
@@ -186,7 +186,7 @@ entity changed without a migration fails there rather than in production.
 
 ## The web app
 
-`apps/web` is SolidJS 2 on `@ex-operato/design-kit`. The kit
+`apps/web` is React 19 on `@ex-operato/design-kit`. The kit
 supplies the components and their styling; `src/app.css` adds the Our Father
 palette (`--of-*` tokens, light, dark and royal) and the few layouts the kit has
 no component for - the feed post, the Leaflet maps and the parish website.
@@ -194,8 +194,8 @@ no component for - the feed post, the Leaflet maps and the parish website.
 `bun run typecheck` checks it with `tsc` and `bun run lint` lints its `.tsx` with
 everything else. `bun run app:web dev` serves it on port 5201.
 
-State lives in signals in `src/lib/state.ts`, with the actions that change it
-beside them; routing is a small `history` router in the same file (`parseUrl` /
+State lives in a zustand store (`useApp`) in `src/lib/state.ts`, with the actions
+that change it beside them; routing is a small `history` router in the same file (`parseUrl` /
 `setUrl`). Clickable things are `<button>`s - or design-kit components that render
 one - and dialogs are design-kit `Sheet`s. The conventions are in
 `.agents/AGENTS.md` section 8.

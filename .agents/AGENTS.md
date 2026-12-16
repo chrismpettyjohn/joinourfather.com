@@ -44,7 +44,7 @@ these guidelines.
 
 ```
 apps/api          Nest HTTP API, runs on bun
-apps/web          SolidJS 2 + vite browser app, built on design-kit
+apps/web          React 19 + vite browser app, built on design-kit
 apps/mobile       Capacitor shell around the built web app
 libs/database     entities, repositories, DatabaseModule, migrations
 libs/service-kit  env parsing, the HTTP pipeline, health, the e2e harness
@@ -152,21 +152,33 @@ scripts/*         one-off jobs (seeds, setup, db reset, run-chain)
 
 ## 8. The browser app
 
-`apps/web` is SolidJS 2 on `@ex-operato/design-kit`. The kit owns type, surfaces
+`apps/web` is React 19 on `@ex-operato/design-kit`. The kit owns type, surfaces
 and components (`ListSection`/`Cell`, `Sheet`, `Segmented`, `Navbar`, ...);
 `src/app.css` holds only the brand palette (`--of-*`, which also sets `--dk-tint`),
 the app shell and the layouts the kit has no component for.
 
-- **State is signals in `src/lib/state.ts`; actions are plain functions there.**
-  Solid 2 refuses a signal write inside an owned scope (a component body or a
-  memo): write from an event handler, async code, `onSettled`, or the second
-  (apply) function of a split `createEffect(compute, apply)`.
-- **Writes are batched.** A signal read straight after its own write still returns
-  the old value until the batch flushes. Call `flush()` before reading back state
-  you have just set - `setUrl()` does, before it builds the path.
-- **Interaction state lives in a signal, never in the DOM.** Read it in JSX and let
-  Solid do the updating; do not reach for `querySelector(...).style`.
-- **Repeated markup is a `<For>` over data**, not copy-pasted blocks.
+- **App state is one zustand store, `useApp`, in `src/lib/state.ts`; actions are
+  plain functions beside it.** Components read with a selector -
+  `useApp((s) => s.thing)` - never the whole store, or every change re-renders
+  them. Actions use `useApp.getState()` / `useApp.setState()`, which are
+  synchronous, so `setUrl()` always sees the state just written.
+- **A selector returns a primitive or an existing reference**, never a fresh
+  object, array or element: zustand compares with `Object.is`, so a new value
+  each call re-renders on every store change (or loops).
+- **State local to one screen is `useState`.** Lift it into the store only when
+  another screen or the URL needs it.
+- **Derive, do not sync.** A value computable from props or state is computed in
+  render (or `useMemo`), not copied into state by a `useEffect` - see the map
+  overlay's selection. `react-hooks/set-state-in-effect` enforces it.
+- **A ref is not read or written during render.** Update a "latest value" ref
+  from an effect (`useLayoutEffect` when effects in the same commit read it).
+- **Interaction state lives in React state, never in the DOM.** Do not reach for
+  `querySelector(...).style`.
+- **Repeated markup is a `.map()` over data with a stable `key`**, not
+  copy-pasted blocks.
+- **`eslint-plugin-react-hooks` runs on every `.tsx`.** A disabled
+  `exhaustive-deps` needs a comment saying why (see `ParishMap`, whose Leaflet
+  setup is deliberately mount-only).
 - **Use design-kit before writing CSS.** A settings row is a `Cell`, a group of
   them a `ListSection`, a modal a `Sheet`, a toggle group `Segmented`. Brand
   colours are `var(--of-primary)` and friends; never hard-code the palette.

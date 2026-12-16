@@ -1,6 +1,6 @@
 import type { PrayerWire } from '@ourfather/types';
 
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useRef, useState, useEffect, type ChangeEvent } from 'react';
 import {
   Cell,
   Alert,
@@ -77,7 +77,9 @@ export default function PrayerAdminDetail() {
   const [error, setError] = useState<string | null>(null);
   // Read after an await, where the render's own value may be stale.
   const editing = useRef<string | null>(null);
-  editing.current = editingId;
+  useEffect(() => {
+    editing.current = editingId;
+  }, [editingId]);
 
   const isEditing = isCreating || editingId !== null;
   const patch = (changes: Partial<Draft>) => setDraft((d) => ({ ...d, ...changes }));

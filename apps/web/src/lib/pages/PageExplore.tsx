@@ -59,7 +59,6 @@ export default function PageExplore() {
 
   async function loadParishes(tags: string[]) {
     const req = ++latest.current;
-    setLoading(true);
     let list: ParishWire[];
     try {
       const res = await parishSDK.list(1, 20, tags);
@@ -77,6 +76,7 @@ export default function PageExplore() {
     const current = selectedTags;
     const next = current.includes(tag) ? current.filter((t) => t !== tag) : [...current, tag];
     setSelectedTags(next);
+    setLoading(true);
     void loadParishes(next);
   }
 

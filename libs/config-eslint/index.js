@@ -4,6 +4,7 @@ const { resolve } = require('node:path');
 const gts = require('gts');
 const { defineConfig } = require('eslint/config');
 const perfectionist = require('eslint-plugin-perfectionist');
+const reactHooks = require('eslint-plugin-react-hooks');
 
 // This package pins TypeScript 6 while the rest of the repository compiles with
 // TypeScript 7. typescript-eslint parses through the JavaScript compiler API,
@@ -58,6 +59,13 @@ module.exports = defineConfig([
         },
       ],
     },
+  },
+  {
+    // The browser app is React: catch a hook called conditionally, a stale
+    // closure from a missing dependency, and state set during render.
+    files: ['**/*.tsx'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: reactHooks.configs.recommended.rules,
   },
   {
     // Command-line entry points. Exiting with a status code is the interface a

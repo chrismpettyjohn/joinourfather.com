@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {},
   "dependencies": {
+    "eslint-plugin-react-hooks": "^7",
     "typescript": "~6.0.3"
   },
   "peerDependencies": {
